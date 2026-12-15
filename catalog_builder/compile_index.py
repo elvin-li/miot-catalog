@@ -1,21 +1,52 @@
-"""Compile dual fast indexes: UHCB v1 binary archive + 256 SHA-256 O(1) static JSON shards."""
+"""Compile dual fast indexes: UHCB v2 binary archive + 256 SHA-256 O(1) compact v2 shards."""
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
+import statistics
 import time
-from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 from .ecosystem_auditor import merge_and_validate_profiles
 from .uhcb import CatalogArchiveReader, CatalogBuilder
 
+URN_DEVICE_PREFIX = "urn:miot-spec-v2:device:"
+
 
 def shard_bucket(model: str) -> str:
     return hashlib.sha256(model.strip().lower().encode("utf-8")).hexdigest()[:2]
+
+
+def encode_compact_urn(model: str, urn: str, dt_name: str, prefix: str = URN_DEVICE_PREFIX) -> dict[str, Any]:
+    """Encode a model URN + dt compactly for v2 shards, lossless on round-trip."""
+    if urn.startswith(prefix):
+        segs = urn[len(prefix) :].split(":")
+        if len(segs) >= 4:
+            parts = model.split(".")
+            if len(parts) >= 2 and segs[2] == f"{parts[0]}-{parts[-1]}":
+                segs[2] = "~"
+            out: dict[str, Any] = {"u": ":".join(segs)}
+            if dt_name != segs[0]:
+                out["dt"] = dt_name
+            return out
+    return {"urn": urn, "dt": dt_name}
+
+
+def expand_shard_model(model: str, entry: dict[str, Any], prefix: str = URN_DEVICE_PREFIX) -> tuple[str, str]:
+    """Expand (urn, dt) from a v1 or v2 compact shard model entry."""
+    if "u" in entry:
+        segs = entry["u"].split(":")
+        dt_name = entry.get("dt") or segs[0]
+        if len(segs) >= 4 and segs[2] == "~":
+            parts = model.split(".")
+            if len(parts) >= 2:
+                segs[2] = f"{parts[0]}-{parts[-1]}"
+        return prefix + ":".join(segs), dt_name
+    return entry["urn"], entry["dt"]
 
 
 def compile_indexes(repo_root: Path) -> dict[str, Any]:
@@ -47,16 +78,14 @@ def compile_indexes(repo_root: Path) -> dict[str, Any]:
 
     miio_low_map = {str(k).lower(): v for k, v in miio2miot.items()}
 
-    # 1. Build UHCB v1 binary archive
+    # 1. Build UHCB v2 binary archive (deduplicated: canonical model:<model>, no redundant urn:/pname:)
     builder = CatalogBuilder()
     buckets: dict[str, dict[str, Any]] = {f"{i:02x}": {} for i in range(256)}
-    bucket_dts: dict[str, set[str]] = defaultdict(set)
 
     for model, meta in models_index.items():
         urn = meta["urn"]
         dt_name = meta["dt"]
-        builder.insert_json(f"urn:{model}", urn)
-        compact = {
+        compact: dict[str, Any] = {
             "urn": urn,
             "dt": dt_name,
             "v": meta.get("v", 1),
@@ -69,31 +98,34 @@ def compile_indexes(repo_root: Path) -> dict[str, Any]:
             compact["flags"] = meta["flags"]
         builder.insert_json(f"model:{model}", compact)
 
-        if meta.get("zh") or meta.get("en"):
-            pname = {}
-            if meta.get("zh"):
-                pname["zh"] = meta["zh"]
-            if meta.get("en"):
-                pname["en"] = meta["en"]
-            builder.insert_json(f"pname:{model}", pname)
-
         b = shard_bucket(model)
-        shard_entry = dict(compact)
+        shard_entry = encode_compact_urn(model, urn, dt_name, URN_DEVICE_PREFIX)
+        shard_entry["v"] = meta.get("v", 1)
+        if meta.get("zh"):
+            shard_entry["zh"] = meta["zh"]
+        if meta.get("en"):
+            shard_entry["en"] = meta["en"]
+        if meta.get("flags"):
+            shard_entry["flags"] = meta["flags"]
+
         m_low = model.lower()
-        if m_low in miio_low_map:
-            shard_entry["miio2miot"] = miio_low_map[m_low]
-        if urn in spec_patches:
-            shard_entry["patch"] = spec_patches[urn]
+        miio_entry = miio_low_map.get(m_low)
+        if miio_entry:
+            shard_entry["miio2miot"] = miio_entry
+        patch_entry = spec_patches.get(urn)
+        if patch_entry:
+            shard_entry["patch"] = patch_entry
         ov = community_overrides.get(model) or model_overrides.get(model)
         if ov:
             shard_entry["override"] = ov
             builder.insert_json(f"override:{model}", ov)
         buckets[b][model] = shard_entry
-        bucket_dts[b].add(dt_name)
 
-    for dt_name, prof in dt_profiles.items():
+    clean_dt_profiles: dict[str, Any] = {}
+    for dt_name, prof in sorted(dt_profiles.items()):
         # Store clean profile (strip redundant model_overrides map so profile:<dt> stays compact)
         clean_prof = {k: v for k, v in prof.items() if k != "model_overrides"}
+        clean_dt_profiles[dt_name] = clean_prof
         builder.insert_json(f"profile:{dt_name}", clean_prof)
 
     for lk, mval in miio_low_map.items():
@@ -107,6 +139,8 @@ def compile_indexes(repo_root: Path) -> dict[str, Any]:
 
     manifest_meta = {
         "schema_version": 1,
+        "uhcb_version": 2,
+        "shard_schema_version": 2,
         "synced_at": sync_meta.get("synced_at"),
         "total_models": len(models_index),
         "total_device_types": len(dt_profiles),
@@ -123,25 +157,38 @@ def compile_indexes(repo_root: Path) -> dict[str, Any]:
     uhcb_path.write_bytes(uhcb_bytes)
     uhcb_sha = hashlib.sha256(uhcb_bytes).hexdigest()
 
-    # 2. Write 256 O(1) static shards
+    # 2. Write centralized profiles.json + profiles.json.gz
+    profiles_payload = {
+        "schema_version": 1,
+        "profiles": clean_dt_profiles,
+    }
+    profiles_raw = (json.dumps(profiles_payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+    profiles_gz = gzip.compress(profiles_raw, compresslevel=9, mtime=0)
+    (dist_dir / "profiles.json").write_bytes(profiles_raw)
+    (dist_dir / "profiles.json.gz").write_bytes(profiles_gz)
+    profiles_sha = hashlib.sha256(profiles_raw).hexdigest()
+
+    # 3. Write 256 O(1) compact v2 static shards (.json + .json.gz)
     shard_hashes: dict[str, str] = {}
+    shard_sizes: list[int] = []
+    shard_gz_sizes: list[int] = []
     for b in sorted(buckets):
-        shard_profiles = {
-            dt_name: {k: v for k, v in dt_profiles[dt_name].items() if k != "model_overrides"}
-            for dt_name in sorted(bucket_dts[b])
-            if dt_name in dt_profiles
-        }
         payload = {
-            "schema_version": 1,
+            "schema_version": 2,
             "bucket": b,
-            "profiles": shard_profiles,
+            "profiles_url": "dist/v1/profiles.json",
+            "p": URN_DEVICE_PREFIX,
             "models": buckets[b],
         }
         raw = (json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        gz = gzip.compress(raw, compresslevel=9, mtime=0)
         (shards_out_dir / f"{b}.json").write_bytes(raw)
+        (shards_out_dir / f"{b}.json.gz").write_bytes(gz)
         shard_hashes[b] = hashlib.sha256(raw).hexdigest()
+        shard_sizes.append(len(raw))
+        shard_gz_sizes.append(len(gz))
 
-    # 3. Quick read benchmark on compiled UHCB
+    # 4. Quick read benchmark on compiled UHCB
     reader = CatalogArchiveReader(uhcb_bytes)
     sample_keys = [f"model:{m}" for m in list(models_index)[:500]]
     tb0 = time.perf_counter()
@@ -156,6 +203,11 @@ def compile_indexes(repo_root: Path) -> dict[str, Any]:
         "uhcb_sha256": uhcb_sha,
         "uhcb_entries": len(reader),
         "uhcb_us_per_lookup": round(us_per_lookup, 2),
+        "profiles_sha256": profiles_sha,
+        "profiles_bytes": len(profiles_raw),
+        "profiles_gz_bytes": len(profiles_gz),
+        "shard_median_bytes": round(statistics.median(shard_sizes)),
+        "shard_median_gz_bytes": round(statistics.median(shard_gz_sizes)),
         "compile_seconds": round(time.perf_counter() - t0, 2),
         "shard_hashes": shard_hashes,
     }

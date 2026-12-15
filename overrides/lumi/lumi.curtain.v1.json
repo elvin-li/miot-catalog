@@ -1,0 +1,29 @@
+{
+  "model": "lumi.curtain.v1",
+  "zh": "Aqara 电动窗帘",
+  "en": "Aqara Curtain Motor",
+  "homekit": {
+    "primary_service": "WindowCovering",
+    "bridge_budget_tier": "primary",
+    "demoted_aux_props": ["motor-reverse", "fault"],
+    "step_rules": { "position_inverted": false, "min_step_pct": 1 },
+    "siri_short_alias_zh": "窗帘",
+    "siri_short_alias_en": "Curtain"
+  },
+  "gemini_home": {
+    "device_type": "action.devices.types.CURTAIN",
+    "traits": ["action.devices.traits.OpenClose"],
+    "challenge_hint": "none"
+  },
+  "ha_matter": {
+    "ha_platform": "cover",
+    "device_class": "curtain",
+    "matter_device_type_hex": "0x0202"
+  },
+  "xiaoai_voice": {
+    "aliases_zh": ["窗帘", "客厅窗帘"],
+    "aliases_en": ["curtain", "living room curtain"],
+    "confirm_required_actions": []
+  },
+  "notes": "Example community override for standard lumi.curtain.v1."
+}

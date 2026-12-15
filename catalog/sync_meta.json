@@ -1,0 +1,14 @@
+{
+  "synced_at": "2026-12-15T07:14:19Z",
+  "total_models": 15288,
+  "total_device_types": 178,
+  "live_miot_instances": 15288,
+  "added_from_live": 95,
+  "updated_from_live": 26,
+  "live_sync_error": null,
+  "ble_mesh_models": 4498,
+  "miio2miot_models": 244,
+  "spec_patches": 155,
+  "community_overrides": 0,
+  "sample_specs_cached": 178
+}

@@ -1,0 +1,410 @@
+{
+  "shard_id": "03_climate_hvac",
+  "device_types": {
+    "air-conditioner": {
+      "device_type": "air-conditioner",
+      "shard": "03_climate_hvac",
+      "model_count": 749,
+      "top_vendors": [
+        "090615",
+        "123888",
+        "693948",
+        "759413",
+        "aden",
+        "ailol",
+        "aizyy",
+        "alive",
+        "aliyun",
+        "aupu",
+        "aux",
+        "ayzn",
+        "baiten",
+        "bean",
+        "beem"
+      ],
+      "sample_models": [
+        "090615.airc.a07s",
+        "090615.airc.fsair",
+        "090615.airc.hyshn1",
+        "090615.airc.k20",
+        "090615.airc.x1air",
+        "090615.aircondition.ktf",
+        "090615.aircondition.ktp",
+        "090615.aircondition.lkt",
+        "090615.aircondition.lnk",
+        "090615.aircondition.x6c"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:air-conditioner:0000A004:090615-a07s:1:0000C81A",
+        "urn:miot-spec-v2:device:air-conditioner:0000A004:090615-fsair:1:0000C81A",
+        "urn:miot-spec-v2:device:air-conditioner:0000A004:090615-hyshn1:1:0000C81A"
+      ],
+      "sample_customizes": {
+        "090615.aircondition.ktf": {
+          "append_converters": [
+            {
+              "class": "MiotClimateConv",
+              "converters": [
+                {
+                  "props": [
+                    "setmode.roomtemp"
+                  ]
+                }
+              ],
+              "services": [
+                "air_conditioner"
+              ]
+            }
+          ],
+          "current_temp_property": "setmode.roomtemp"
+        }
+      }
+    },
+    "bath-heater": {
+      "device_type": "bath-heater",
+      "shard": "03_climate_hvac",
+      "model_count": 271,
+      "top_vendors": [
+        "090615",
+        "aobrn",
+        "aupu",
+        "babai",
+        "bardis",
+        "bull",
+        "cdn",
+        "chnt",
+        "dilan",
+        "dlb",
+        "dlx",
+        "dmzz",
+        "ds2023",
+        "dsmile",
+        "fdjm99"
+      ],
+      "sample_models": [
+        "090615.bhf_light.ptxyb",
+        "aobrn.bhf_light.1",
+        "aupu.bhf_light.360ap",
+        "aupu.bhf_light.360pro",
+        "aupu.bhf_light.360t3s",
+        "aupu.bhf_light.360x3",
+        "aupu.bhf_light.360xp",
+        "aupu.bhf_light.a3e2",
+        "aupu.bhf_light.a3pro2",
+        "aupu.bhf_light.a3sp2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:bath-heater:0000A028:090615-ptxyb:1",
+        "urn:miot-spec-v2:device:bath-heater:0000A028:aobrn-1:1",
+        "urn:miot-spec-v2:device:bath-heater:0000A028:aupu-360ap:1"
+      ],
+      "sample_customizes": {
+        "aupu.bhf_light.a3spro": {
+          "select_properties": [
+            "mode",
+            "ventilate_gear"
+          ],
+          "sensor_properties": [
+            "fault",
+            "left_time",
+            "count_down"
+          ],
+          "switch_properties": [
+            "external_light",
+            "night_light"
+          ]
+        }
+      }
+    },
+    "heater": {
+      "device_type": "heater",
+      "shard": "03_climate_hvac",
+      "model_count": 148,
+      "top_vendors": [
+        "air",
+        "airdog",
+        "avail",
+        "bcase",
+        "bxh",
+        "dctrls",
+        "deocea",
+        "di8hao",
+        "dnake",
+        "duwi",
+        "fjsjdq",
+        "giot",
+        "gvs",
+        "gydzkj",
+        "helans"
+      ],
+      "sample_models": [
+        "air.heater.wda14",
+        "airdog.heater.h001",
+        "airdog.heater.n900pr",
+        "avail.heater.7801",
+        "bcase.heater.s2220",
+        "bcase.heater.s2220n",
+        "bcase.heater.s2404",
+        "bcase.heater.s2404s",
+        "bxh.heater.mj8801",
+        "dctrls.heater.common"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:heater:0000A01A:air-wda14:1",
+        "urn:miot-spec-v2:device:heater:0000A01A:airdog-h001:1",
+        "urn:miot-spec-v2:device:heater:0000A01A:airdog-n900pr:1:0000D06E"
+      ],
+      "sample_customizes": {}
+    },
+    "thermostat": {
+      "device_type": "thermostat",
+      "shard": "03_climate_hvac",
+      "model_count": 174,
+      "top_vendors": [
+        "afd",
+        "bean",
+        "boade",
+        "bogin8",
+        "bshcn",
+        "bull",
+        "bymiot",
+        "cnhdm",
+        "cubee",
+        "daikin",
+        "davell",
+        "dec",
+        "disen",
+        "dsrn",
+        "fawad"
+      ],
+      "sample_models": [
+        "afd.airrtc.a001",
+        "bean.airrtc.nt01",
+        "bean.airrtc.sd01",
+        "boade.airrtc.tms01",
+        "bogin8.airrtc.air01",
+        "bshcn.airrtc.00iems",
+        "bshcn.airrtc.120109",
+        "bshcn.airrtc.f10720",
+        "bull.airrtc.x01a01",
+        "bymiot.airrtc.ashp1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:thermostat:0000A031:afd-a001:1",
+        "urn:miot-spec-v2:device:thermostat:0000A031:bean-nt01:1:0000C822",
+        "urn:miot-spec-v2:device:thermostat:0000A031:bean-sd01:1:0000C822"
+      ],
+      "sample_customizes": {
+        "cnhdm.airrtc.wkq01": {
+          "converters": [
+            {
+              "class": "MiotClimateConv",
+              "converters": [
+                {
+                  "desc": true,
+                  "props": [
+                    "prop.2.1"
+                  ]
+                },
+                {
+                  "desc": true,
+                  "props": [
+                    "prop.2.2"
+                  ]
+                },
+                {
+                  "props": [
+                    "prop.2.3"
+                  ]
+                },
+                {
+                  "props": [
+                    "prop.2.5"
+                  ]
+                },
+                {
+                  "props": [
+                    "prop.3.1"
+                  ]
+                }
+              ],
+              "kwargs": {
+                "main_props": [
+                  "prop.2.1"
+                ]
+              },
+              "services": [
+                "thermostat"
+              ]
+            },
+            {
+              "class": "MiotClimateConv",
+              "converters": [
+                {
+                  "props": [
+                    "prop.2.8"
+                  ]
+                },
+                {
+                  "props": [
+                    "prop.2.10"
+                  ]
+                },
+                {
+                  "props": [
+                    "prop.3.1"
+                  ]
+                }
+              ],
+              "kwargs": {
+                "attr": "floor_heating",
+                "main_props": [
+                  "prop.2.8"
+                ],
+                "option": {
+                  "hvac_mode": "heat",
+                  "name": "Floor Heating",
+                  "use_unique_attr": true
+                }
+              },
+              "services": [
+                "thermostat"
+              ]
+            },
+            {
+              "class": "MiotFanConv",
+              "converters": [
+                {
+                  "desc": true,
+                  "props": [
+                    "prop.2.7"
+                  ]
+                },
+                {
+                  "props": [
+                    "prop.2.9"
+                  ]
+                }
+              ],
+              "kwargs": {
+                "attr": "fresh_air",
+                "main_props": [
+                  "prop.2.9"
+                ],
+                "option": {
+                  "name": "Fresh Air",
+                  "use_unique_attr": true
+                }
+              },
+              "services": [
+                "thermostat"
+              ]
+            }
+          ],
+          "sensor_properties": [
+            "temperature"
+          ],
+          "switch_properties": [
+            "physical_controls_locked"
+          ]
+        },
+        "cubee.airrtc.th123e": {
+          "append_converters": [
+            {
+              "class": "MiotClimateConv",
+              "converters": [
+                {
+                  "props": [
+                    "heatold.tempfloor"
+                  ]
+                }
+              ],
+              "services": [
+                "thermostat"
+              ]
+            }
+          ],
+          "current_temp_property": "tempfloor",
+          "sensor_properties": [
+            "tempfloor"
+          ]
+        }
+      }
+    },
+    "towel-rack": {
+      "device_type": "towel-rack",
+      "shard": "03_climate_hvac",
+      "model_count": 46,
+      "top_vendors": [
+        "445",
+        "awl",
+        "axent",
+        "cchome",
+        "csykj",
+        "fbis",
+        "filos",
+        "fssd",
+        "futuo1",
+        "giot",
+        "ijomoo",
+        "iot",
+        "jcy",
+        "jdjz",
+        "jyf"
+      ],
+      "sample_models": [
+        "445.tow_w.mjj1",
+        "awl.tow_w.awl1",
+        "axent.tow_w.a804",
+        "cchome.tow_w.wyj001",
+        "csykj.tow_w.xymjw",
+        "csykj.tow_w.xymjw2",
+        "csykj.tow_w.ykmjw",
+        "fbis.tow_w.strd01",
+        "fbis.tow_w.strd02",
+        "fbis.tow_w.strd03"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:towel-rack:0000A09A:445-mjj1:1",
+        "urn:miot-spec-v2:device:towel-rack:0000A09A:awl-awl1:1",
+        "urn:miot-spec-v2:device:towel-rack:0000A09A:axent-a804:1"
+      ],
+      "sample_customizes": {
+        "jyf.tow_w.ts03": {
+          "auto_cloud": true,
+          "chunk_coordinators": [
+            {
+              "interval": 31,
+              "props": [
+                "on"
+              ]
+            },
+            {
+              "interval": 41,
+              "props": [
+                "target_temperature"
+              ]
+            },
+            {
+              "interval": 51,
+              "props": [
+                "temperature"
+              ]
+            },
+            {
+              "interval": 61,
+              "props": [
+                "left_time"
+              ]
+            }
+          ],
+          "exclude_miot_properties": [
+            "mode",
+            "fault"
+          ],
+          "interval_seconds": 120
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "shard_id": "06_security_lock",
+  "device_types": {
+    "alertor": {
+      "homekit": {
+        "primary_service": "SecuritySystem",
+        "characteristics_map": {
+          "alertor.on": "SecuritySystemTargetState (bool: true->1/AwayArm, false->3/Disarm) & SecuritySystemCurrentState",
+          "alertor.alert": "SecuritySystemCurrentState (event -> 4/AlarmTriggered)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "comm_fault",
+          "alarm_shielding",
+          "line_exchange",
+          "data_cycle"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "on_to_security_state": {
+            "true": 1,
+            "false": 3
+          },
+          "alert_event_state": 4
+        },
+        "siri_short_alias_zh": "报警器",
+        "siri_short_alias_en": "Alarm"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SECURITYSYSTEM",
+        "traits": [
+          "action.devices.traits.ArmDisarm",
+          "action.devices.traits.StatusReport",
+          "action.devices.traits.OnOff"
+        ],
+        "challenge_hint": "pinNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "布防",
+          "开启报警",
+          "撤防",
+          "关闭报警",
+          "静音"
+        ],
+        "mode_synonyms_en": [
+          "arm",
+          "disarm",
+          "alarm on",
+          "alarm off",
+          "mute"
+        ],
+        "hidden_diagnostic_props": [
+          "comm_fault",
+          "data_cycle",
+          "phase_angle",
+          "line_frequency"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "comm_fault": "diagnostic",
+          "alarm_shielding": "config",
+          "silent_mode": "config",
+          "line_exchange": "config",
+          "data_cycle": "config"
+        },
+        "translation_key": "alertor",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "报警器",
+          "警报器",
+          "声光报警器",
+          "安防报警"
+        ],
+        "aliases_en": [
+          "alertor",
+          "alarm",
+          "siren"
+        ],
+        "quick_intents": [
+          "打开报警器",
+          "关闭报警器",
+          "查看报警状态"
+        ],
+        "confirm_required_actions": [
+          "alertor.on=false",
+          "reset",
+          "clear_e_quantity"
+        ]
+      },
+      "model_overrides": {
+        "htcx.alarm.dt210": {
+          "notes": "Electrical fire/power detector (航天常兴智慧用电探测器DT-210): diverges from simple alertors; exposes electrical telemetry (voltage, active_power, electric_quantity, electricity, residual_current, live_line_temp, null_line_temp, line_frequency, phase_angle), 6 fault binary sensors, 7 threshold numbers, 3 config switches, and reset/clear_e_quantity buttons.",
+          "ha_matter": {
+            "ha_platform": "sensor",
+            "device_class": "power",
+            "state_class": "measurement",
+            "matter_device_type_hex": "0x0510"
+          },
+          "homekit": {
+            "primary_service": "Switch",
+            "bridge_budget_tier": "primary"
+          }
+        }
+      }
+    },
+    "clock": {
+      "homekit": {
+        "primary_service": "TemperatureSensor",
+        "characteristics_map": {
+          "environment.temperature": "CurrentTemperature (float celsius, range -30..100, step 0.1)",
+          "environment.relative-humidity": "CurrentRelativeHumidity (uint8 percentage, range 0..100, step 1, linked HumiditySensor)",
+          "battery.battery-level": "BatteryLevel (0..100 %) & StatusLowBattery (<20% -> 1, linked BatteryService)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "current-time",
+          "time-zone-offset"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "temperature": {
+            "min": -30.0,
+            "max": 100.0,
+            "step": 0.1,
+            "unit": "celsius"
+          },
+          "relative-humidity": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "percentage"
+          }
+        },
+        "siri_short_alias_zh": "闹钟温湿度",
+        "siri_short_alias_en": "Clock Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.HumiditySetting",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "闹钟",
+          "温湿度计",
+          "时钟"
+        ],
+        "mode_synonyms_en": [
+          "clock",
+          "alarm clock",
+          "thermometer"
+        ],
+        "hidden_diagnostic_props": [
+          "battery-level"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "battery-level": "diagnostic"
+        },
+        "translation_key": "smart_clock",
+        "matter_device_type_hex": "0x0302",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "闹钟",
+          "智能闹钟",
+          "蓝牙闹钟",
+          "时钟"
+        ],
+        "aliases_en": [
+          "clock",
+          "alarm clock",
+          "smart clock"
+        ],
+        "quick_intents": [
+          "查看闹钟温度",
+          "查看闹钟湿度",
+          "闹钟电量还有多少"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "cgllc.clock.cgc1": {
+          "notes": "Qingping Bluetooth Alarm Clock: passive BLE temperature/humidity/battery sensor; use longer cloud/gateway poll interval to preserve battery.",
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 300,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": false
+            }
+          }
+        },
+        "kpin.clock.l9": {
+          "notes": "BLE Mesh clock variant (URN suffix 0000C82A); supports BLE Mesh fast-path state updates.",
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 60,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": true
+            }
+          }
+        },
+        "longwa.clock.air1": {
+          "notes": "BLE Mesh clock variant (URN suffix 0000C82A); supports BLE Mesh fast-path state updates.",
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 60,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": true
+            }
+          }
+        }
+      }
+    },
+    "doorbell": {
+      "homekit": {
+        "primary_service": "Doorbell",
+        "characteristics_map": {
+          "doorbell.doorbell-ring": "ProgrammableSwitchEvent (0=SinglePress)",
+          "doorbell.volume": "Volume (uint8 0..4 -> 0..100 % via val*25, linked Speaker)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "current_key",
+          "pressed_key",
+          "current_music"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "volume": {
+            "miot_range": [
+              0,
+              4,
+              1
+            ],
+            "hap_range": [
+              0,
+              100
+            ],
+            "scale": 25
+          }
+        },
+        "siri_short_alias_zh": "门铃",
+        "siri_short_alias_en": "Doorbell"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DOORBELL",
+        "traits": [
+          "action.devices.traits.Volume",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "门铃",
+          "叮咚门铃",
+          "门铃音量",
+          "静音"
+        ],
+        "mode_synonyms_en": [
+          "doorbell",
+          "chime",
+          "ringtone",
+          "mute"
+        ],
+        "hidden_diagnostic_props": [
+          "pressed_key",
+          "current_key"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "event",
+        "device_class": "doorbell",
+        "state_class": null,
+        "entity_category_overrides": {
+          "volume": "config",
+          "current_music": "config",
+          "current_key": "config",
+          "pressed_key": "diagnostic"
+        },
+        "translation_key": "doorbell",
+        "matter_device_type_hex": "0x000F",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "门铃",
+          "无线门铃",
+          "智能门铃"
+        ],
+        "aliases_en": [
+          "doorbell",
+          "smart doorbell",
+          "chime"
+        ],
+        "quick_intents": [
+          "打开门铃",
+          "关闭门铃",
+          "调大/调小门铃音量",
+          "切换门铃铃声"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "linp.doorbell.g04": {
+          "notes": "Self-powered Wi-Fi doorbell chime (自发电WIFI门铃2): adds on switch, volume number, current_music/current_key selects, pressed_key sensor, and play_music action."
+        }
+      }
+    },
+    "lock": {
+      "homekit": {
+        "primary_service": "LockMechanism",
+        "characteristics_map": {
+          "lock.lock-action": "LockCurrentState (1->0/Unsecured, 2->1/Secured, 3->2/Jammed) & LockTargetState",
+          "lock.ble-unlock": "LockTargetState (action -> 0/Unsecured)",
+          "door.door-state": "ContactSensorState (1->0/Closed, 2/3/4->1/Open, linked ContactSensor)",
+          "battery.battery-level": "BatteryLevel (0..100 %) & StatusLowBattery (<20% -> 1, linked BatteryService)",
+          "doorbell.doorbell-ring": "ProgrammableSwitchEvent (0=SinglePress, linked Doorbell)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "operation-position",
+          "operation-method",
+          "operation-id",
+          "current-time",
+          "lock-history-string",
+          "abnormal-data-string",
+          "door-data-string",
+          "doorbell-data-string",
+          "user-ids",
+          "credential",
+          "front-panel-version",
+          "rear-panel-version",
+          "time-zone-offset",
+          "auto-lock",
+          "not-close-timeout",
+          "motor-rotation-angle",
+          "oblique-dwell-time",
+          "door-direction"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "lock_action_to_hap": {
+            "1": 0,
+            "2": 1,
+            "3": 2
+          },
+          "door_state_to_contact": {
+            "1": 0,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          }
+        },
+        "siri_short_alias_zh": "门锁",
+        "siri_short_alias_en": "Door Lock"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LOCK",
+        "traits": [
+          "action.devices.traits.LockUnlock",
+          "action.devices.traits.SensorState",
+          "action.devices.traits.StatusReport"
+        ],
+        "challenge_hint": "pinNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "门锁",
+          "智能门锁",
+          "反锁",
+          "布防"
+        ],
+        "mode_synonyms_en": [
+          "lock",
+          "unlock",
+          "deadbolt",
+          "away lock"
+        ],
+        "hidden_diagnostic_props": [
+          "operation-id",
+          "user-ids",
+          "credential",
+          "history-time",
+          "last-history-time",
+          "lock-history-string",
+          "front-panel-version",
+          "rear-panel-version",
+          "error-code"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "lock",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery-level": "diagnostic",
+          "abnormal-condition": "diagnostic",
+          "operation-method": "diagnostic",
+          "operation-id": "diagnostic",
+          "front-panel-version": "diagnostic",
+          "rear-panel-version": "diagnostic",
+          "door-operation-volume": "config",
+          "auto-lock": "config",
+          "not-close-timeout": "config",
+          "motor-rotation-angle": "config",
+          "oblique-dwell-time": "config",
+          "door-direction": "config"
+        },
+        "translation_key": "smart_lock",
+        "matter_device_type_hex": "0x000A",
+        "poll_hint": {
+          "recommended_interval_s": 300,
+          "unreadable_props": [
+            "operation-position",
+            "operation-method",
+            "lock-action",
+            "abnormal-condition",
+            "operation-id",
+            "current-time",
+            "lock-history-string",
+            "abnormal-data-string",
+            "door-data-string",
+            "doorbell-data-string",
+            "user-ids",
+            "credential",
+            "door-operation-volume",
+            "auto-lock",
+            "not-close-timeout",
+            "motor-rotation-angle",
+            "oblique-dwell-time",
+            "door-direction"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "门锁",
+          "智能门锁",
+          "大门锁",
+          "指纹锁"
+        ],
+        "aliases_en": [
+          "door lock",
+          "smart lock",
+          "front door lock"
+        ],
+        "quick_intents": [
+          "门锁关好了吗",
+          "门锁电量还有多少",
+          "查看门锁状态",
+          "打开门锁"
+        ],
+        "confirm_required_actions": [
+          "ble-unlock",
+          "delete-lock-user",
+          "delete-unlock-method"
+        ]
+      },
+      "model_overrides": {
+        "*.lock.*": {
+          "notes": "BLE/gateway smart locks report lock_action, door_state, lock_key_id, armed_state, and timestamp via miio cloud event props (event.6,event.7,event.8,event.11 / ble_lock_events); most MIoT lock/lock-history/lock-manage properties have access=[] and cannot be polled directly."
+        }
+      }
+    },
+    "safe-box": {
+      "homekit": {
+        "primary_service": "LockMechanism",
+        "characteristics_map": {
+          "function.unlock": "LockTargetState (action -> 0/Unsecured)",
+          "safe-box.lock-event": "LockCurrentState (event -> 0/Unsecured or 1/Secured)",
+          "door.door-state": "ContactSensorState (0->0/Closed, 1->1/Open, linked ContactSensor)",
+          "battery.battery-level": "BatteryLevel (0..100 %) & StatusLowBattery (<20% -> 1, linked BatteryService)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "operation-id",
+          "abnormal-condition",
+          "user-data",
+          "vibration",
+          "user-a",
+          "user-b",
+          "user-c",
+          "user-d"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "door_state_to_contact": {
+            "0": 0,
+            "1": 1
+          }
+        },
+        "siri_short_alias_zh": "保险箱",
+        "siri_short_alias_en": "Safe Box"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LOCK",
+        "traits": [
+          "action.devices.traits.LockUnlock",
+          "action.devices.traits.SensorState",
+          "action.devices.traits.StatusReport"
+        ],
+        "challenge_hint": "pinNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "保险箱",
+          "保管箱",
+          "保险柜"
+        ],
+        "mode_synonyms_en": [
+          "safe",
+          "safe box",
+          "vault"
+        ],
+        "hidden_diagnostic_props": [
+          "operation-id",
+          "user-data",
+          "user-a",
+          "user-b",
+          "user-c",
+          "user-d"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "lock",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery-level": "diagnostic",
+          "abnormal-condition": "diagnostic",
+          "operation-id": "diagnostic",
+          "vibration": "config"
+        },
+        "translation_key": "safe_box",
+        "matter_device_type_hex": "0x000A",
+        "poll_hint": {
+          "recommended_interval_s": 300,
+          "unreadable_props": [
+            "operation-id",
+            "abnormal-condition",
+            "user-data",
+            "vibration",
+            "user-a",
+            "user-b",
+            "user-c",
+            "user-d"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "保险箱",
+          "智能保管箱",
+          "保险柜"
+        ],
+        "aliases_en": [
+          "safe box",
+          "smart safe",
+          "safe"
+        ],
+        "quick_intents": [
+          "保险箱关好了吗",
+          "保险箱电量还有多少",
+          "打开保险箱"
+        ],
+        "confirm_required_actions": [
+          "unlock",
+          "add-user",
+          "delete-user"
+        ]
+      },
+      "model_overrides": {
+        "loock.safe.v1": {
+          "notes": "Spec patch maps p:5.1 to contact-state with transform not_equal=1 (inverted open/closed boolean)."
+        },
+        "dayi.safe.dy": {
+          "notes": "MIoT spec uses typo action name 'cancle-user' (siid=5, aiid=3) instead of 'cancel-user'."
+        }
+      }
+    }
+  }
+}

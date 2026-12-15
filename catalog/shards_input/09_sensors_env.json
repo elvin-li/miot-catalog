@@ -1,0 +1,68 @@
+{
+  "shard_id": "09_sensors_env",
+  "device_types": {
+    "illumination-sensor": {
+      "device_type": "illumination-sensor",
+      "shard": "09_sensors_env",
+      "model_count": 2,
+      "top_vendors": [
+        "lumi"
+      ],
+      "sample_models": [
+        "lumi.sen_ill.agl01",
+        "lumi.sen_ill.mgl01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:illumination-sensor:0000A029:lumi-agl01:1:0000C80C",
+        "urn:miot-spec-v2:device:illumination-sensor:0000A029:lumi-mgl01:1:0000C80C"
+      ],
+      "sample_customizes": {}
+    },
+    "temperature-humidity-sensor": {
+      "device_type": "temperature-humidity-sensor",
+      "shard": "09_sensors_env",
+      "model_count": 104,
+      "top_vendors": [
+        "anseny",
+        "anymetre",
+        "beem",
+        "bemfa",
+        "bolian",
+        "bright",
+        "bull",
+        "bymiot",
+        "cgllc",
+        "cleargrass",
+        "coolki",
+        "deli",
+        "duka",
+        "espush",
+        "feibit"
+      ],
+      "sample_models": [
+        "anseny.sensor_ht.0121b",
+        "anseny.sensor_ht.0311b",
+        "anseny.sensor_ht.0314b",
+        "anseny.sensor_ht.cx0710",
+        "anseny.sensor_ht.cx920b",
+        "anymetre.sensor_ht.th7m",
+        "beem.sensor_ht.gst",
+        "bemfa.sensor_ht.dht11",
+        "bolian.sensor_ht.th",
+        "bright.sensor_ht.humit"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:temperature-humidity-sensor:0000A00A:anseny-0121b:1",
+        "urn:miot-spec-v2:device:temperature-humidity-sensor:0000A00A:anseny-0311b:1",
+        "urn:miot-spec-v2:device:temperature-humidity-sensor:0000A00A:anseny-0314b:1"
+      ],
+      "sample_customizes": {
+        "cgllc.sensor_ht.dk2": {
+          "sensor_properties": [
+            "battery_level"
+          ]
+        }
+      }
+    }
+  }
+}

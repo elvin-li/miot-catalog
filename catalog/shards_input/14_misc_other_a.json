@@ -1,0 +1,478 @@
+{
+  "shard_id": "14_misc_other_a",
+  "device_types": {
+    "ab-wheel": {
+      "device_type": "ab-wheel",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.abwheel.jfl001"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:ab-wheel:0000A0D8:xiaomi-jfl001:1"
+      ],
+      "sample_customizes": {}
+    },
+    "air-fryer": {
+      "device_type": "air-fryer",
+      "shard": "14_misc_other",
+      "model_count": 40,
+      "top_vendors": [
+        "careli",
+        "jipin",
+        "silen",
+        "tuya",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "careli.fryer.maf01",
+        "careli.fryer.maf01a",
+        "careli.fryer.maf02",
+        "careli.fryer.maf02c",
+        "careli.fryer.maf03",
+        "careli.fryer.maf03a",
+        "careli.fryer.maf04",
+        "careli.fryer.maf05a",
+        "careli.fryer.maf06a",
+        "careli.fryer.maf06b"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:air-fryer:0000A0A4:careli-maf01:1",
+        "urn:miot-spec-v2:device:air-fryer:0000A0A4:careli-maf01a:1",
+        "urn:miot-spec-v2:device:air-fryer:0000A0A4:careli-maf02:1"
+      ],
+      "sample_customizes": {
+        "xiaomi.fryer.jl12": {
+          "select_properties": [
+            "mode",
+            "double_pot_param_sync",
+            "currently_using_pot"
+          ],
+          "switch_properties": [
+            "on",
+            "*_keep_warm",
+            "end_cooking_together",
+            "turn_pot_config",
+            "*shake_food_switch",
+            "is_dual_baskets"
+          ]
+        }
+      }
+    },
+    "analyzer": {
+      "device_type": "analyzer",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "shcs"
+      ],
+      "sample_models": [
+        "shcs.analyzer.20md"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:analyzer:0000A0D5:shcs-20md:1"
+      ],
+      "sample_customizes": {}
+    },
+    "audio-video-amplifier": {
+      "device_type": "audio-video-amplifier",
+      "shard": "14_misc_other",
+      "model_count": 18,
+      "top_vendors": [
+        "aimei",
+        "cebs",
+        "hgzjjs",
+        "hope",
+        "hyin",
+        "liany",
+        "pdwdz",
+        "sbar",
+        "vidon",
+        "wise1",
+        "yihe",
+        "ymsg",
+        "yodaar",
+        "zefeng"
+      ],
+      "sample_models": [
+        "aimei.avamp.box1",
+        "cebs.avamp.amp01",
+        "hgzjjs.avamp.51m",
+        "hgzjjs.avamp.72m",
+        "hgzjjs.avamp.mini51",
+        "hope.avamp.s12",
+        "hyin.avamp.amp1",
+        "liany.avamp.amp1",
+        "pdwdz.avamp.gf01",
+        "sbar.avamp.sbar"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:audio-video-amplifier:0000A0D6:aimei-box1:1:0000C83D",
+        "urn:miot-spec-v2:device:audio-video-amplifier:0000A0D6:cebs-amp01:1",
+        "urn:miot-spec-v2:device:audio-video-amplifier:0000A0D6:hgzjjs-51m:1"
+      ],
+      "sample_customizes": {}
+    },
+    "baby-bottle-warmer": {
+      "device_type": "baby-bottle-warmer",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "tata"
+      ],
+      "sample_models": [
+        "tata.milkheat.bl1108"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:baby-bottle-warmer:0000A0AC:tata-bl1108:1"
+      ],
+      "sample_customizes": {}
+    },
+    "beauty-instrument": {
+      "device_type": "beauty-instrument",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "hzyx01",
+        "qdmyk"
+      ],
+      "sample_models": [
+        "hzyx01.beauty.m180",
+        "qdmyk.beauty.mry01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:beauty-instrument:0000A0B0:hzyx01-m180:1",
+        "urn:miot-spec-v2:device:beauty-instrument:0000A0B0:qdmyk-mry01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "boiler": {
+      "device_type": "boiler",
+      "shard": "14_misc_other",
+      "model_count": 14,
+      "top_vendors": [
+        "macro",
+        "powtek",
+        "reno",
+        "rinnai",
+        "vatti",
+        "vihtb",
+        "wanhe",
+        "wn001"
+      ],
+      "sample_models": [
+        "macro.boiler.combgl",
+        "powtek.boiler.24s4",
+        "powtek.boiler.s2",
+        "reno.boiler.mill1p",
+        "rinnai.boiler.bigg",
+        "rinnai.boiler.c35",
+        "rinnai.boiler.rg68",
+        "vatti.boiler.qh1i",
+        "vihtb.boiler.a1xq",
+        "vihtb.boiler.v100"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:boiler:0000A0E8:macro-combgl:1",
+        "urn:miot-spec-v2:device:boiler:0000A0E8:powtek-24s4:1",
+        "urn:miot-spec-v2:device:boiler:0000A0E8:powtek-s2:1"
+      ],
+      "sample_customizes": {}
+    },
+    "bracelet": {
+      "device_type": "bracelet",
+      "shard": "14_misc_other",
+      "model_count": 5,
+      "top_vendors": [
+        "hmpace",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "hmpace.bracelet.v4",
+        "xiaomi.watch.band1",
+        "xiaomi.watch.band1A",
+        "xiaomi.watch.band1S",
+        "xiaomi.watch.band2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:bracelet:0000A084:hmpace-v4:1",
+        "urn:miot-spec-v2:device:bracelet:0000A084:xiaomi-band1:1",
+        "urn:miot-spec-v2:device:bracelet:0000A084:xiaomi-band1A:1"
+      ],
+      "sample_customizes": {}
+    },
+    "breast-pump": {
+      "device_type": "breast-pump",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "youha"
+      ],
+      "sample_models": [
+        "youha.breast.s1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:breast-pump:0000A0CB:youha-s1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "car": {
+      "device_type": "car",
+      "shard": "14_misc_other",
+      "model_count": 3,
+      "top_vendors": [
+        "z9527"
+      ],
+      "sample_models": [
+        "z9527.car.chui2",
+        "z9527.car.mdd8",
+        "z9527.car.qcfh"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:car:0000A074:z9527-chui2:2",
+        "urn:miot-spec-v2:device:car:0000A074:z9527-mdd8:1",
+        "urn:miot-spec-v2:device:car:0000A074:z9527-qcfh:1"
+      ],
+      "sample_customizes": {}
+    },
+    "charging-pile": {
+      "device_type": "charging-pile",
+      "shard": "14_misc_other",
+      "model_count": 4,
+      "top_vendors": [
+        "careco"
+      ],
+      "sample_models": [
+        "careco.evc.a07a01",
+        "careco.evc.a07b01",
+        "careco.evc.d20a01",
+        "careco.evc.power1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:charging-pile:0000A0E2:careco-a07a01:1",
+        "urn:miot-spec-v2:device:charging-pile:0000A0E2:careco-a07b01:1",
+        "urn:miot-spec-v2:device:charging-pile:0000A0E2:careco-d20a01:1"
+      ],
+      "sample_customizes": {
+        "careco.evc.a07b01": {
+          "select_properties": [
+            "lock_status"
+          ]
+        }
+      }
+    },
+    "coffee-machine": {
+      "device_type": "coffee-machine",
+      "shard": "14_misc_other",
+      "model_count": 12,
+      "top_vendors": [
+        "bshcn",
+        "scishare",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "bshcn.coffee.181b0w",
+        "bshcn.coffee.181w0w",
+        "bshcn.coffee.703c09",
+        "bshcn.coffee.705c03",
+        "bshcn.coffee.707c03",
+        "bshcn.coffee.8l1b0w",
+        "bshcn.coffee.905c03",
+        "bshcn.coffee.907c05",
+        "bshcn.coffee.9181b0",
+        "bshcn.coffee.918l1b"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:coffee-machine:0000A049:bshcn-181b0w:1",
+        "urn:miot-spec-v2:device:coffee-machine:0000A049:bshcn-181w0w:1",
+        "urn:miot-spec-v2:device:coffee-machine:0000A049:bshcn-703c09:1"
+      ],
+      "sample_customizes": {}
+    },
+    "control-panel": {
+      "device_type": "control-panel",
+      "shard": "14_misc_other",
+      "model_count": 13,
+      "top_vendors": [
+        "btzn",
+        "bymiot",
+        "ltcn",
+        "miot",
+        "naner",
+        "suis",
+        "viomi",
+        "xiaomi",
+        "yeelink"
+      ],
+      "sample_models": [
+        "btzn.controller.v1",
+        "bymiot.controller.ctlv1",
+        "bymiot.controller.lumv1",
+        "bymiot.controller.v1",
+        "ltcn.controller.prov2",
+        "miot.controller.12s",
+        "naner.controller.86m",
+        "suis.controller.pad01",
+        "viomi.controller.pads",
+        "xiaomi.controller.86v1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:control-panel:0000A099:btzn-v1:1",
+        "urn:miot-spec-v2:device:control-panel:0000A099:bymiot-ctlv1:1",
+        "urn:miot-spec-v2:device:control-panel:0000A099:bymiot-lumv1:1"
+      ],
+      "sample_customizes": {
+        "xiaomi.controller.86v1": {
+          "button_actions": [
+            "wake_up",
+            "stop_alarm",
+            "homepage",
+            "light"
+          ],
+          "number_properties": [
+            "speaker.volume",
+            "brightness",
+            "theme"
+          ],
+          "select_actions": [
+            "switch_page"
+          ],
+          "select_properties": [
+            "mode",
+            "mibrain_level",
+            "mico_level",
+            "display_state",
+            "wallpaper"
+          ],
+          "switch_properties": [
+            "mute",
+            "sleep_mode",
+            "auto_screen_off",
+            "auto_screen_brightness",
+            "touch_sound",
+            "key_name_display"
+          ],
+          "text_actions": [
+            "play_text",
+            "execute_text_directive"
+          ]
+        }
+      }
+    },
+    "cooker": {
+      "device_type": "cooker",
+      "shard": "14_misc_other",
+      "model_count": 56,
+      "top_vendors": [
+        "chunmi",
+        "dicook",
+        "imibar",
+        "nezha",
+        "tokit",
+        "tuya",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "chunmi.cooker.017meu",
+        "chunmi.cooker.c301",
+        "chunmi.cooker.cmwy3",
+        "chunmi.cooker.cmwy4",
+        "chunmi.cooker.eh1",
+        "chunmi.cooker.eh3",
+        "chunmi.cooker.eh401",
+        "chunmi.cooker.eh402",
+        "chunmi.cooker.js5",
+        "chunmi.cooker.k1pro1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:cooker:0000A00B:chunmi-017meu:1:0000D06B",
+        "urn:miot-spec-v2:device:cooker:0000A00B:chunmi-c301:1",
+        "urn:miot-spec-v2:device:cooker:0000A00B:chunmi-cmwy3:1"
+      ],
+      "sample_customizes": {}
+    },
+    "cooking-machine": {
+      "device_type": "cooking-machine",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "jyaiot"
+      ],
+      "sample_models": [
+        "jyaiot.cm.ccj01",
+        "jyaiot.cm.jycj01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:cooking-machine:0000A058:jyaiot-ccj01:1",
+        "urn:miot-spec-v2:device:cooking-machine:0000A058:jyaiot-jycj01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "cooler": {
+      "device_type": "cooler",
+      "shard": "14_misc_other",
+      "model_count": 4,
+      "top_vendors": [
+        "szkfd",
+        "xiaomi",
+        "zw1688"
+      ],
+      "sample_models": [
+        "szkfd.cooler.k50",
+        "szkfd.cooler.k58",
+        "xiaomi.cooler.r02p",
+        "zw1688.cooler.s1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:cooler:0000A0DC:szkfd-k50:1",
+        "urn:miot-spec-v2:device:cooler:0000A0DC:szkfd-k58:1",
+        "urn:miot-spec-v2:device:cooler:0000A0DC:xiaomi-r02p:1"
+      ],
+      "sample_customizes": {}
+    },
+    "cup": {
+      "device_type": "cup",
+      "shard": "14_misc_other",
+      "model_count": 5,
+      "top_vendors": [
+        "bwlife",
+        "fgds",
+        "qjkj",
+        "ym001"
+      ],
+      "sample_models": [
+        "bwlife.cup.01",
+        "fgds.cup.fg01",
+        "qjkj.cup.qjz001",
+        "ym001.cup.ymdrb",
+        "ym001.cup.ymjbb"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:cup:0000A086:bwlife-01:1",
+        "urn:miot-spec-v2:device:cup:0000A086:fgds-fg01:1",
+        "urn:miot-spec-v2:device:cup:0000A086:qjkj-qjz001:1"
+      ],
+      "sample_customizes": {}
+    },
+    "dimmer": {
+      "device_type": "dimmer",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "miot"
+      ],
+      "sample_models": [
+        "miot.dimmer.hhh"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:dimmer:0000A03C:miot-hhh:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

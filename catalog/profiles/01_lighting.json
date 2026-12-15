@@ -1,0 +1,426 @@
+{
+  "shard_id": "01_lighting",
+  "device_types": {
+    "carlight": {
+      "homekit": {
+        "primary_service": "Lightbulb",
+        "characteristics_map": {
+          "ambient-light.on / carlinkage.app-on-off": "On (bool; fallback to carlinkage.app-on-off or ambient-light.toggle action)",
+          "ambient-light.brightness": "Brightness (uint8 1..100% -> 0..100 int)",
+          "ambient-light.color": "Hue + Saturation (uint32 RGB 0x000000..0xFFFFFF <-> HSV)",
+          "carlinkage.car-battery-level": "BatteryLevel (optional BatteryService subservice, 1..100%)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "ambient-light.parking-lights",
+          "ambient-light.flow",
+          "ambient-light.flow-speed-level",
+          "carlinkage.follow-near-light",
+          "carlinkage.auto-hold-on",
+          "carlinkage.headlamp-delay",
+          "carlinkage.time-lapse-lighting",
+          "carlinkage.park-assist-on",
+          "carlinkage.park-assist-lighting",
+          "carlinkage.charging-linkage-on",
+          "carlinkage.charge-linkage-light",
+          "carlinkage.auto-hold-mode",
+          "carlinkage.car-delay-close",
+          "carlinkage.linkage-power-mode",
+          "carlinkage.function-code",
+          "carlinkage.custom-color",
+          "debug.speed",
+          "debug.ram-log-a",
+          "debug.ram-log-b",
+          "debug.ram-log-c",
+          "debug.ram-log-d",
+          "debug.ram-log-e",
+          "debug.ram-log-f",
+          "debug.ram-log-g",
+          "debug.ram-log-h",
+          "debug.ram-log-i",
+          "debug.ram-log-j",
+          "debug.ram-log-k",
+          "debug.ram-log-l",
+          "supplement.hot-spot-addr",
+          "supplement.hot-spot-init"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "brightness_range": [1, 100],
+          "brightness_step": 1,
+          "rgb_range": [0, 16777215],
+          "rgb_encoding": "uint24_0xRRGGBB_to_hsv",
+          "power_fallback": "use_carlinkage_app_on_off_or_toggle_when_on_prop_absent"
+        },
+        "siri_short_alias_zh": "车载氛围灯",
+        "siri_short_alias_en": "Car Ambient Light"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LIGHT",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["常亮", "呼吸", "流光", "低速", "高速"],
+        "mode_synonyms_en": ["Steady", "Breathing", "Flow", "Low", "High"],
+        "hidden_diagnostic_props": [
+          "carlinkage.function-code",
+          "carlinkage.linkage-power-mode",
+          "debug.speed",
+          "debug.ram-log-a",
+          "debug.ram-log-b",
+          "debug.ram-log-c",
+          "debug.ram-log-d",
+          "debug.ram-log-e",
+          "debug.ram-log-f",
+          "debug.ram-log-g",
+          "debug.ram-log-h",
+          "debug.ram-log-i",
+          "debug.ram-log-j",
+          "debug.ram-log-k",
+          "debug.ram-log-l",
+          "supplement.hot-spot-addr",
+          "supplement.hot-spot-init"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "light",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "carlinkage.car-battery-level": "diagnostic",
+          "carlinkage.linkage-power-mode": "diagnostic",
+          "carlinkage.car-delay-close": "config",
+          "carlinkage.follow-near-light": "config",
+          "carlinkage.auto-hold-on": "config",
+          "carlinkage.auto-hold-mode": "config",
+          "carlinkage.headlamp-delay": "config",
+          "carlinkage.time-lapse-lighting": "config",
+          "carlinkage.park-assist-on": "config",
+          "carlinkage.park-assist-lighting": "config",
+          "carlinkage.charging-linkage-on": "config",
+          "carlinkage.charge-linkage-light": "config",
+          "supplement.hot-spot-addr": "diagnostic",
+          "supplement.hot-spot-init": "diagnostic"
+        },
+        "translation_key": "car_ambient_light",
+        "matter_device_type_hex": "0x010D",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "carlinkage.function-code"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["车载氛围灯", "车内氛围灯", "汽车氛围灯", "车载灯"],
+        "aliases_en": ["Car Light", "Car Ambient Light", "In-Car Light"],
+        "quick_intents": [
+          "打开车载氛围灯",
+          "关闭车载氛围灯",
+          "车载氛围灯调亮一点",
+          "车载氛围灯换成蓝色",
+          "开启流光模式"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "careco.carlight.p601": {
+          "notes": "Sample spec lacks ambient-light.on (uses carlinkage.app-on-off or toggle action), defines duplicate flow-speed-level properties (iid 7 speed vs iid 8 effect), write-only carlinkage.function-code, and debug.ram-log-a..l strings."
+        }
+      }
+    },
+    "light": {
+      "homekit": {
+        "primary_service": "Lightbulb",
+        "characteristics_map": {
+          "light.on": "On (bool)",
+          "light.brightness": "Brightness (uint8 1..100% -> 1..100; scale uint32 1..65535 -> 1..100 on legacy Yeelight BLE Mesh)",
+          "light.color-temperature": "ColorTemperature (Mired = round(1000000 / Kelvin), clamped to [140, 500])",
+          "light.color": "Hue + Saturation (uint32 RGB 0x000000..0xFFFFFF <-> HSV)",
+          "ambient-light.on / bg_on": "Lightbulb (secondary subservice on dual-zone ceiling/strip models)",
+          "fan.on / fan.fan-level": "Fanv2 (secondary subservice on fan-light models)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "default-power-on-state",
+          "flex-switch",
+          "off-delay-time",
+          "delay",
+          "delaytime",
+          "light-on-gradient-time",
+          "light-off-gradient-time",
+          "gradient-duration",
+          "minimum-brightness",
+          "lowest-brightness",
+          "adaptive-startup",
+          "night-light-switch",
+          "remote",
+          "senceslc",
+          "sencea",
+          "senceb",
+          "sencec",
+          "senced",
+          "remoteadra",
+          "remoteadrb",
+          "remoteadrc",
+          "remoteadrd",
+          "remoteadre",
+          "remoteadrf",
+          "binding-id",
+          "debug-mode",
+          "eng-mode",
+          "factory-reset",
+          "para-reset",
+          "fault"
+        ],
+        "mired_clamp": [140, 500],
+        "step_rules": {
+          "brightness_range": [1, 100],
+          "brightness_step": 1,
+          "color_temperature_kelvin_default": [2700, 6500],
+          "color_temperature_conversion": "mired = clamp(round(1000000 / kelvin), 140, 500); kelvin = clamp(round(1000000 / mired), min_k, max_k)",
+          "rgb_encoding": "uint24_0xRRGGBB_to_hsv",
+          "turn_on_brightness_zero_guard": true
+        },
+        "siri_short_alias_zh": "灯",
+        "siri_short_alias_en": "Light"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LIGHT",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none (expose secondary ambient backlight or integrated ceiling fan as distinct sub-endpoint when present)",
+        "mode_synonyms_zh": ["日光", "夜灯", "阅读", "会客", "温馨", "影院", "彩光", "流光"],
+        "mode_synonyms_en": ["Daylight", "Night Light", "Reading", "Hospitality", "Warm", "Movie", "Color", "Flow"],
+        "hidden_diagnostic_props": [
+          "default-power-on-state",
+          "flex-switch",
+          "setmode.remote",
+          "setmode.senceslc",
+          "setmode.remoteadra",
+          "setmode.remoteadrb",
+          "setmode.remoteadrc",
+          "setmode.remoteadrd",
+          "setmode.remoteadre",
+          "setmode.remoteadrf",
+          "debug-mode",
+          "eng-mode",
+          "device-version",
+          "binding-id",
+          "para-reset",
+          "factory-reset"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "light",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "default-power-on-state": "config",
+          "flex-switch": "config",
+          "light-on-gradient-time": "config",
+          "light-off-gradient-time": "config",
+          "off-delay-time": "config",
+          "minimum-brightness": "config",
+          "night-light-switch": "config",
+          "adaptive-startup": "config",
+          "fault": "diagnostic",
+          "device-version": "diagnostic"
+        },
+        "translation_key": "light",
+        "matter_device_type_hex": "0x010C",
+        "poll_hint": {
+          "recommended_interval_s": 10,
+          "unreadable_props": [
+            "setmode.remote",
+            "setmode.senceslc"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["灯", "吸顶灯", "台灯", "灯泡", "灯带", "射灯", "筒灯", "吊灯", "氛围灯"],
+        "aliases_en": ["Light", "Lamp", "Ceiling Light", "Bulb", "Light Strip", "Downlight"],
+        "quick_intents": [
+          "开灯",
+          "关灯",
+          "把灯调亮一点",
+          "把灯调暗一点",
+          "调成暖光",
+          "调成冷白光",
+          "打开夜灯模式",
+          "切换灯光模式"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "yeelink.light.ml1": {
+          "notes": "BLE Mesh template uses uint32 brightness range [1, 65535]; rescale linearly to 1..100%."
+        },
+        "yeelink.light.ml2": {
+          "notes": "BLE Mesh template uses uint32 brightness range [1, 65535]; rescale linearly to 1..100%."
+        },
+        "yeelink.light.ml3": {
+          "notes": "BLE Mesh template uses uint32 brightness range [1, 65535]; rescale linearly to 1..100%."
+        },
+        "yeelink.light.mbulb3": {
+          "notes": "BLE Mesh template uses uint32 brightness range [1, 65535] and drops service s:3 via spec_patches."
+        },
+        "yeelink.light.mbulb5": {
+          "notes": "BLE Mesh template uses uint32 brightness range [1, 65535] (brightness-only 0000C801)."
+        },
+        "yeelink.light.ml9": {
+          "notes": "Color temperature range is [3000, 6400] K instead of [2700, 6500] K."
+        },
+        "yeelink.light.ml11": {
+          "notes": "Color temperature range is [2700, 5700] K."
+        },
+        "linp.light.n3bcw": {
+          "notes": "Color temperature range is [2700, 5700] K."
+        },
+        "yeelink.light.*": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 20,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": true
+            }
+          },
+          "notes": "Vendor customize disables chunk_coordinators and sets 20s polling; bg_on/init_power_opt/fan_init_power_opt exposed as switches."
+        },
+        "mijia.light.*": {
+          "notes": "Requires cloud_delay_update: 7s after command execution before state refresh."
+        },
+        "leishi.light.*": {
+          "notes": "Exclude remote/scene/scens/scenes services and default.user_save/professional_setting.delay props."
+        },
+        "opple.light.dcfan2": {
+          "notes": "Compound fan-light: attach secondary Fanv2 / ha_platform fan subservice for fan.on and fan_advance.speed."
+        },
+        "shhf.light.sfla12": {
+          "notes": "Compound fan-light: attach secondary Fanv2 / ha_platform fan subservice for fan.on and fan_level."
+        },
+        "philips.light.strip3": {
+          "notes": "Spec patch drops s:1, s:3, p:2.2; exposes rhythm toggle button and rhythm sensitivity/animation."
+        }
+      }
+    },
+    "night-light": {
+      "homekit": {
+        "primary_service": "Lightbulb",
+        "characteristics_map": {
+          "light.on": "On (bool)",
+          "light.brightness": "Brightness (uint8 1..100% -> 1..100)",
+          "light.color-temperature": "ColorTemperature (Mired = round(1000000 / Kelvin), clamped to [140, 500])",
+          "battery.battery-level": "BatteryLevel (BatteryService subservice, 0..100%)",
+          "battery.charging-state": "ChargingState (BatteryService subservice)",
+          "motion.no-motion-seconds": "MotionDetected (MotionSensor subservice on BLE beacon models)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "device-status.mode",
+          "device-status.test",
+          "log.time"
+        ],
+        "mired_clamp": [140, 500],
+        "step_rules": {
+          "brightness_range": [1, 100],
+          "brightness_step": 1,
+          "color_temperature_kelvin": [2700, 5000],
+          "color_temperature_conversion": "mired = clamp(round(1000000 / kelvin), 140, 500); kelvin = clamp(round(1000000 / mired), 2700, 5000)"
+        },
+        "siri_short_alias_zh": "夜灯",
+        "siri_short_alias_en": "Night Light"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LIGHT",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["自定义", "前灯", "抽屉", "暖光", "夜灯", "自动感应"],
+        "mode_synonyms_en": ["Custom", "Front", "Drawer", "Warm", "Night Light", "Auto"],
+        "hidden_diagnostic_props": [
+          "device-status.test",
+          "log.time",
+          "battery.battery-level",
+          "battery.charging-state"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "light",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery.battery-level": "diagnostic",
+          "battery.charging-state": "diagnostic",
+          "device-status.mode": "config",
+          "device-status.test": "diagnostic",
+          "log.time": "diagnostic"
+        },
+        "translation_key": "night_light",
+        "matter_device_type_hex": "0x010C",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "battery.charging-state",
+            "log.time"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["夜灯", "小夜灯", "感应夜灯", "床头夜灯"],
+        "aliases_en": ["Night Light", "Bedside Night Light", "Sensor Night Light"],
+        "quick_intents": [
+          "打开夜灯",
+          "关闭夜灯",
+          "夜灯调暗一点",
+          "夜灯调成暖光",
+          "查询夜灯电量"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "yeelink.light.nl1": {
+          "homekit": {
+            "primary_service": "MotionSensor",
+            "bridge_budget_tier": "primary",
+            "siri_short_alias_zh": "夜灯人体感应",
+            "siri_short_alias_en": "Night Light Motion"
+          },
+          "ha_matter": {
+            "ha_platform": "binary_sensor",
+            "device_class": "motion",
+            "state_class": null,
+            "matter_device_type_hex": "0x0107",
+            "poll_hint": {
+              "recommended_interval_s": 15,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": false
+            }
+          },
+          "notes": "Xiaomi Night Light 2 Bluetooth (use_ble_object: true, motion_timeout: 120s, sensor_attributes: ['no_motion_seconds']) reports passive BLE motion/illuminance/battery events without active remote light-switch control."
+        },
+        "careco.nlight.o654": {
+          "notes": "MIoT spec defines light (iid 7) and device-status (iid 8) properties with empty access arrays; battery.charging-state and log.time are non-pollable."
+        }
+      }
+    }
+  }
+}

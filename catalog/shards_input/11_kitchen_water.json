@@ -1,0 +1,712 @@
+{
+  "shard_id": "11_kitchen_water",
+  "device_types": {
+    "electric-steamer": {
+      "device_type": "electric-steamer",
+      "shard": "11_kitchen_water",
+      "model_count": 1,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.esteamer.mes01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:electric-steamer:0000A0C9:xiaomi-mes01:1"
+      ],
+      "sample_customizes": {
+        "xiaomi.esteamer.mes01": {
+          "button_actions": [
+            "start_cook",
+            "pause",
+            "cancel_cooking",
+            "resume_cook"
+          ],
+          "number_properties": [
+            "target_temperature",
+            "target_time",
+            "reservation_left_time",
+            "keep_warm_time"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "left_time",
+            "keep_warm_left_time"
+          ],
+          "switch_properties": [
+            "auto_keep_warm"
+          ]
+        }
+      }
+    },
+    "ice-maker": {
+      "device_type": "ice-maker",
+      "shard": "11_kitchen_water",
+      "model_count": 3,
+      "top_vendors": [
+        "qdjm",
+        "yimilx"
+      ],
+      "sample_models": [
+        "qdjm.icemake.fkzbj",
+        "qdjm.icemake.jmzbj",
+        "yimilx.icemake.ymzbj"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:ice-maker:0000A0C6:qdjm-fkzbj:1",
+        "urn:miot-spec-v2:device:ice-maker:0000A0C6:qdjm-jmzbj:1",
+        "urn:miot-spec-v2:device:ice-maker:0000A0C6:yimilx-ymzbj:1"
+      ],
+      "sample_customizes": {}
+    },
+    "induction-cooker": {
+      "device_type": "induction-cooker",
+      "shard": "11_kitchen_water",
+      "model_count": 26,
+      "top_vendors": [
+        "chunmi",
+        "tokit",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "chunmi.ihcooker.cb",
+        "chunmi.ihcooker.cbhw",
+        "chunmi.ihcooker.chefnic",
+        "chunmi.ihcooker.double",
+        "chunmi.ihcooker.eg1",
+        "chunmi.ihcooker.exp1",
+        "chunmi.ihcooker.hk1",
+        "chunmi.ihcooker.korea1",
+        "chunmi.ihcooker.lft01",
+        "chunmi.ihcooker.slim"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:induction-cooker:0000A033:chunmi-cb:1",
+        "urn:miot-spec-v2:device:induction-cooker:0000A033:chunmi-cbhw:1",
+        "urn:miot-spec-v2:device:induction-cooker:0000A033:chunmi-chefnic:1"
+      ],
+      "sample_customizes": {
+        "chunmi.ihcooker.v2": {
+          "button_actions": [
+            "cancel_cooking",
+            "pause"
+          ],
+          "number_properties": [
+            "heat_level"
+          ],
+          "select_actions": [
+            "start_cook"
+          ],
+          "sensor_properties": [
+            "left_time",
+            "working_time",
+            "temperature",
+            "target_temperature",
+            "fire_gears",
+            "phase",
+            "cook_time",
+            "appoint_time",
+            "pause_time",
+            "step_time",
+            "error_code",
+            "recpe_type"
+          ],
+          "switch_properties": [
+            "induction_cooker.on",
+            "buzzer_mark"
+          ]
+        }
+      }
+    },
+    "juicer": {
+      "device_type": "juicer",
+      "shard": "11_kitchen_water",
+      "model_count": 17,
+      "top_vendors": [
+        "chunmi",
+        "pinlo",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "chunmi.juicer.a1",
+        "chunmi.juicer.jym1",
+        "chunmi.juicer.jym2",
+        "chunmi.juicer.jym3",
+        "chunmi.juicer.jym4",
+        "chunmi.juicer.mx1",
+        "chunmi.juicer.twa1",
+        "chunmi.juicer.uka1",
+        "pinlo.juicer.pbj",
+        "pinlo.juicer.pbjs1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:juicer:0000A04D:chunmi-a1:1",
+        "urn:miot-spec-v2:device:juicer:0000A04D:chunmi-jym1:1",
+        "urn:miot-spec-v2:device:juicer:0000A04D:chunmi-jym2:1"
+      ],
+      "sample_customizes": {
+        "xiaomi.juicer.dems2": {
+          "button_actions": [
+            "start_cook",
+            "cancel_cooking",
+            "resume_cook",
+            "set_recipe",
+            "pause"
+          ],
+          "number_properties": [
+            "keep_warm_time",
+            "target_temperature",
+            "working_level",
+            "target_time"
+          ],
+          "select_properties": [
+            "cook_mode"
+          ],
+          "sensor_properties": [
+            "status",
+            "fault",
+            "left_time",
+            "tank_status",
+            "timeout_time",
+            "boiling_point"
+          ],
+          "switch_properties": [
+            "alarm",
+            "pot_lift_memory",
+            "auto_keep_warm",
+            "auto_screen_on"
+          ]
+        }
+      }
+    },
+    "kettle": {
+      "device_type": "kettle",
+      "shard": "11_kitchen_water",
+      "model_count": 25,
+      "top_vendors": [
+        "ghome",
+        "golden",
+        "lxk",
+        "morfun",
+        "wxjzkj",
+        "xiaomi",
+        "xptech",
+        "yunmi"
+      ],
+      "sample_models": [
+        "ghome.kettle.sf009",
+        "golden.kettle.wd01ei",
+        "lxk.kettle.ysj",
+        "morfun.kettle.mf809",
+        "wxjzkj.kettle.lxj001",
+        "wxjzkj.kettle.lxj002",
+        "xiaomi.kettle.mek01",
+        "xiaomi.kettle.mek02",
+        "xiaomi.kettle.mek101",
+        "xiaomi.kettle.mek21"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:kettle:0000A009:ghome-sf009:1",
+        "urn:miot-spec-v2:device:kettle:0000A009:golden-wd01ei:1",
+        "urn:miot-spec-v2:device:kettle:0000A009:lxk-ysj:1"
+      ],
+      "sample_customizes": {
+        "xiaomi.kettle.v20": {
+          "binary_sensor_properties": [
+            "kettle_lifting"
+          ],
+          "button_actions": [
+            "stop_work"
+          ],
+          "number_properties": [
+            "target_temperature",
+            "keep_warm_temperature",
+            "keep_warm_time",
+            "target_mode"
+          ],
+          "sensor_properties": [
+            "status",
+            "temperature",
+            "warming_time"
+          ],
+          "switch_properties": [
+            "on",
+            "auto_keep_warm",
+            "no_disturb",
+            "custom_knob_temp",
+            "lift_remember_temp",
+            "boiling_reminder",
+            "keep_warm_reminder"
+          ]
+        }
+      }
+    },
+    "microwave-oven": {
+      "device_type": "microwave-oven",
+      "shard": "11_kitchen_water",
+      "model_count": 7,
+      "top_vendors": [
+        "chunmi",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "chunmi.microwave.cmwb3",
+        "chunmi.microwave.cmwk2",
+        "chunmi.microwave.n20l01",
+        "chunmi.microwave.n20l02",
+        "viomi.microwave.v1",
+        "xiaomi.microwave.cm20l",
+        "xiaomi.microwave.cm20l2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:microwave-oven:0000A032:chunmi-cmwb3:2",
+        "urn:miot-spec-v2:device:microwave-oven:0000A032:chunmi-cmwk2:1",
+        "urn:miot-spec-v2:device:microwave-oven:0000A032:chunmi-n20l01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "oven": {
+      "device_type": "oven",
+      "shard": "11_kitchen_water",
+      "model_count": 91,
+      "top_vendors": [
+        "alsmai",
+        "bshcn",
+        "chunmi",
+        "hxrcj",
+        "hzft",
+        "tokit",
+        "vatti",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "alsmai.oven.a0120g",
+        "alsmai.oven.a0120h",
+        "alsmai.oven.a0140e",
+        "alsmai.oven.a0140f",
+        "alsmai.oven.a0160i",
+        "alsmai.oven.a0160j",
+        "alsmai.oven.a02202",
+        "alsmai.oven.a22201",
+        "bshcn.oven.0dxb0w",
+        "bshcn.oven.0e8b0w"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:oven:0000A04E:alsmai-a0120g:1",
+        "urn:miot-spec-v2:device:oven:0000A04E:alsmai-a0120h:1",
+        "urn:miot-spec-v2:device:oven:0000A04E:alsmai-a0140e:1"
+      ],
+      "sample_customizes": {}
+    },
+    "pet-drinking-fountain": {
+      "device_type": "pet-drinking-fountain",
+      "shard": "11_kitchen_water",
+      "model_count": 11,
+      "top_vendors": [
+        "haibao",
+        "jxdh",
+        "mmgg",
+        "skyrc",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "haibao.pet_waterer.mm2",
+        "jxdh.pet_waterer.cw001",
+        "mmgg.pet_waterer.s1",
+        "mmgg.pet_waterer.s4",
+        "mmgg.pet_waterer.wi11",
+        "skyrc.pet_waterer.fre1",
+        "skyrc.pet_waterer.fres2",
+        "xiaomi.pet_waterer.002",
+        "xiaomi.pet_waterer.70m2",
+        "xiaomi.pet_waterer.iv02"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:pet-drinking-fountain:0000A067:haibao-mm2:1",
+        "urn:miot-spec-v2:device:pet-drinking-fountain:0000A067:jxdh-cw001:1",
+        "urn:miot-spec-v2:device:pet-drinking-fountain:0000A067:mmgg-s1:1"
+      ],
+      "sample_customizes": {
+        "mmgg.pet_waterer.s1": {
+          "binary_sensor_properties": [
+            "no_water_flag",
+            "pump_block_flag",
+            "lid_up_flag"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "reset_clean_time"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "remain_clean_time",
+            "fault",
+            "filter_left_time",
+            "no_water_time"
+          ]
+        },
+        "mmgg.pet_waterer.s4": {
+          "binary_sensor_properties": [
+            "no_water_flag",
+            "pump_block_flag"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "reset_clean_time"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "remain_clean_time",
+            "fault",
+            "filter_left_time",
+            "no_water_time"
+          ]
+        },
+        "mmgg.pet_waterer.wi11": {
+          "binary_sensor_properties": [
+            "no_water_flag",
+            "pump_block_flag",
+            "lid_up_flag"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "reset_clean_time"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "remain_clean_time",
+            "fault",
+            "filter_left_time",
+            "no_water_time"
+          ]
+        },
+        "xiaomi.pet_waterer.70m2": {
+          "binary_sensor_properties": [
+            "water_shortage_status",
+            "usb_insert_state",
+            "low_battery",
+            "pump_block",
+            "fault"
+          ],
+          "button_actions": [
+            "reset_filter_life"
+          ],
+          "chunk_coordinators": [
+            {
+              "interval": 15,
+              "props": [
+                "status",
+                "water_shortage_status",
+                "pump_block",
+                "fault"
+              ]
+            },
+            {
+              "interval": 30,
+              "props": [
+                "battery_level",
+                "charging_state",
+                "low_battery",
+                "usb_insert_state"
+              ]
+            },
+            {
+              "interval": 60,
+              "props": [
+                "mode",
+                "out_water_interval",
+                "no_disturb",
+                "physical_controls_locked",
+                "time_period_start",
+                "time_period_end"
+              ]
+            },
+            {
+              "interval": 300,
+              "props": [
+                "filter_life_level",
+                "filter_left_time"
+              ]
+            }
+          ],
+          "exclude_miot_properties": [
+            "event_time",
+            "event_mode",
+            "event_water",
+            "event_timezone",
+            "factory_mode_switch"
+          ],
+          "number_properties": [
+            "out_water_interval"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "status",
+            "filter_life_level",
+            "filter_left_time",
+            "battery_level",
+            "charging_state"
+          ],
+          "switch_properties": [
+            "no_disturb",
+            "physical_controls_locked"
+          ],
+          "time_properties": [
+            "time_period_start",
+            "time_period_end"
+          ]
+        },
+        "xiaomi.pet_waterer.iv02": {
+          "binary_sensor_properties": [
+            "water_shortage_status"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "low_battery",
+            "pump_block"
+          ],
+          "exclude_miot_properties": [
+            "time_period_start",
+            "time_period_end",
+            "event_timezone"
+          ],
+          "number_properties": [
+            "out_water_interval"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "status",
+            "event_mode",
+            "event_water"
+          ],
+          "switch_properties": [
+            "on",
+            "no_disturb"
+          ]
+        }
+      }
+    },
+    "pressure-cooker": {
+      "device_type": "pressure-cooker",
+      "shard": "11_kitchen_water",
+      "model_count": 8,
+      "top_vendors": [
+        "chunmi",
+        "tokit",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "chunmi.pre_cooker.dylg5",
+        "chunmi.pre_cooker.eh1",
+        "chunmi.pre_cooker.mini1",
+        "chunmi.pre_cooker.tk5",
+        "tokit.pre_cooker.tkih1",
+        "xiaomi.pre_cooker.eh2",
+        "xiaomi.pre_cooker.eh3",
+        "xiaomi.pre_cooker.eh4"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:pressure-cooker:0000A04B:chunmi-dylg5:1",
+        "urn:miot-spec-v2:device:pressure-cooker:0000A04B:chunmi-eh1:1",
+        "urn:miot-spec-v2:device:pressure-cooker:0000A04B:chunmi-mini1:1"
+      ],
+      "sample_customizes": {
+        "chunmi.pre_cooker.mini1": {
+          "binary_sensor_properties": [
+            "cover_state",
+            "cook_finish_flag"
+          ],
+          "button_actions": [
+            "cancel_cooking"
+          ],
+          "select_actions": [
+            "start_cook"
+          ],
+          "sensor_properties": [
+            "status",
+            "left_time",
+            "temperature",
+            "cook_time",
+            "taste",
+            "cook_status",
+            "press_status",
+            "error_code"
+          ],
+          "switch_properties": [
+            "finish_push"
+          ]
+        }
+      }
+    },
+    "water-dispenser": {
+      "device_type": "water-dispenser",
+      "shard": "11_kitchen_water",
+      "model_count": 43,
+      "top_vendors": [
+        "chunmi",
+        "creiot",
+        "era",
+        "morfun",
+        "xiaomi",
+        "yimilx",
+        "ym001",
+        "yunmi"
+      ],
+      "sample_models": [
+        "chunmi.ysj.tsa1",
+        "chunmi.ysj.tsa1p",
+        "chunmi.ysj.tsj13",
+        "chunmi.ysj.tsj7",
+        "chunmi.ysj.tsj9",
+        "creiot.ysj.wd01ei",
+        "era.ysj.b65",
+        "morfun.ysj.mf208",
+        "morfun.ysj.mf213",
+        "xiaomi.ysj.2zx"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:water-dispenser:0000A0A1:chunmi-tsa1:3",
+        "urn:miot-spec-v2:device:water-dispenser:0000A0A1:chunmi-tsa1p:3",
+        "urn:miot-spec-v2:device:water-dispenser:0000A0A1:chunmi-tsj13:1"
+      ],
+      "sample_customizes": {
+        "era.ysj.b65": {
+          "number_properties": [
+            "out_water_volume",
+            "feidian"
+          ],
+          "select_properties": [
+            "mode",
+            "filter_reset"
+          ],
+          "sensor_properties": [
+            "status",
+            "current_water",
+            "filter_life_level"
+          ]
+        },
+        "xiaomi.ysj.v2": {
+          "binary_sensor_properties": [
+            "whether_have_water"
+          ],
+          "number_properties": [
+            "target_temperature"
+          ],
+          "select_properties": [
+            "mode",
+            "rinse_status"
+          ],
+          "sensor_properties": [
+            "status",
+            "temperature",
+            "rinse_progress",
+            "store_timeout"
+          ],
+          "switch_properties": [
+            "icing",
+            "child_lock",
+            "drink_remind",
+            "switch_button",
+            "buzzer_enable"
+          ]
+        }
+      }
+    },
+    "water-heater": {
+      "device_type": "water-heater",
+      "shard": "11_kitchen_water",
+      "model_count": 164,
+      "top_vendors": [
+        "aden",
+        "avail",
+        "cycle",
+        "disen",
+        "dsrn",
+        "eafly",
+        "hzft",
+        "ikecin",
+        "iwarm",
+        "linked",
+        "macro",
+        "noritz",
+        "outes",
+        "phnix",
+        "pingke"
+      ],
+      "sample_models": [
+        "aden.waterheater.ash200",
+        "avail.waterheater.7a01",
+        "cycle.waterheater.d1",
+        "disen.waterheater.slm6",
+        "dsrn.waterheater.slm6",
+        "eafly.waterheater.17sk",
+        "eafly.waterheater.qb001",
+        "hzft.waterheater.d1301i",
+        "hzft.waterheater.mx16t1",
+        "ikecin.waterheater.ir8"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:water-heater:0000A02A:aden-ash200:1",
+        "urn:miot-spec-v2:device:water-heater:0000A02A:avail-7a01:1",
+        "urn:miot-spec-v2:device:water-heater:0000A02A:cycle-d1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "water-purifier": {
+      "device_type": "water-purifier",
+      "shard": "11_kitchen_water",
+      "model_count": 200,
+      "top_vendors": [
+        "bj352",
+        "bshcn",
+        "chunmi",
+        "coli",
+        "creiot",
+        "dmaker",
+        "dreame",
+        "honyar",
+        "hzft",
+        "jdj25",
+        "jdjz",
+        "jguo",
+        "jxn",
+        "lxk",
+        "outes"
+      ],
+      "sample_models": [
+        "bj352.waterpuri.k10",
+        "bj352.waterpuri.s100cm",
+        "bshcn.waterpuri.050c3c",
+        "bshcn.waterpuri.060b1c",
+        "bshcn.waterpuri.060c1c",
+        "bshcn.waterpuri.060c2c",
+        "bshcn.waterpuri.0d2c3c",
+        "bshcn.waterpuri.0d2c4c",
+        "bshcn.waterpuri.1b0b1c",
+        "bshcn.waterpuri.1b3c1c"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:water-purifier:0000A013:bj352-k10:1",
+        "urn:miot-spec-v2:device:water-purifier:0000A013:bj352-s100cm:1",
+        "urn:miot-spec-v2:device:water-purifier:0000A013:bshcn-050c3c:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

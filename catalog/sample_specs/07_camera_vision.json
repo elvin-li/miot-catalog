@@ -1,0 +1,1913 @@
+{
+  "camera": {
+    "type": "urn:miot-spec-v2:device:camera:0000A01C:careco-650:2:0000D014",
+    "description": "careco camera 650",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "camera-control",
+        "desc": "Camera Control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "ptz-camera",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Ptz Camera"
+          },
+          {
+            "iid": 4,
+            "name": "image-rollover",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              180,
+              180
+            ],
+            "value_list": null,
+            "desc": "Image Rollover"
+          },
+          {
+            "iid": 5,
+            "name": "time-watermark",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Time Watermark"
+          },
+          {
+            "iid": 14,
+            "name": "image-distortion-correction",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "image-distortion-correction"
+          },
+          {
+            "iid": 17,
+            "name": "hdr-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "OFF",
+                "comment": "hdr off"
+              },
+              {
+                "value": 1,
+                "description": "ON",
+                "comment": "hdr on"
+              },
+              {
+                "value": 2,
+                "description": "AUTO",
+                "comment": "hdr auto"
+              }
+            ],
+            "desc": "High Dynamic Range Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "restart-device",
+            "in": [],
+            "out": [],
+            "desc": "Restart Device"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "memory-card-management",
+        "desc": "Memory Card Management",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "正常"
+              },
+              {
+                "value": 1,
+                "description": "Non Existent",
+                "comment": "不存在"
+              },
+              {
+                "value": 2,
+                "description": "Full",
+                "comment": "卡已满"
+              },
+              {
+                "value": 3,
+                "description": "Broken",
+                "comment": "卡损坏"
+              },
+              {
+                "value": 4,
+                "description": "Formatting",
+                "comment": "格式化中"
+              },
+              {
+                "value": 5,
+                "description": "Ejected",
+                "comment": "已弹出"
+              },
+              {
+                "value": 6,
+                "description": "Fixing",
+                "comment": "修复中"
+              },
+              {
+                "value": 7,
+                "description": "Ejecting",
+                "comment": "弹出中"
+              },
+              {
+                "value": 8,
+                "description": "Uninitialized",
+                "comment": "未初始化"
+              },
+              {
+                "value": 9,
+                "description": "Not Enough Space",
+                "comment": "空间不足"
+              },
+              {
+                "value": 10,
+                "description": "File Err",
+                "comment": "存在异常文件"
+              },
+              {
+                "value": 11,
+                "description": "Incompatible",
+                "comment": "不兼容"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 2,
+            "name": "storage-total-space",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2147483648,
+              1
+            ],
+            "value_list": null,
+            "desc": "Storage Total Space"
+          },
+          {
+            "iid": 3,
+            "name": "storage-free-space",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2147483648,
+              1
+            ],
+            "value_list": null,
+            "desc": "Storage Free Space"
+          },
+          {
+            "iid": 4,
+            "name": "storage-used-space",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2147483648,
+              1
+            ],
+            "value_list": null,
+            "desc": "Storage Used Space"
+          },
+          {
+            "iid": 5,
+            "name": "dialog-ejected",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "dialog-ejected"
+          },
+          {
+            "iid": 6,
+            "name": "remaining-recording-duration",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2147483648,
+              1
+            ],
+            "value_list": null,
+            "desc": "remaining-recording-duration"
+          },
+          {
+            "iid": 7,
+            "name": "delete-info",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Delete Info"
+          },
+          {
+            "iid": 8,
+            "name": "storage-begin-time",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Storage Begin Time"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "format",
+            "in": [],
+            "out": [],
+            "desc": "Format"
+          },
+          {
+            "iid": 2,
+            "name": "pop-up",
+            "in": [],
+            "out": [],
+            "desc": "Pop Up"
+          },
+          {
+            "iid": 3,
+            "name": "delete-video",
+            "in": [
+              7
+            ],
+            "out": [],
+            "desc": "Delete Video"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "motion-detection",
+        "desc": "Motion Detection",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "motion-detection",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection"
+          },
+          {
+            "iid": 3,
+            "name": "detection-sensitivity",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Low",
+                "comment": "低"
+              },
+              {
+                "value": 1,
+                "description": "Middle",
+                "comment": "中"
+              },
+              {
+                "value": 2,
+                "description": "High",
+                "comment": "高"
+              }
+            ],
+            "desc": "Detection Sensitivity"
+          },
+          {
+            "iid": 4,
+            "name": "motion-detection-start-time",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection Start Time"
+          },
+          {
+            "iid": 5,
+            "name": "motion-detection-end-time",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection End Time"
+          },
+          {
+            "iid": 2,
+            "name": "alarm-interval",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              30,
+              1
+            ],
+            "value_list": null,
+            "desc": "alarm-interval"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "p2p-stream",
+        "desc": "PP Stream",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "video-codec",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "H264",
+                "comment": "H264"
+              },
+              {
+                "value": 1,
+                "description": "H265",
+                "comment": "H265"
+              }
+            ],
+            "desc": "Video Codec"
+          },
+          {
+            "iid": 2,
+            "name": "audio-codec",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "G711A",
+                "comment": "G711A"
+              },
+              {
+                "value": 1,
+                "description": "ACC",
+                "comment": "ACC"
+              },
+              {
+                "value": 2,
+                "description": "OPUS",
+                "comment": "OPUS"
+              },
+              {
+                "value": 3,
+                "description": "PCM",
+                "comment": "PCM"
+              }
+            ],
+            "desc": "Audio Codec"
+          },
+          {
+            "iid": 3,
+            "name": "audio-bit-width",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "8",
+                "comment": "8"
+              },
+              {
+                "value": 1,
+                "description": "16",
+                "comment": "16"
+              }
+            ],
+            "desc": "Audio Bit Width"
+          },
+          {
+            "iid": 4,
+            "name": "audio-smp-rate",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "8",
+                "comment": "8"
+              },
+              {
+                "value": 1,
+                "description": "16",
+                "comment": "16"
+              },
+              {
+                "value": 2,
+                "description": "32",
+                "comment": "32"
+              },
+              {
+                "value": 3,
+                "description": "48",
+                "comment": "48"
+              }
+            ],
+            "desc": "Audio Smp Rate"
+          },
+          {
+            "iid": 5,
+            "name": "audio-channel",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Single Channel",
+                "comment": "单声道"
+              },
+              {
+                "value": 1,
+                "description": "Dual Channel",
+                "comment": "双声道"
+              }
+            ],
+            "desc": "Audio Channel"
+          },
+          {
+            "iid": 6,
+            "name": "talk-codec",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "G711A",
+                "comment": "G711A"
+              },
+              {
+                "value": 1,
+                "description": "ACC",
+                "comment": "ACC"
+              },
+              {
+                "value": 2,
+                "description": "OPUS",
+                "comment": "OPUS"
+              },
+              {
+                "value": 3,
+                "description": "PCM",
+                "comment": "PCM"
+              }
+            ],
+            "desc": "Talk Codec"
+          },
+          {
+            "iid": 7,
+            "name": "distortion-crt-osdx",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1,
+              0.0001
+            ],
+            "value_list": null,
+            "desc": "Distortion Crt Osd X"
+          },
+          {
+            "iid": 8,
+            "name": "distortion-crt-osdy",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1,
+              0.0001
+            ],
+            "value_list": null,
+            "desc": "Distortion Crt Osd Y"
+          },
+          {
+            "iid": 9,
+            "name": "resolution-types",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "480",
+                "comment": "854*480"
+              },
+              {
+                "value": 9,
+                "description": "2160",
+                "comment": "3840*2160"
+              }
+            ],
+            "desc": "Resolution Types"
+          },
+          {
+            "iid": 10,
+            "name": "talk-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Two Way",
+                "comment": "双向对讲"
+              },
+              {
+                "value": 1,
+                "description": "One Way",
+                "comment": "单向对讲"
+              }
+            ],
+            "desc": "Talk Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-p2p-stream",
+            "in": [],
+            "out": [],
+            "desc": "Start P2P Stream"
+          },
+          {
+            "iid": 2,
+            "name": "stop-stream",
+            "in": [],
+            "out": [],
+            "desc": "Stop Camera Stream"
+          },
+          {
+            "iid": 3,
+            "name": "upload-video",
+            "in": [],
+            "out": [],
+            "desc": "Upload Video"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 14,
+        "name": "camera-ipc-cloud",
+        "desc": "Camera Ipc Cloud",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "gop-value",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              3,
+              10,
+              1
+            ],
+            "value_list": null,
+            "desc": "Gop Value"
+          },
+          {
+            "iid": 2,
+            "name": "vip-offset-num",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              600,
+              1
+            ],
+            "value_list": null,
+            "desc": "Vip Offset Num"
+          },
+          {
+            "iid": 3,
+            "name": "non-vip-offset-num",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              3,
+              1
+            ],
+            "value_list": null,
+            "desc": "Non Vip Offset Num"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "speaker",
+        "desc": "Speaker",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Volume"
+          },
+          {
+            "iid": 2,
+            "name": "mute",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mute"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 20,
+        "name": "cockpit-service",
+        "desc": "cockpit-service",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "storage-switch",
+            "format": "bool",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "work-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "Normal"
+              },
+              {
+                "value": 1,
+                "description": "Limited",
+                "comment": "Limited"
+              }
+            ],
+            "desc": "work-mode"
+          },
+          {
+            "iid": 3,
+            "name": "live-switch",
+            "format": "bool",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "traffic-watermark",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "current-time",
+            "format": "int64",
+            "access": [
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              429496729500000,
+              1
+            ],
+            "value_list": null,
+            "desc": "current-time"
+          },
+          {
+            "iid": 6,
+            "name": "weather-info",
+            "format": "string",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "speed-info",
+            "format": "int16",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1000,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "location-info",
+            "format": "string",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "call-info",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "algo-info",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "live-info",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "rtsp-info",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "ip-info",
+            "format": "string",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 14,
+            "name": "thermal-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "Normal"
+              },
+              {
+                "value": 1,
+                "description": "High",
+                "comment": "High"
+              },
+              {
+                "value": 2,
+                "description": "Low",
+                "comment": "Low"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 15,
+            "name": "bind-info",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Mijia-app",
+                "comment": "Mijia-app"
+              },
+              {
+                "value": 1,
+                "description": "Cockpit",
+                "comment": "Cockpit"
+              }
+            ],
+            "desc": "bind-info"
+          },
+          {
+            "iid": 16,
+            "name": "mic-switch",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 17,
+            "name": "live-event-msg",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "App Close Live",
+                "comment": "App Close Live"
+              },
+              {
+                "value": 1,
+                "description": "App Open Live",
+                "comment": "App Open Live"
+              },
+              {
+                "value": 2,
+                "description": "Cockpit Close Live",
+                "comment": "Cockpit Close Live"
+              },
+              {
+                "value": 3,
+                "description": "Cockpit Open Live",
+                "comment": "Cockpit Open Live"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 20,
+            "name": "record-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Record",
+                "comment": "No Record"
+              },
+              {
+                "value": 1,
+                "description": "Recording",
+                "comment": "Recording"
+              }
+            ],
+            "desc": "record-status"
+          },
+          {
+            "iid": 21,
+            "name": "privacy-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "Normal"
+              },
+              {
+                "value": 1,
+                "description": "Privacy Mode",
+                "comment": "Privacy Mode"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 22,
+            "name": "live-channel",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Main Channel",
+                "comment": "Main Channel"
+              },
+              {
+                "value": 1,
+                "description": "Sub Channel",
+                "comment": "Sub Channel"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 23,
+            "name": "man-in-car",
+            "format": "uint8",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Man",
+                "comment": "No Man"
+              },
+              {
+                "value": 1,
+                "description": "Man In Car",
+                "comment": "Man In Car"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 24,
+            "name": "remote-location-auth",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "call-action",
+            "in": [
+              9
+            ],
+            "out": [],
+            "desc": "call-action"
+          },
+          {
+            "iid": 2,
+            "name": "req-i-frame",
+            "in": [
+              22
+            ],
+            "out": [],
+            "desc": "req-i-frame"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "call-event",
+            "desc": "call-event"
+          },
+          {
+            "iid": 2,
+            "name": "algo-event",
+            "desc": "algo-event"
+          },
+          {
+            "iid": 3,
+            "name": "live-event",
+            "desc": "live-event"
+          }
+        ]
+      },
+      {
+        "iid": 21,
+        "name": "ptz-control",
+        "desc": "ptz-control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "run-angle-info",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "position-info",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "ptz-run-angle",
+            "in": [
+              1
+            ],
+            "out": [],
+            "desc": "ptz-run-angle"
+          },
+          {
+            "iid": 2,
+            "name": "ptz-run-position",
+            "in": [
+              2
+            ],
+            "out": [],
+            "desc": "ptz-run-position"
+          },
+          {
+            "iid": 3,
+            "name": "ptz-calibration",
+            "in": [],
+            "out": [],
+            "desc": "ptz-calibration"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "sleep-monitor": {
+    "type": "urn:miot-spec-v2:device:sleep-monitor:0000A080:degree-smh013:1",
+    "description": "Sleep Monitor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "sleep-monitor",
+        "desc": "Sleep Monitor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "sleep-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Out of Bed",
+                "comment": "离床"
+              },
+              {
+                "value": 1,
+                "description": "Awake",
+                "comment": "清醒"
+              },
+              {
+                "value": 3,
+                "description": "Light Sleep",
+                "comment": "浅睡"
+              },
+              {
+                "value": 4,
+                "description": "Deep Sleep",
+                "comment": "深睡"
+              },
+              {
+                "value": 2,
+                "description": "Rapid Eye Movement",
+                "comment": "快速眼动"
+              }
+            ],
+            "desc": "Sleep State"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "sleep-info",
+        "desc": "sleep-info",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "sleep-section",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "sleep-section"
+          },
+          {
+            "iid": 2,
+            "name": "sleep-report",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "sleep-report"
+          },
+          {
+            "iid": 3,
+            "name": "heart-chart",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "heart-chart"
+          },
+          {
+            "iid": 4,
+            "name": "breath-chart",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "breath-chart"
+          },
+          {
+            "iid": 5,
+            "name": "search-report",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "search-report"
+          },
+          {
+            "iid": 6,
+            "name": "set-sleep-time",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "set-sleep-time"
+          },
+          {
+            "iid": 7,
+            "name": "user-info",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "user-info"
+          },
+          {
+            "iid": 8,
+            "name": "sleep-info",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "sleep-info"
+          },
+          {
+            "iid": 10,
+            "name": "realtime-heart-rate",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "realtime-heart-rate"
+          },
+          {
+            "iid": 11,
+            "name": "realtime-breath-rate",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "realtime-breath-rate"
+          },
+          {
+            "iid": 12,
+            "name": "realtime-sleepstage",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "realtime-sleepstage"
+          },
+          {
+            "iid": 13,
+            "name": "user-info-down",
+            "format": "string",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "user-info-down"
+          },
+          {
+            "iid": 14,
+            "name": "set-sleep-time-down",
+            "format": "string",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "set-sleep-time-down"
+          },
+          {
+            "iid": 15,
+            "name": "fast-update-switch",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "fast-update-switch"
+          },
+          {
+            "iid": 16,
+            "name": "linkage-sleepstage",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "linkage-sleepstage"
+          },
+          {
+            "iid": 17,
+            "name": "linkage-warning",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "linkage-warning"
+          },
+          {
+            "iid": 18,
+            "name": "gen-report",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "gen-report"
+          },
+          {
+            "iid": 19,
+            "name": "search-report-today",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "search-report-today"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "video-doorbell": {
+    "type": "urn:miot-spec-v2:device:video-doorbell:0000A03A:chuangmi-i023a01:1",
+    "description": "Video Doorbell",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "video-doorbell",
+        "desc": "Video Doorbell",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "night-shot",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off"
+              },
+              {
+                "value": 1,
+                "description": "On"
+              },
+              {
+                "value": 2,
+                "description": "Auto"
+              }
+            ],
+            "desc": "Night Shot"
+          },
+          {
+            "iid": 3,
+            "name": "eco",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "ECO"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "doorbell-ring",
+            "desc": "Doorbell Ring"
+          }
+        ]
+      },
+      {
+        "iid": 3,
+        "name": "motion-detection",
+        "desc": "Motion Detection",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "motion-detection",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          }
+        ]
+      }
+    ]
+  }
+}

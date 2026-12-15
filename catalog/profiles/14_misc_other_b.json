@@ -1,0 +1,1908 @@
+{
+  "shard_id": "14_misc_other_b",
+  "device_types": {
+    "driving-recorder": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "head-up-display.on": "On (bool)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "status",
+          "fault",
+          "driving-status",
+          "longitude",
+          "latitude",
+          "current-address",
+          "location-update"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "行车记录仪",
+        "siri_short_alias_en": "Dash Cam"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.CAMERA",
+        "traits": [
+          "action.devices.traits.OnOff"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "待机",
+          "录像中",
+          "行车中"
+        ],
+        "mode_synonyms_en": [
+          "idle",
+          "busy",
+          "driving"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "longitude",
+          "latitude",
+          "current-address"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "longitude": "diagnostic",
+          "latitude": "diagnostic",
+          "current-address": "diagnostic"
+        },
+        "translation_key": "driving_recorder",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "行车记录仪",
+          "车载记录仪",
+          "记录仪"
+        ],
+        "aliases_en": [
+          "driving recorder",
+          "dash cam",
+          "car dvr"
+        ],
+        "quick_intents": [
+          "打开行车记录仪",
+          "关闭行车记录仪",
+          "查看行车状态"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "dumbbell": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {},
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "user-management",
+          "sync-info",
+          "sport-config",
+          "online-data",
+          "offline-data"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "智能哑铃",
+        "siri_short_alias_en": "Smart Dumbbell"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "运动模式",
+          "离线同步"
+        ],
+        "mode_synonyms_en": [
+          "workout",
+          "offline sync"
+        ],
+        "hidden_diagnostic_props": [
+          "user-management",
+          "sync-info",
+          "offline-data"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": null,
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "sync-info": "diagnostic",
+          "user-management": "config"
+        },
+        "translation_key": "smart_dumbbell",
+        "matter_device_type_hex": "0x0015",
+        "poll_hint": {
+          "recommended_interval_s": 300,
+          "unreadable_props": [
+            "online-data",
+            "offline-data"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能哑铃",
+          "哑铃"
+        ],
+        "aliases_en": [
+          "smart dumbbell",
+          "dumbbell"
+        ],
+        "quick_intents": [
+          "查看哑铃运动数据"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "electric-blanket": {
+      "homekit": {
+        "primary_service": "HeaterCooler",
+        "characteristics_map": {
+          "electric-blanket.on": "Active (bool)",
+          "electric-blanket.temperature": "CurrentTemperature (celsius, 0..100)",
+          "electric-blanket.target-temperature": "HeatingThresholdTemperature (celsius, 10..65)",
+          "electric-blanket.mode": "TargetHeaterCoolerState (0=Heating, 1=Preheating)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "indicator_light.on",
+          "auto_screen_off",
+          "antifreezing_switch",
+          "anti_scald_switch",
+          "water_level"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 10,
+            "max": 65,
+            "step": 1,
+            "spec_sample_step": 5,
+            "unit": "celsius"
+          },
+          "temperature": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "celsius"
+          }
+        },
+        "siri_short_alias_zh": "电热毯",
+        "siri_short_alias_en": "Electric Blanket"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.HEATER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "Dual-zone models (xiaomi.blanket.mj1, qushui.blanket.mj1, jipin.blanket.tt7xxa) expose Zone A/Left and Zone B/Right controls; address by 左区/右区 or A区/B区.",
+        "mode_synonyms_zh": [
+          "加热模式",
+          "预热模式",
+          "除螨",
+          "恒温睡眠"
+        ],
+        "mode_synonyms_en": [
+          "heating",
+          "preheating",
+          "anti-mite",
+          "sleep"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "water_level",
+          "antifreezing_switch",
+          "anti_scald_switch"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "water_level": "diagnostic",
+          "indicator_light.on": "config",
+          "auto_screen_off": "config",
+          "anti_scald_switch": "config",
+          "antifreezing_switch": "config",
+          "ab_sleep_switch": "config"
+        },
+        "translation_key": "electric_blanket",
+        "matter_device_type_hex": "0x0301",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电热毯",
+          "水暖毯",
+          "水暖垫",
+          "电热垫"
+        ],
+        "aliases_en": [
+          "electric blanket",
+          "heated blanket",
+          "water heated mattress pad"
+        ],
+        "quick_intents": [
+          "打开电热毯",
+          "电热毯调到38度",
+          "电热毯预热模式",
+          "关闭电热毯"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "xiaomi.blanket.mj1": {
+          "notes": "Dual-zone heated blanket with a_countdown/b_countdown, heat_level, ab_sleep_switch, anti_scald_switch, auto_screen_off; requires chunk_properties=1."
+        },
+        "xiaomi.blanket.mj2": {
+          "notes": "Water-heated mattress pad; exclude_miot_properties=[fault, sleep_setting], exposes water_level, countdown_time, antifreezing_switch, anti_scald_switch, indicator_light.on; chunk_properties=1."
+        },
+        "qushui.blanket.mj1": {
+          "notes": "Dual-zone water-heated mattress pad with a_temperature, b_temperature, water_level, ab_sleep_switch, antifreezing_switch, anti_scald_switch; chunk_properties=1."
+        },
+        "jipin.blanket.tt7xxa": {
+          "notes": "Dual-zone anti-mite blanket with left_gears, right_gears, left_speed_hot, right_speed_hot, anti_acne, timer, left_time; recommended_interval_s=90, chunk_properties=1."
+        },
+        "isleep.blanket.hs2001": {
+          "notes": "Water-heated mattress pad requiring chunk_properties=1."
+        },
+        "smith.blanket.cxma1": {
+          "notes": "Exposes target_temperature, countdown_time, water_level, quilt_dry selects and temperature sensor."
+        }
+      }
+    },
+    "electric-power": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "battery.battery-level": "BatteryLevel (0..100%)"
+        },
+        "bridge_budget_tier": "subservice",
+        "demoted_aux_props": [
+          "stats.data",
+          "stats.device-status",
+          "stats.ports-status",
+          "stats.device-info",
+          "stats.service-command"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "battery-level": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "percentage"
+          }
+        },
+        "siri_short_alias_zh": "储能电源",
+        "siri_short_alias_en": "Power Station"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.CHARGER",
+        "traits": [
+          "action.devices.traits.EnergyStorage",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "Multi-port USB/AC telemetry is encoded in stats.ports-status JSON string; read-only in base MIoT spec.",
+        "mode_synonyms_zh": [
+          "充电中",
+          "放电中",
+          "待机"
+        ],
+        "mode_synonyms_en": [
+          "charging",
+          "discharging",
+          "standby"
+        ],
+        "hidden_diagnostic_props": [
+          "stats.data",
+          "stats.device-info",
+          "stats.service-command",
+          "reset-mcp-token"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "battery",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "stats.device-info": "diagnostic",
+          "stats.data": "diagnostic",
+          "stats.service-command": "diagnostic"
+        },
+        "translation_key": "electric_power_station",
+        "matter_device_type_hex": "0x050E",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "stats.service-command"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "储能电源",
+          "户外电源",
+          "移动电源",
+          "充电宝"
+        ],
+        "aliases_en": [
+          "power station",
+          "portable power",
+          "battery storage"
+        ],
+        "quick_intents": [
+          "户外电源还有多少电",
+          "查看储能电源状态"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "electronic-valve": {
+      "homekit": {
+        "primary_service": "Valve",
+        "characteristics_map": {
+          "electronic-valve.valve-switch": "Active & InUse (bool)",
+          "electronic-valve.target-water-level": "SetDuration / Level (uint8)",
+          "electronic-valve.fault": "StatusFault (0=ok, >0=fault)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "mode",
+          "power-consumption.power-consumption",
+          "power-consumption.electric-current",
+          "power-consumption.voltage",
+          "power-consumption.electric-power",
+          "fault-setting.*",
+          "custom.temperature"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "mode": {
+            "0": "Off",
+            "1": "On",
+            "2": "Memory"
+          }
+        },
+        "siri_short_alias_zh": "智能阀门",
+        "siri_short_alias_en": "Smart Valve"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.VALVE",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "上电关闭",
+          "上电打开",
+          "断电记忆",
+          "一档"
+        ],
+        "mode_synonyms_en": [
+          "power off",
+          "power on",
+          "memory",
+          "level 1"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "electric-alarm",
+          "high-temperature-set",
+          "overcurrent-alarm",
+          "overvoltage-alarm",
+          "undervoltage-alarm",
+          "custom.temperature"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "valve",
+        "device_class": "water",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "mode": "config",
+          "custom.temperature": "diagnostic",
+          "fault-setting.electric-alarm": "config",
+          "fault-setting.electric-alarm-set": "config",
+          "fault-setting.high-temperature-set": "config",
+          "fault-setting.temperature-alarm": "config",
+          "fault-setting.overcurrent-alarm": "config",
+          "fault-setting.overcurrent-set": "config",
+          "fault-setting.overvoltage-alarm": "config",
+          "fault-setting.overvoltage-set": "config",
+          "fault-setting.undervoltage-alarm": "config",
+          "fault-setting.undervoltage-set": "config"
+        },
+        "translation_key": "electronic_valve",
+        "matter_device_type_hex": "0x0041",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能阀门",
+          "电动阀门",
+          "水阀",
+          "智能断路器"
+        ],
+        "aliases_en": [
+          "smart valve",
+          "electronic valve",
+          "water valve",
+          "circuit breaker"
+        ],
+        "quick_intents": [
+          "打开阀门",
+          "关闭阀门",
+          "断开断路器",
+          "合上断路器"
+        ],
+        "confirm_required_actions": [
+          "electronic-valve.valve-switch"
+        ]
+      },
+      "model_overrides": {
+        "chint1.valve.1p": {
+          "homekit": {
+            "primary_service": "Switch",
+            "siri_short_alias_zh": "智能断路器",
+            "siri_short_alias_en": "Circuit Breaker"
+          },
+          "gemini_home": {
+            "device_type": "action.devices.types.SWITCH"
+          },
+          "ha_matter": {
+            "ha_platform": "switch",
+            "device_class": "switch",
+            "matter_device_type_hex": "0x010A"
+          },
+          "notes": "DIN-rail 1P smart circuit breaker modeled under MIoT electronic-valve with power-consumption and fault-setting thresholds."
+        },
+        "tmwl.valve.iotb2": {
+          "homekit": {
+            "primary_service": "Switch",
+            "siri_short_alias_zh": "漏电断路器",
+            "siri_short_alias_en": "RCBO Breaker"
+          },
+          "gemini_home": {
+            "device_type": "action.devices.types.SWITCH"
+          },
+          "ha_matter": {
+            "ha_platform": "switch",
+            "device_class": "switch",
+            "matter_device_type_hex": "0x010A"
+          },
+          "notes": "IoT leakage circuit breaker (IOTB2) with valve_switch, leakage_alarm/leakage_device_off, overload/over_current/temp thresholds, and power/voltage/current/leakage_current telemetry."
+        },
+        "lxzn.valve.02": {
+          "homekit": {
+            "primary_service": "Switch",
+            "siri_short_alias_zh": "智能断路器",
+            "siri_short_alias_en": "Circuit Breaker"
+          },
+          "gemini_home": {
+            "device_type": "action.devices.types.SWITCH"
+          },
+          "ha_matter": {
+            "ha_platform": "switch",
+            "device_class": "switch",
+            "matter_device_type_hex": "0x010A"
+          },
+          "notes": "Circuit breaker requiring spec_patches scaling: p:3.1 div=100 (kWh), p:3.3 div=10 (V), p:4.1 unit=kW."
+        },
+        "sanmei.valve.s1": {
+          "homekit": {
+            "primary_service": "Switch",
+            "siri_short_alias_zh": "智能断路器",
+            "siri_short_alias_en": "Circuit Breaker"
+          },
+          "gemini_home": {
+            "device_type": "action.devices.types.SWITCH"
+          },
+          "ha_matter": {
+            "ha_platform": "switch",
+            "device_class": "switch",
+            "matter_device_type_hex": "0x010A"
+          },
+          "notes": "Circuit breaker requiring spec_patches scaling: p:3.1 div=100, p:3.2 div=100, p:3.3 div=10."
+        },
+        "ykcn.valve.cbcs": {
+          "homekit": {
+            "primary_service": "Switch",
+            "siri_short_alias_zh": "导轨通断器",
+            "siri_short_alias_en": "DIN-Rail Breaker"
+          },
+          "gemini_home": {
+            "device_type": "action.devices.types.SWITCH"
+          },
+          "ha_matter": {
+            "ha_platform": "switch",
+            "device_class": "switch",
+            "matter_device_type_hex": "0x010A"
+          },
+          "notes": "YKCN DIN-Rail circuit breaker requiring spec_patches scaling: p:3.1 div=100, p:3.3 div=10, p:4.1 unit=kW."
+        }
+      }
+    },
+    "engraving-machine": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "remote-control.state": "StatusActive (2=Previewing, 3=Engraving)",
+          "remote-control.engrave-ratio": "Progress (0..100%, read-only)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "ip-addr",
+          "alert-type",
+          "tof-distance",
+          "tof-temperature",
+          "laser-temperature",
+          "gsensor-xyz",
+          "fan-act",
+          "fan-diagnostic",
+          "lift-offset",
+          "lift-action",
+          "lift-action-cnt",
+          "fds-address",
+          "software-version"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "energy-power": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "energy-depth": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "engrave-ratio": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "siri_short_alias_zh": "激光雕刻机",
+        "siri_short_alias_en": "Engraving Machine"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.RunCycle"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "待机",
+          "准备",
+          "预览",
+          "雕刻中",
+          "暂停"
+        ],
+        "mode_synonyms_en": [
+          "idle",
+          "ready",
+          "previewing",
+          "engraving",
+          "pausing"
+        ],
+        "hidden_diagnostic_props": [
+          "ip-addr",
+          "alert-type",
+          "tof-distance",
+          "tof-temperature",
+          "laser-temperature",
+          "gsensor-xyz",
+          "fan-diagnostic",
+          "fds-address",
+          "software-version"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "button",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "ip-addr": "diagnostic",
+          "software-version": "diagnostic",
+          "tof-temperature": "diagnostic",
+          "laser-temperature": "diagnostic",
+          "fan-diagnostic": "diagnostic",
+          "gsensor-xyz": "diagnostic",
+          "fds-address": "config"
+        },
+        "translation_key": "engraving_machine",
+        "matter_device_type_hex": "0x0015",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "alert-type"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "雕刻机",
+          "激光雕刻机"
+        ],
+        "aliases_en": [
+          "engraving machine",
+          "laser engraver"
+        ],
+        "quick_intents": [
+          "暂停雕刻",
+          "停止雕刻",
+          "查看雕刻进度"
+        ],
+        "confirm_required_actions": [
+          "start-engrave",
+          "start-preview",
+          "holder-go-down"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "fish-tank": {
+      "homekit": {
+        "primary_service": "Lightbulb",
+        "characteristics_map": {
+          "light.on": "On (bool)",
+          "light.brightness": "Brightness (1..100% -> 0..100%)",
+          "fish-tank.on": "Switch subservice (bool)",
+          "fish-tank.water-pump": "Switch subservice (bool)",
+          "fish-tank.temperature": "CurrentTemperature (celsius, 0..99)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "physical-controls-locked",
+          "alarm",
+          "limit-alarm",
+          "feeding-alarm",
+          "filter-alarm",
+          "water-alarm",
+          "pump-alarm",
+          "feeding-log",
+          "scenario-a",
+          "scenario-b"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "light.brightness": {
+            "min": 1,
+            "max": 100,
+            "step": 1,
+            "target_min": 0,
+            "target_max": 100
+          },
+          "fish-tank.temperature": {
+            "min": 0,
+            "max": 99,
+            "step": 0.1,
+            "unit": "celsius"
+          }
+        },
+        "siri_short_alias_zh": "智能鱼缸",
+        "siri_short_alias_en": "Fish Tank"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.PETFEEDER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "Disambiguate tank master power (fish-tank.on), water pump (water-pump), and aquarium lighting (light.on) as named toggles/sub-endpoints.",
+        "mode_synonyms_zh": [
+          "日光",
+          "纯白",
+          "冰蓝",
+          "热烈",
+          "碧绿",
+          "流光",
+          "彩光1",
+          "彩光2"
+        ],
+        "mode_synonyms_en": [
+          "sun",
+          "white",
+          "blue",
+          "warmly",
+          "green",
+          "flow",
+          "color light 1",
+          "color light 2"
+        ],
+        "hidden_diagnostic_props": [
+          "physical-controls-locked",
+          "limit-alarm",
+          "feeding-alarm",
+          "filter-alarm",
+          "water-alarm",
+          "pump-alarm",
+          "feeding-log"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "physical-controls-locked": "config",
+          "upper-temperature": "config",
+          "lower-temperature": "config",
+          "feeding-cycle": "config",
+          "feeding-protection": "config",
+          "protection-time": "config",
+          "no_disturb": "config",
+          "limit-alarm": "diagnostic",
+          "feeding-alarm": "diagnostic",
+          "filter-alarm": "diagnostic",
+          "water-alarm": "diagnostic",
+          "pump-alarm": "diagnostic",
+          "filter_life_level": "diagnostic"
+        },
+        "translation_key": "fish_tank",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "feeding-measure",
+            "feeding-log"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能鱼缸",
+          "鱼缸",
+          "桌面鱼缸"
+        ],
+        "aliases_en": [
+          "fish tank",
+          "smart aquarium",
+          "aquarium"
+        ],
+        "quick_intents": [
+          "打开鱼缸",
+          "打开鱼缸灯",
+          "鱼缸喂食",
+          "打开鱼缸水泵",
+          "鱼缸水温多少度"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "hfjh.fishbowl.m100": {
+          "notes": "Uses light_status_on/bright/mode/flow, pump_flux/pump_status_on/flow_speed_level, filter_life_level, repeat_cycle, feed_protect_on, no_disturb."
+        },
+        "hfjh.fishbowl.v1": {
+          "notes": "Legacy MiIO model mapped via miio2miot."
+        },
+        "hfjh.fishbowl.v2": {
+          "notes": "Exposes RGB light via ledboard_brightness and ledboard_color (MiotRgbColorConv), ledboard_model, set_feed_single action, and fish_tank.on."
+        },
+        "xiaomi.fishbowl.m200": {
+          "notes": "Mijia Smart Fish Tank using light_edit_on/color/bright, pump_flux, water_pump, off_flipcover_switch, feed_protect_switch, today_feeded_num, light_water_use_time."
+        }
+      }
+    },
+    "fitting": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "device-data.switch-a..h": "On (bool, optimistic write/notify per bound channel)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "device-a..h",
+          "status-a..h",
+          "connect-a..h",
+          "connect-mode-a..h"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "智能配件网关",
+        "siri_short_alias_en": "Fitting Gateway"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.GATEWAY",
+        "traits": [
+          "action.devices.traits.OnOff"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "8 virtual channels (a-h) via switch-a..switch-h and device-a..device-h; disambiguate active channels by bound device-{x} label.",
+        "mode_synonyms_zh": [
+          "通道A",
+          "通道B",
+          "连接"
+        ],
+        "mode_synonyms_en": [
+          "channel a",
+          "channel b",
+          "connect"
+        ],
+        "hidden_diagnostic_props": [
+          "connect-mode-a",
+          "connect-mode-b",
+          "connect-mode-c",
+          "connect-mode-d",
+          "connect-mode-e",
+          "connect-mode-f",
+          "connect-mode-g",
+          "connect-mode-h"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "connect-mode-a": "config",
+          "connect-mode-b": "config",
+          "connect-mode-c": "config",
+          "connect-mode-d": "config",
+          "connect-mode-e": "config",
+          "connect-mode-f": "config",
+          "connect-mode-g": "config",
+          "connect-mode-h": "config",
+          "status-a": "diagnostic"
+        },
+        "translation_key": "fitting_module",
+        "matter_device_type_hex": "0x000E",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "switch-a",
+            "switch-b",
+            "switch-c",
+            "switch-d",
+            "switch-e",
+            "switch-f",
+            "switch-g",
+            "switch-h",
+            "connect-a",
+            "connect-b",
+            "connect-c",
+            "connect-d",
+            "connect-e",
+            "connect-f",
+            "connect-g",
+            "connect-h",
+            "connect-mode-a",
+            "connect-mode-b",
+            "connect-mode-c",
+            "connect-mode-d",
+            "connect-mode-e",
+            "connect-mode-f",
+            "connect-mode-g",
+            "connect-mode-h"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能配件",
+          "转接网关",
+          "扩展模块"
+        ],
+        "aliases_en": [
+          "smart fitting",
+          "fitting gateway",
+          "adapter module"
+        ],
+        "quick_intents": [
+          "打开通道A",
+          "关闭通道A"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "foot-bath": {
+      "homekit": {
+        "primary_service": "HeaterCooler",
+        "characteristics_map": {
+          "foot-bath.on": "Active (bool)",
+          "foot-bath.target-temperature": "HeatingThresholdTemperature (celsius, 35..47)",
+          "foot-bath.foot-massage": "Switch subservice (bool)",
+          "extend.spray": "Switch subservice (bool)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "target-time",
+          "extend.germicial-lamp"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 35,
+            "max": 47,
+            "step": 1,
+            "unit": "celsius"
+          },
+          "target-time": {
+            "min": 10,
+            "max": 60,
+            "step": 10,
+            "unit": "minutes"
+          }
+        },
+        "siri_short_alias_zh": "足浴盆",
+        "siri_short_alias_en": "Foot Bath"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.HEATER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "儿童模式",
+          "舒适模式",
+          "成人模式"
+        ],
+        "mode_synonyms_en": [
+          "child mode",
+          "comfort mode",
+          "adult mode"
+        ],
+        "hidden_diagnostic_props": [
+          "fault"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "water_heater",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "extend.germicial-lamp": "config"
+        },
+        "translation_key": "foot_bath",
+        "matter_device_type_hex": "0x050F",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "足浴盆",
+          "洗脚盆",
+          "泡脚桶",
+          "智能足浴盆"
+        ],
+        "aliases_en": [
+          "foot bath",
+          "foot spa",
+          "foot massager"
+        ],
+        "quick_intents": [
+          "打开足浴盆",
+          "足浴盆调到42度",
+          "打开足底按摩",
+          "关闭足浴盆"
+        ],
+        "confirm_required_actions": [
+          "foot-bath.on"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "fridge": {
+      "homekit": {
+        "primary_service": "ContactSensor",
+        "characteristics_map": {
+          "fridge.door-not-close-remind": "ContactSensorState (0=closed, 1=open)",
+          "fridge-chamber.target-temperature": "TemperatureSensor subservice (celsius, -24..-16)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "quick-frozen",
+          "quick-frozen-temperature"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "fridge-chamber.target-temperature": {
+            "min": -24,
+            "max": -16,
+            "step": 1,
+            "unit": "celsius"
+          }
+        },
+        "siri_short_alias_zh": "智能冰箱",
+        "siri_short_alias_en": "Smart Fridge"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.REFRIGERATOR",
+        "traits": [
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.OpenClose"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "Multi-compartment refrigerators expose separate chamber temperature controls (冷藏室/冷冻室/变温室); address by compartment name.",
+        "mode_synonyms_zh": [
+          "速冻",
+          "速冷",
+          "智能模式",
+          "假日模式"
+        ],
+        "mode_synonyms_en": [
+          "quick freeze",
+          "quick cool",
+          "smart",
+          "holiday"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "quick-frozen-temperature"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "door-not-close-remind": "diagnostic",
+          "quick-frozen-temperature": "config"
+        },
+        "translation_key": "smart_fridge",
+        "matter_device_type_hex": "0x0070",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "quick-frozen-temperature"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "冰箱",
+          "智能冰箱",
+          "米家冰箱"
+        ],
+        "aliases_en": [
+          "fridge",
+          "refrigerator",
+          "smart fridge"
+        ],
+        "quick_intents": [
+          "冰箱冷冻室调到零下18度",
+          "打开冰箱速冻模式",
+          "冰箱门关好了吗"
+        ],
+        "confirm_required_actions": [
+          "fridge-chamber.target-temperature"
+        ]
+      },
+      "model_overrides": {
+        "viomi.fridge.m1": {
+          "notes": "Legacy MiIO fridge mapped via miio2miot; vendor customize adds sensor_properties=[fridge.temperature]."
+        },
+        "viomi.fridge.p1": {
+          "notes": "Legacy MiIO fridge mapped via miio2miot."
+        }
+      }
+    },
+    "fruit-vegetable-purifier": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "fruit-vegetable-purifier.status": "InUse (status==3 Washing, read-only in base spec)"
+        },
+        "bridge_budget_tier": "subservice",
+        "demoted_aux_props": [
+          "target-water-level",
+          "wash-mode"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "果蔬清洗机",
+        "siri_short_alias_en": "Produce Purifier"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.WASHER",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.RunCycle"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "果蔬",
+          "海鲜",
+          "肉类",
+          "低水位",
+          "中水位",
+          "高水位"
+        ],
+        "mode_synonyms_en": [
+          "fruit",
+          "seafood",
+          "meat",
+          "low water",
+          "middle water",
+          "high water"
+        ],
+        "hidden_diagnostic_props": []
+      },
+      "ha_matter": {
+        "ha_platform": "select",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {},
+        "translation_key": "fruit_vegetable_purifier",
+        "matter_device_type_hex": "0x0073",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "果蔬清洗机",
+          "果蔬净化器",
+          "洗菜机"
+        ],
+        "aliases_en": [
+          "fruit vegetable purifier",
+          "produce washer",
+          "vegetable washer"
+        ],
+        "quick_intents": [
+          "开始清洗果蔬",
+          "暂停洗菜机",
+          "果蔬机排水",
+          "查看洗菜机状态"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "msj.f_washer.m2": {
+          "notes": "Vendor customize exposes button_actions=[start_wash, pause, drain, pause_drain] with chunk_properties=1."
+        }
+      }
+    },
+    "garbage-can": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "garbage-can.target-lid-state": "On (1=Open -> true, 2=Closed -> false)",
+          "battery.battery-level": "BatteryLevel (0..100%)",
+          "battery.charging-state": "ChargingState (1=Charging)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "mode",
+          "battery.voltage",
+          "garbage-bag-left-level",
+          "indicator-light.on",
+          "indicator-light.mode",
+          "indicator-light.brightness",
+          "indicator-light.color",
+          "indicator-light.color-temperature",
+          "indicator-light.flow",
+          "indicator-light.saturability",
+          "indicator-light.auto-lights-off"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-lid-state": {
+            "1": "Open",
+            "2": "Closed"
+          },
+          "battery-level": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "percentage"
+          }
+        },
+        "siri_short_alias_zh": "智能垃圾桶",
+        "siri_short_alias_en": "Smart Trash Can"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "自动感应",
+          "打包",
+          "开盖",
+          "关盖"
+        ],
+        "mode_synonyms_en": [
+          "auto",
+          "pack bag",
+          "open lid",
+          "close lid"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "battery.voltage",
+          "indicator-light.flow"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "cover",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "battery.voltage": "diagnostic",
+          "garbage-bag-left-level": "diagnostic",
+          "indicator-light.on": "config",
+          "indicator-light.auto-lights-off": "config"
+        },
+        "translation_key": "smart_garbage_can",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能垃圾桶",
+          "垃圾桶"
+        ],
+        "aliases_en": [
+          "smart trash can",
+          "garbage can",
+          "smart bin"
+        ],
+        "quick_intents": [
+          "打开垃圾桶盖",
+          "关闭垃圾桶盖",
+          "垃圾桶打包",
+          "垃圾袋还剩多少"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "garbage-disposal": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "garbage-disposal.on": "On (bool)",
+          "garbage-disposal.status": "InUse (bool)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "fault",
+          "disposal-service.reversal",
+          "disposal-service.gear",
+          "disposal-service.mode"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "disposal-service.gear": {
+            "min": 0,
+            "max": 4,
+            "display_offset": 1
+          }
+        },
+        "siri_short_alias_zh": "厨余垃圾处理器",
+        "siri_short_alias_en": "Garbage Disposal"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "节能",
+          "强力",
+          "智能",
+          "手动",
+          "自动",
+          "反转"
+        ],
+        "mode_synonyms_en": [
+          "eco",
+          "strong",
+          "smart",
+          "manual",
+          "auto",
+          "reverse"
+        ],
+        "hidden_diagnostic_props": [
+          "fault"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "disposal-service.reversal": "config",
+          "disposal-service.gear": "config",
+          "disposal-service.mode": "config"
+        },
+        "translation_key": "garbage_disposal",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "垃圾处理器",
+          "厨余垃圾处理器",
+          "食物垃圾处理器"
+        ],
+        "aliases_en": [
+          "garbage disposal",
+          "food waste disposer",
+          "sink disposer"
+        ],
+        "quick_intents": [
+          "打开垃圾处理器",
+          "关闭垃圾处理器",
+          "垃圾处理器强力模式"
+        ],
+        "confirm_required_actions": [
+          "garbage-disposal.on",
+          "disposal-service.reversal"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "germicidal-lamp": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "lighting.on": "On (bool, intentionally mapped as Switch rather than Lightbulb for UV-C safety)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "germicidal-lamp.fault",
+          "lighting.fault",
+          "lighting.status",
+          "lighting.continuetime",
+          "lighting.delayedtime",
+          "lighting.startime"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "lighting.continuetime": {
+            "0": "off",
+            "1": "15min",
+            "2": "30min",
+            "3": "60min"
+          },
+          "lighting.delayedtime": {
+            "min": 0,
+            "max": 10000,
+            "step": 1,
+            "unit": "seconds"
+          }
+        },
+        "siri_short_alias_zh": "紫外线杀菌灯",
+        "siri_short_alias_en": "UV Germicidal Lamp"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "15分钟",
+          "30分钟",
+          "60分钟",
+          "延迟启动"
+        ],
+        "mode_synonyms_en": [
+          "15 minutes",
+          "30 minutes",
+          "60 minutes",
+          "delayed start"
+        ],
+        "hidden_diagnostic_props": [
+          "germicidal-lamp.fault",
+          "lighting.fault",
+          "lighting.startime"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "germicidal-lamp.fault": "diagnostic",
+          "lighting.fault": "diagnostic",
+          "lighting.status": "diagnostic",
+          "lighting.continuetime": "config",
+          "lighting.delayedtime": "config"
+        },
+        "translation_key": "germicidal_lamp",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "杀菌灯",
+          "紫外线消毒灯",
+          "紫外线杀菌灯",
+          "消毒灯"
+        ],
+        "aliases_en": [
+          "germicidal lamp",
+          "uv sterilizer",
+          "uvc lamp"
+        ],
+        "quick_intents": [
+          "打开杀菌灯",
+          "关闭杀菌灯",
+          "杀菌灯定时30分钟"
+        ],
+        "confirm_required_actions": [
+          "lighting.on",
+          "lighting.changeswitch"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "gesture": {
+      "homekit": {
+        "primary_service": "StatelessProgrammableSwitch",
+        "characteristics_map": {
+          "gesture.detected-hand-gesture-event": "ProgrammableSwitchEvent",
+          "gesture.hand-gesture-detection-switch": "Switch subservice (bool)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "gesture-sensitivity",
+          "cockpit-service.thermal-status"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "hand-gesture-name": {
+            "0": "Yeah",
+            "1": "Five",
+            "2": "ThumbLeft",
+            "3": "ThumbRight",
+            "4": "ThumbUp",
+            "5": "Ok"
+          }
+        },
+        "siri_short_alias_zh": "手势传感器",
+        "siri_short_alias_en": "Gesture Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState",
+          "action.devices.traits.OnOff"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "低灵敏度",
+          "中灵敏度",
+          "高灵敏度"
+        ],
+        "mode_synonyms_en": [
+          "low sensitivity",
+          "medium sensitivity",
+          "high sensitivity"
+        ],
+        "hidden_diagnostic_props": [
+          "cockpit-service.thermal-status"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "event",
+        "device_class": "button",
+        "state_class": null,
+        "entity_category_overrides": {
+          "gesture-sensitivity": "config",
+          "cockpit-service.thermal-status": "diagnostic"
+        },
+        "translation_key": "gesture_sensor",
+        "matter_device_type_hex": "0x0015",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "hand-gesture-name"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "手势传感器",
+          "手势控制器",
+          "手势识别"
+        ],
+        "aliases_en": [
+          "gesture sensor",
+          "gesture controller"
+        ],
+        "quick_intents": [
+          "打开手势识别",
+          "关闭手势识别"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "hair-drier": {
+      "homekit": {
+        "primary_service": "Fanv2",
+        "characteristics_map": {},
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "吹风机",
+        "siri_short_alias_en": "Hair Dryer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.FAN",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "热风",
+          "冷风",
+          "冷热交替",
+          "恒温"
+        ],
+        "mode_synonyms_en": [
+          "hot",
+          "cool",
+          "alternating",
+          "constant temperature"
+        ],
+        "hidden_diagnostic_props": []
+      },
+      "ha_matter": {
+        "ha_platform": "fan",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {},
+        "translation_key": "hair_drier",
+        "matter_device_type_hex": "0x002B",
+        "poll_hint": {
+          "recommended_interval_s": 120,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "吹风机",
+          "电吹风"
+        ],
+        "aliases_en": [
+          "hair dryer",
+          "hair drier",
+          "blow dryer"
+        ],
+        "quick_intents": [
+          "打开吹风机",
+          "关闭吹风机"
+        ],
+        "confirm_required_actions": [
+          "on"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "head-up-display": {
+      "homekit": {
+        "primary_service": "OccupancySensor",
+        "characteristics_map": {
+          "head-up-display.driving-status": "OccupancyDetected (bool)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "longitude",
+          "latitude"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "车载HUD",
+        "siri_short_alias_en": "Car HUD"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "行车中",
+          "停车"
+        ],
+        "mode_synonyms_en": [
+          "driving",
+          "parked"
+        ],
+        "hidden_diagnostic_props": [
+          "longitude",
+          "latitude"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "moving",
+        "state_class": null,
+        "entity_category_overrides": {
+          "longitude": "diagnostic",
+          "latitude": "diagnostic"
+        },
+        "translation_key": "head_up_display",
+        "matter_device_type_hex": "0x0015",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "抬头显示",
+          "车载HUD",
+          "HUD"
+        ],
+        "aliases_en": [
+          "head up display",
+          "hud",
+          "car hud"
+        ],
+        "quick_intents": [
+          "查看车辆行驶状态",
+          "车辆位置在哪里"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "health-pot": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "health-pot.status": "On / InUse (status in [2,3,4])",
+          "health-pot.start-cook": "On=true action",
+          "health-pot.cancel-cooking": "On=false action",
+          "custom.temperature": "TemperatureSensor subservice (celsius, 0..255)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "custom.menu-id",
+          "custom.cook-data",
+          "custom.setting-data",
+          "custom.inspection-data",
+          "custom.log-string",
+          "custom.log-index",
+          "custom.event-runstatus-inf",
+          "custom.error-event-inf",
+          "custom.pot-out-timeout-inf"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "custom.temperature": {
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "unit": "celsius"
+          },
+          "health-pot.left-time": {
+            "min": 0,
+            "max": 720,
+            "step": 1,
+            "unit": "minutes"
+          }
+        },
+        "siri_short_alias_zh": "养生壶",
+        "siri_short_alias_en": "Health Pot"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.KETTLE",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "煮茶",
+          "果茶",
+          "银耳",
+          "炖汤",
+          "烧水",
+          "保温",
+          "火力",
+          "自选"
+        ],
+        "mode_synonyms_en": [
+          "tea",
+          "fruit tea",
+          "tremella",
+          "soup",
+          "boil water",
+          "keep warm",
+          "power",
+          "custom"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "custom.inspection-data",
+          "custom.log-string",
+          "custom.log-index",
+          "custom.error-event-inf",
+          "custom.event-runstatus-inf"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "water_heater",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "custom.inspection-data": "diagnostic",
+          "custom.log-string": "diagnostic",
+          "custom.log-index": "diagnostic",
+          "custom.auto-keepwarm": "config",
+          "custom.kw-temperature": "config"
+        },
+        "translation_key": "health_pot",
+        "matter_device_type_hex": "0x0079",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "health-pot.cook-mode",
+            "custom.cook-data",
+            "custom.recipe-index",
+            "custom.setting-data",
+            "custom.cook-finish-menu-id",
+            "custom.pot-out-info",
+            "custom.pot-out-recover",
+            "custom.start-header",
+            "custom.inspection-data",
+            "custom.set-menu-data",
+            "custom.event-runstatus-inf",
+            "custom.error-event-inf",
+            "custom.pot-out-timeout-inf",
+            "custom.log-string",
+            "custom.log-index"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "养生壶",
+          "电煮壶",
+          "煮茶器"
+        ],
+        "aliases_en": [
+          "health pot",
+          "electric kettle",
+          "tea maker"
+        ],
+        "quick_intents": [
+          "用养生壶烧水",
+          "养生壶煮茶",
+          "养生壶保温",
+          "取消养生壶烹饪",
+          "养生壶还有多久"
+        ],
+        "confirm_required_actions": [
+          "start-cook",
+          "cooking-start",
+          "factory-reset"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.health_pot.p1": {
+          "notes": "Vendor customize exposes select_actions=[start_cook]."
+        },
+        "viomi.health_pot.v1": {
+          "notes": "Legacy MiIO health pot mapped via miio2miot."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MIoT Catalog Community Device Override",
+  "type": "object",
+  "required": ["model"],
+  "properties": {
+    "model": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+(\\.[a-z0-9_-]+)+$"
+    },
+    "urn": {
+      "type": "string",
+      "pattern": "^urn:miot-spec-v2:device:"
+    },
+    "zh": { "type": "string", "minLength": 1 },
+    "en": { "type": "string", "minLength": 1 },
+    "homekit": {
+      "type": "object",
+      "properties": {
+        "primary_service": { "type": "string" },
+        "bridge_budget_tier": { "enum": ["primary", "subservice", "exclude"] },
+        "demoted_aux_props": { "type": "array", "items": { "type": "string" } },
+        "mired_clamp": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+        "step_rules": { "type": "object" },
+        "siri_short_alias_zh": { "type": "string" },
+        "siri_short_alias_en": { "type": "string" }
+      }
+    },
+    "gemini_home": {
+      "type": "object",
+      "properties": {
+        "device_type": { "type": "string" },
+        "traits": { "type": "array", "items": { "type": "string" } },
+        "challenge_hint": { "enum": ["none", "ackNeeded", "pinNeeded"] },
+        "multi_gang_disambiguation": { "type": "string" }
+      }
+    },
+    "ha_matter": {
+      "type": "object",
+      "properties": {
+        "ha_platform": { "type": "string" },
+        "device_class": { "type": ["string", "null"] },
+        "state_class": { "type": ["string", "null"] },
+        "matter_device_type_hex": { "type": "string" },
+        "poll_hint": { "type": "object" }
+      }
+    },
+    "xiaoai_voice": {
+      "type": "object",
+      "properties": {
+        "aliases_zh": { "type": "array", "items": { "type": "string" } },
+        "aliases_en": { "type": "array", "items": { "type": "string" } },
+        "confirm_required_actions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,545 @@
+{
+  "shard_id": "07_camera_vision",
+  "device_types": {
+    "camera": {
+      "homekit": {
+        "primary_service": "CameraRTPStreamManagement",
+        "characteristics_map": {
+          "p2p-stream.start-p2p-stream": "CameraRTPStreamManagement.StreamingStatus / SetupEndpoints (H.264/H.265 -> HAP SRTP)",
+          "camera-control.on": "Switch.On (camera power / privacy sleep toggle)",
+          "motion-detection.motion-detection": "MotionSensor.MotionDetected (bool)",
+          "speaker.volume": "Speaker.Volume (0..100%)",
+          "speaker.mute": "Speaker.Mute (bool)",
+          "cockpit-service.mic-switch": "Microphone.Mute (inverted: !mic-switch)",
+          "battery.battery-level": "BatteryService.BatteryLevel (0..100% for battery models)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "ptz-camera",
+          "image-rollover",
+          "time-watermark",
+          "image-distortion-correction",
+          "hdr-mode",
+          "detection-sensitivity",
+          "motion-detection-start-time",
+          "motion-detection-end-time",
+          "alarm-interval",
+          "memory-card-management.status",
+          "storage-total-space",
+          "storage-free-space",
+          "storage-used-space",
+          "dialog-ejected",
+          "remaining-recording-duration",
+          "delete-info",
+          "storage-begin-time",
+          "video-codec",
+          "audio-codec",
+          "audio-bit-width",
+          "audio-smp-rate",
+          "audio-channel",
+          "talk-codec",
+          "distortion-crt-osdx",
+          "distortion-crt-osdy",
+          "resolution-types",
+          "talk-mode",
+          "gop-value",
+          "vip-offset-num",
+          "non-vip-offset-num"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "image-rollover": "discrete 0 or 180 degrees (step 180; keep hidden from HAP)",
+          "speaker.volume": "0..100% step 1",
+          "rtp_transcode": "Bridge MIoT P2P/RTSP video to H.264 + AAC-ELD/OPUS for HAP SRTP; pair cameras as standalone bridged endpoints to protect HomeKit 150-accessory limit"
+        },
+        "siri_short_alias_zh": "摄像头",
+        "siri_short_alias_en": "Camera"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.CAMERA",
+        "traits": [
+          "action.devices.traits.CameraStream",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "开启",
+          "休眠",
+          "隐私模式",
+          "夜视",
+          "全彩夜视",
+          "移动侦测",
+          "HDR"
+        ],
+        "mode_synonyms_en": [
+          "on",
+          "sleep",
+          "privacy mode",
+          "night vision",
+          "full color",
+          "motion detection",
+          "HDR"
+        ],
+        "hidden_diagnostic_props": [
+          "ptz-camera",
+          "image-rollover",
+          "time-watermark",
+          "image-distortion-correction",
+          "memory-card-management.status",
+          "storage-total-space",
+          "storage-free-space",
+          "storage-used-space",
+          "dialog-ejected",
+          "remaining-recording-duration",
+          "delete-info",
+          "storage-begin-time",
+          "video-codec",
+          "audio-codec",
+          "audio-bit-width",
+          "audio-smp-rate",
+          "audio-channel",
+          "talk-codec",
+          "distortion-crt-osdx",
+          "distortion-crt-osdy",
+          "resolution-types",
+          "talk-mode",
+          "gop-value",
+          "vip-offset-num",
+          "non-vip-offset-num",
+          "thermal-status",
+          "bind-info",
+          "rssi"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "camera",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "image-rollover": "config",
+          "time-watermark": "config",
+          "image-distortion-correction": "config",
+          "hdr-mode": "config",
+          "night-shot": "config",
+          "recording-mode": "config",
+          "wdr-mode": "config",
+          "glimmer-full-color": "config",
+          "motion-detection": "config",
+          "detection-sensitivity": "config",
+          "motion-detection-start-time": "config",
+          "motion-detection-end-time": "config",
+          "alarm-interval": "config",
+          "status-light": "config",
+          "talk-mode": "config",
+          "restart-device": "config",
+          "memory-card-management.status": "diagnostic",
+          "storage-total-space": "diagnostic",
+          "storage-free-space": "diagnostic",
+          "storage-used-space": "diagnostic",
+          "remaining-recording-duration": "diagnostic",
+          "storage-begin-time": "diagnostic",
+          "video-codec": "diagnostic",
+          "audio-codec": "diagnostic",
+          "audio-bit-width": "diagnostic",
+          "audio-smp-rate": "diagnostic",
+          "audio-channel": "diagnostic",
+          "resolution-types": "diagnostic",
+          "gop-value": "diagnostic",
+          "thermal-status": "diagnostic",
+          "rssi": "diagnostic"
+        },
+        "translation_key": "camera",
+        "matter_device_type_hex": "0x0142",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "delete-info",
+            "current-time",
+            "weather-info",
+            "speed-info",
+            "location-info",
+            "call-info",
+            "algo-info",
+            "ip-info",
+            "live-event-msg",
+            "live-channel",
+            "run-angle-info"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能摄像机",
+          "摄像头",
+          "监控",
+          "监控摄像头",
+          "云台摄像机",
+          "室外摄像机"
+        ],
+        "aliases_en": [
+          "smart camera",
+          "security camera",
+          "camera",
+          "indoor camera",
+          "outdoor camera"
+        ],
+        "quick_intents": [
+          "打开摄像头",
+          "关闭摄像头",
+          "查看摄像头画面",
+          "开启移动侦测",
+          "turn on camera",
+          "turn off camera",
+          "show camera feed"
+        ],
+        "confirm_required_actions": [
+          "memory-card-management.format",
+          "memory-card-management.delete-video",
+          "camera-control.restart-device",
+          "ptz-control.ptz-calibration"
+        ]
+      },
+      "model_overrides": {
+        "chuangmi.camera.051a01": {
+          "notes": "Xiaomi Smart Camera 2 AI Enhanced; exposes extra AI/tracking switch properties (face_switch, babycry_switch, pet_switch, gesture_switch, cruise_switch, smart_care_switch, key_call_switch, motion_tracking, wdr_mode, glimmer_full_color).",
+          "ha_entity_category_overrides": {
+            "face_switch": "config",
+            "babycry_switch": "config",
+            "pet_switch": "config",
+            "gesture_switch": "config",
+            "cruise_switch": "config",
+            "smart_care_switch": "config",
+            "key_call_switch": "config",
+            "motion_tracking": "config",
+            "wdr_mode": "config",
+            "glimmer_full_color": "config"
+          }
+        },
+        "chuangmi.camera.v6": {
+          "notes": "Xiaomi Xiaobai Smart Camera Enhanced; requires use_alarm_playlist=true for alarm clip playback."
+        },
+        "isa.camera.hlc7": {
+          "notes": "Xiaomi Smart Camera Standard 2K; maps image_rollover and alarm_interval as number entities and night_shot, recording_mode, detection_sensitivity as select entities."
+        },
+        "mxiang.camera.mwc11": {
+          "notes": "Xiaomi Outdoor Camera Battery Edition; battery-powered camera with battery sensor, rssi diagnostic, power-freq-switch, video-auto-stop-time, human-detect, and restart button.",
+          "recommended_interval_s": 300,
+          "battery_powered": true
+        },
+        "chuangmi.camera.ipc019": {
+          "notes": "Legacy miIO-to-MIoT camera; maps power, flip (0/180), night_mode, watermark, wdr, full_color, motion_record, plus sd_format and sd_umount actions."
+        },
+        "isa.camera.hlc6": {
+          "notes": "Legacy miIO-to-MIoT camera; maps power, flip (0/180), night_mode, watermark, motion_record."
+        },
+        "mijia.camera.v3": {
+          "notes": "Legacy miIO-to-MIoT camera; maps power, flip (0/180), night_mode, band_nearby, watermark, motion_record."
+        },
+        "careco.camera.650": {
+          "notes": "In-car / cockpit camera with cockpit-service (man-in-car, privacy-mode, rtsp-info, thermal-status) and write-only telemetry properties (current-time, weather-info, speed-info, location-info, ip-info)."
+        }
+      }
+    },
+    "sleep-monitor": {
+      "homekit": {
+        "primary_service": "OccupancySensor",
+        "characteristics_map": {
+          "sleep-monitor.sleep-state": "OccupancySensor.OccupancyDetected (0=Out of Bed -> 0; 1..4 Awake/REM/Light/Deep -> 1)",
+          "sleep-info.linkage-warning": "OccupancySensor.StatusFault (nonzero warning -> fault alert)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "realtime-heart-rate",
+          "realtime-breath-rate",
+          "realtime-sleepstage",
+          "sleep-section",
+          "sleep-report",
+          "heart-chart",
+          "breath-chart",
+          "search-report",
+          "set-sleep-time",
+          "user-info",
+          "sleep-info",
+          "user-info-down",
+          "set-sleep-time-down",
+          "fast-update-switch",
+          "linkage-sleepstage",
+          "linkage-warning",
+          "gen-report",
+          "search-report-today"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "sleep-state": "occupancy_detected = (sleep-state != 0), where 0=Out of Bed, 1=Awake, 2=REM, 3=Light Sleep, 4=Deep Sleep",
+          "realtime-heart-rate": "0..255 bpm (step 1; 0 when out of bed or idle; no native HAP characteristic)",
+          "realtime-breath-rate": "0..255 breaths/min (step 1; 0 when out of bed or idle; no native HAP characteristic)"
+        },
+        "siri_short_alias_zh": "睡眠监测",
+        "siri_short_alias_en": "Sleep Monitor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.OccupancySensing",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "离床",
+          "清醒",
+          "浅睡",
+          "深睡",
+          "快速眼动",
+          "在床"
+        ],
+        "mode_synonyms_en": [
+          "out of bed",
+          "awake",
+          "light sleep",
+          "deep sleep",
+          "REM sleep",
+          "in bed"
+        ],
+        "hidden_diagnostic_props": [
+          "sleep-section",
+          "sleep-report",
+          "heart-chart",
+          "breath-chart",
+          "search-report",
+          "set-sleep-time",
+          "user-info",
+          "sleep-info",
+          "user-info-down",
+          "set-sleep-time-down",
+          "fast-update-switch",
+          "linkage-sleepstage",
+          "linkage-warning",
+          "gen-report",
+          "search-report-today"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "enum",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fast-update-switch": "config",
+          "set-sleep-time": "config",
+          "user-info": "config",
+          "gen-report": "config",
+          "search-report-today": "diagnostic",
+          "linkage-sleepstage": "diagnostic",
+          "linkage-warning": "diagnostic",
+          "sleep-section": "diagnostic",
+          "sleep-report": "diagnostic",
+          "heart-chart": "diagnostic",
+          "breath-chart": "diagnostic"
+        },
+        "translation_key": "sleep_monitor",
+        "matter_device_type_hex": "0x0107",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "sleep-section",
+            "sleep-report",
+            "heart-chart",
+            "breath-chart",
+            "sleep-info",
+            "user-info-down",
+            "set-sleep-time-down",
+            "fast-update-switch",
+            "gen-report"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "睡眠监测带",
+          "睡眠监测仪",
+          "睡眠传感器",
+          "床垫监测"
+        ],
+        "aliases_en": [
+          "sleep monitor",
+          "sleep tracker",
+          "bed occupancy sensor",
+          "sleep belt"
+        ],
+        "quick_intents": [
+          "查询睡眠状态",
+          "现在心率是多少",
+          "现在呼吸率是多少",
+          "有没有人在床上",
+          "check sleep state",
+          "is anyone in bed"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "degree.lunar.smh013": {
+          "notes": "37度睡眠监测带 SMH013; exposes realtime_heart_rate, realtime_breath_rate, realtime_sleepstage sensors and write-only fast_update_switch; exclude internal report/config blob properties.",
+          "exclude_miot_properties": [
+            "search_report",
+            "set_sleep_time",
+            "user_info",
+            "user_info_down",
+            "set_sleep_time_down",
+            "linkage_sleepstage",
+            "linkage_warning",
+            "gen_report",
+            "search_report_today"
+          ]
+        }
+      }
+    },
+    "video-doorbell": {
+      "homekit": {
+        "primary_service": "CameraRTPStreamManagement",
+        "characteristics_map": {
+          "video-doorbell.doorbell-ring": "Doorbell.ProgrammableSwitchEvent (0=Single Press) + StatelessProgrammableSwitch.ProgrammableSwitchEvent",
+          "motion-detection.motion-detection": "MotionSensor.MotionDetected (bool)",
+          "battery.battery-level": "BatteryService.BatteryLevel (0..100%)",
+          "battery.low-battery": "BatteryService.StatusLowBattery (1=Low Battery)",
+          "speaker.volume": "Speaker.Volume (0..100%)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "night-shot",
+          "eco",
+          "eco_code",
+          "videodelay",
+          "videolength",
+          "ringtone",
+          "ringer_music",
+          "alarm_interval",
+          "detection_sensitivity",
+          "motionpush_pushtype",
+          "autoreply",
+          "fw_autoupgrade",
+          "vistpush",
+          "motionpush"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "doorbell-ring": "event -> HAP ProgrammableSwitchEvent SINGLE_PRESS (0)",
+          "battery-level": "0..100% step 1; StatusLowBattery=1 when <=20% or low-battery event fires",
+          "night-shot": "0=Off, 1=On, 2=Auto (config-only; not exposed as HAP light)"
+        },
+        "siri_short_alias_zh": "门铃",
+        "siri_short_alias_en": "Doorbell"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DOORBELL",
+        "traits": [
+          "action.devices.traits.CameraStream",
+          "action.devices.traits.ObjectDetection",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "夜视开启",
+          "夜视关闭",
+          "夜视自动",
+          "省电模式",
+          "移动侦测",
+          "门铃响铃"
+        ],
+        "mode_synonyms_en": [
+          "night vision on",
+          "night vision off",
+          "night vision auto",
+          "eco mode",
+          "motion detection",
+          "doorbell ring"
+        ],
+        "hidden_diagnostic_props": [
+          "eco_code",
+          "videodelay",
+          "videolength",
+          "alarm_interval",
+          "detection_sensitivity",
+          "motionpush_pushtype",
+          "fw_autoupgrade",
+          "vistpush",
+          "motionpush",
+          "ringer_music"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "camera",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "night-shot": "config",
+          "eco": "config",
+          "eco_code": "config",
+          "videodelay": "config",
+          "videolength": "config",
+          "ringtone": "config",
+          "ringer_music": "config",
+          "alarm_interval": "config",
+          "detection-sensitivity": "config",
+          "motionpush_pushtype": "config",
+          "autoreply": "config",
+          "fw_autoupgrade": "config",
+          "vistpush": "config",
+          "motionpush": "config",
+          "battery_level": "diagnostic",
+          "low-battery": "diagnostic"
+        },
+        "translation_key": "video_doorbell",
+        "matter_device_type_hex": "0x0143",
+        "poll_hint": {
+          "recommended_interval_s": 120,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能门铃",
+          "可视门铃",
+          "智能猫眼",
+          "门铃",
+          "门铃摄像头"
+        ],
+        "aliases_en": [
+          "video doorbell",
+          "smart doorbell",
+          "doorbell camera",
+          "peephole camera",
+          "doorbell"
+        ],
+        "quick_intents": [
+          "查看门口画面",
+          "打开门铃画面",
+          "谁在门口",
+          "开启门铃移动侦测",
+          "show front door camera",
+          "who is at the door"
+        ],
+        "confirm_required_actions": [
+          "alarm"
+        ]
+      },
+      "model_overrides": {
+        "madv.cateye.mi3iot": {
+          "notes": "Xiaomi Smart Doorbell 3; battery-powered doorbell with battery_level sensor, madv_doorbell.motion_detection binary sensor, videodelay/volume numbers, eco/eco_code power modes, and push-notification switches.",
+          "recommended_interval_s": 120,
+          "battery_powered": true
+        },
+        "chuangmi.cateye.i023a01": {
+          "notes": "Chuangmi Video Doorbell; night-shot, eco, and motion-detection are read/notify only; doorbell-ring and low-battery rely on MIoT push events."
+        }
+      }
+    }
+  }
+}

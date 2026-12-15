@@ -1,0 +1,298 @@
+{
+  "shard_id": "02_switch_outlet",
+  "device_types": {
+    "air-condition-outlet": {
+      "device_type": "air-condition-outlet",
+      "shard": "02_switch_outlet",
+      "model_count": 38,
+      "top_vendors": [
+        "cuco",
+        "dlx",
+        "fawad",
+        "hdc",
+        "hzyk",
+        "iot",
+        "lemesh",
+        "lmkj",
+        "lumi",
+        "lxzn",
+        "nvcsmt",
+        "oit",
+        "qjiang",
+        "riot",
+        "shuse"
+      ],
+      "sample_models": [
+        "cuco.acpartner.ap2a",
+        "cuco.acpartner.cp6",
+        "dlx.acpartner.deim03",
+        "fawad.acpartner.3303",
+        "hdc.acpartner.ym01",
+        "hzyk.acpartner.kt5s01",
+        "iot.acpartner.x1",
+        "iot.acpartner.x2",
+        "lemesh.acpartner.zirc07",
+        "lmkj.acpartner.bf1001"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:air-condition-outlet:0000A045:cuco-ap2a:1",
+        "urn:miot-spec-v2:device:air-condition-outlet:0000A045:cuco-cp6:1",
+        "urn:miot-spec-v2:device:air-condition-outlet:0000A045:dlx-deim03:1:0000D01F"
+      ],
+      "sample_customizes": {
+        "cuco.acpartner.cp6": {
+          "sensor_attributes": [
+            "power_cost_today",
+            "power_cost_month"
+          ],
+          "stat_power_cost_key": "7.1",
+          "switch_properties": [
+            "air_conditioner.on"
+          ]
+        },
+        "lumi.acpartner.mcn04": {
+          "auto_cloud": true,
+          "chunk_coordinators": [
+            {
+              "interval": 11,
+              "props": [
+                "on",
+                "mode",
+                "target_temperature"
+              ]
+            },
+            {
+              "interval": 16,
+              "props": [
+                "fan_level",
+                "vertical_swing"
+              ]
+            },
+            {
+              "interval": 26,
+              "props": [
+                "electric_power"
+              ]
+            },
+            {
+              "interval": 500,
+              "props": [
+                "brand_id",
+                "remote_id",
+                "ac_ctrl_range",
+                "ac_state"
+              ]
+            }
+          ],
+          "configuration_entities": [
+            "ac_mode",
+            "indicator_light"
+          ],
+          "exclude_miot_properties": [
+            "fault",
+            "set_ele_info",
+            "sleep_cfg"
+          ],
+          "exclude_miot_services": [
+            "device_protect",
+            "device_info"
+          ],
+          "interval_seconds": 120,
+          "miio_cloud_props": [],
+          "select_properties": [
+            "fan_level",
+            "ac_mode"
+          ],
+          "sensor_attributes": [
+            "power_cost_today",
+            "power_cost_month",
+            "power_cost_today_2",
+            "power_cost_month_2"
+          ],
+          "sensor_properties": [
+            "electric_power"
+          ],
+          "stat_power_cost_key": "7.1,7.3",
+          "stat_power_cost_type": "stat_day_v3",
+          "switch_properties": [
+            "on",
+            "vertical_swing",
+            "quick_cool_enable",
+            "indicator_light"
+          ]
+        },
+        "qjiang.acpartner.wb20": {
+          "chunk_properties": 1,
+          "exclude_miot_properties": [
+            "fault"
+          ],
+          "exclude_miot_services": [
+            "air_condition_outlet_matching",
+            "matching_action"
+          ],
+          "sensor_properties": [
+            "switch.temperature"
+          ]
+        }
+      }
+    },
+    "card-switch": {
+      "device_type": "card-switch",
+      "shard": "02_switch_outlet",
+      "model_count": 19,
+      "top_vendors": [
+        "bymiot",
+        "hyzngc",
+        "lat888",
+        "lemesh",
+        "lxun",
+        "miot",
+        "ppe",
+        "slf",
+        "symi",
+        "topwit",
+        "uwize",
+        "ykl",
+        "yoohoo",
+        "znsn"
+      ],
+      "sample_models": [
+        "bymiot.cs.sensor",
+        "bymiot.cs.switch",
+        "bymiot.cs.wlv1",
+        "bymiot.cs.wlv2",
+        "bymiot.cs.wlv3",
+        "hyzngc.cs.zmqd",
+        "lat888.cs.ck01",
+        "lemesh.cs.swk01",
+        "lxun.cs.ckqd01",
+        "miot.cs.111"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:card-switch:0000A0AA:bymiot-sensor:2",
+        "urn:miot-spec-v2:device:card-switch:0000A0AA:bymiot-switch:1",
+        "urn:miot-spec-v2:device:card-switch:0000A0AA:bymiot-wlv1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "outlet": {
+      "device_type": "outlet",
+      "shard": "02_switch_outlet",
+      "model_count": 396,
+      "top_vendors": [
+        "090615",
+        "123888",
+        "180",
+        "693948",
+        "722231",
+        "a24234",
+        "actek",
+        "adl001",
+        "aimore",
+        "aliyun",
+        "axzn",
+        "babai",
+        "beem",
+        "belede",
+        "bemfa"
+      ],
+      "sample_models": [
+        "090615.plug.cmp86",
+        "090615.plug.pipa86",
+        "090615.plug.plus01",
+        "090615.plug.plus02",
+        "090615.plug.plusm2",
+        "123888.plug.znc102",
+        "180.plug.plug0001",
+        "693948.plug.khgsp",
+        "722231.plug.001",
+        "a24234.plug.89987"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:outlet:0000A002:090615-cmp86:1:0000C80A",
+        "urn:miot-spec-v2:device:outlet:0000A002:090615-pipa86:1:0000C816",
+        "urn:miot-spec-v2:device:outlet:0000A002:090615-plus01:1"
+      ],
+      "sample_customizes": {
+        "090615.plug.plus01": {
+          "chunk_properties": 1,
+          "exclude_miot_properties": [
+            "fault",
+            "mode",
+            "name",
+            "status",
+            "temperature"
+          ]
+        }
+      }
+    },
+    "relay": {
+      "device_type": "relay",
+      "shard": "02_switch_outlet",
+      "model_count": 7,
+      "top_vendors": [
+        "bymiot",
+        "hey",
+        "lumi",
+        "pwzn",
+        "wfxx",
+        "ykcn"
+      ],
+      "sample_models": [
+        "bymiot.relay.wlv1",
+        "hey.relay.h100",
+        "lumi.relay.c2acn01",
+        "pwzn.relay.apple",
+        "pwzn.relay.banana",
+        "wfxx.relay.asdasd",
+        "ykcn.relay.rdcbl"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:relay:0000A03D:bymiot-wlv1:1",
+        "urn:miot-spec-v2:device:relay:0000A03D:hey-h100:1",
+        "urn:miot-spec-v2:device:relay:0000A03D:lumi-c2acn01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "switch": {
+      "device_type": "switch",
+      "shard": "02_switch_outlet",
+      "model_count": 3288,
+      "top_vendors": [
+        "090615",
+        "50blue",
+        "693948",
+        "704719",
+        "722231",
+        "881878",
+        "888888",
+        "a24234",
+        "abhome",
+        "actek",
+        "adx",
+        "afu",
+        "ahorro",
+        "aikeji",
+        "ailol"
+      ],
+      "sample_models": [
+        "090615.switch.09dh1",
+        "090615.switch.09dh2",
+        "090615.switch.09dh3",
+        "090615.switch.aidh1",
+        "090615.switch.aidh2",
+        "090615.switch.aidh3",
+        "090615.switch.aikw1",
+        "090615.switch.aikw2",
+        "090615.switch.aikw3",
+        "090615.switch.aikw4"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:switch:0000A003:090615-09dh1:1:0000C808",
+        "urn:miot-spec-v2:device:switch:0000A003:090615-09dh2:1:0000C809",
+        "urn:miot-spec-v2:device:switch:0000A003:090615-09dh3:1:0000C810"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

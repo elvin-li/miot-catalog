@@ -1,0 +1,2813 @@
+{
+  "air-fresh": {
+    "type": "urn:miot-spec-v2:device:air-fresh:0000A012:1245-cj300:1",
+    "description": "Fresh Air System",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "air-fresh",
+        "desc": "Air Fresh",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "None",
+                "comment": "手动"
+              },
+              {
+                "value": 1,
+                "description": "Favorite",
+                "comment": "最爱"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 5,
+            "name": "fan-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Level1",
+                "comment": "一档"
+              },
+              {
+                "value": 1,
+                "description": "Level2",
+                "comment": "二档"
+              },
+              {
+                "value": 2,
+                "description": "Level3",
+                "comment": "三档"
+              },
+              {
+                "value": 3,
+                "description": "Level4",
+                "comment": "四档"
+              },
+              {
+                "value": 4,
+                "description": "Level5",
+                "comment": "五档"
+              }
+            ],
+            "desc": "Fan Level"
+          },
+          {
+            "iid": 7,
+            "name": "heat-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "关"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低"
+              },
+              {
+                "value": 2,
+                "description": "Mid",
+                "comment": "中"
+              },
+              {
+                "value": 3,
+                "description": "High",
+                "comment": "高"
+              }
+            ],
+            "desc": "Heat Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "environment",
+        "desc": "Environment",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "filter",
+        "desc": "Filter",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "physical-controls-locked",
+        "desc": "Physical Control Locked",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "physical-controls-locked",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Physical Control Locked"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "alarm",
+        "desc": "Alarm",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "alarm",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Alarm"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "indicator-light",
+        "desc": "Indicator Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "air-fresh-favorite",
+        "desc": "Air Fresh Favorite",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fan-level",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              30,
+              310,
+              10
+            ],
+            "value_list": null,
+            "desc": "Fan Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "custom",
+        "desc": "custom",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "filter-one-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Uninstall",
+                "comment": "Uninstall"
+              },
+              {
+                "value": 1,
+                "description": "Install",
+                "comment": "Install"
+              },
+              {
+                "value": 2,
+                "description": "Need Replace",
+                "comment": "Need Replace"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "filter-efficiency",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "μg/m3",
+            "value_range": [
+              0,
+              999,
+              1
+            ],
+            "value_list": null,
+            "desc": "filter-efficiency"
+          },
+          {
+            "iid": 3,
+            "name": "device-temp",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              -20,
+              130,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "pm-sensor",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Offline",
+                "comment": "Offline"
+              },
+              {
+                "value": 1,
+                "description": "Online",
+                "comment": "Online"
+              }
+            ],
+            "desc": "pm-sensor"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "air-monitor": {
+    "type": "urn:miot-spec-v2:device:air-monitor:0000A008:beem-gsb:1",
+    "description": "Air Monitor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "air-monitor",
+        "desc": "Air Monitor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Idle",
+                "comment": "Idle"
+              },
+              {
+                "value": 2,
+                "description": "Busy",
+                "comment": "Busy"
+              }
+            ],
+            "desc": "Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "environment",
+        "desc": "Environment",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "air-quality",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Fine",
+                "comment": "正常"
+              },
+              {
+                "value": 1,
+                "description": "Abnormal",
+                "comment": "超標"
+              }
+            ],
+            "desc": "Air Quality"
+          },
+          {
+            "iid": 2,
+            "name": "pm2.5-density",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1000,
+              1
+            ],
+            "value_list": null,
+            "desc": "PM2.5 Density"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "air-purifier": {
+    "type": "urn:miot-spec-v2:device:air-purifier:0000A007:1245-dl01:1",
+    "description": "Air Purifier",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "air-purifier",
+        "desc": "Air Purifier",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "fan-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off"
+              },
+              {
+                "value": 1,
+                "description": "Level1"
+              },
+              {
+                "value": 2,
+                "description": "Level2"
+              },
+              {
+                "value": 3,
+                "description": "Level3"
+              },
+              {
+                "value": 4,
+                "description": "Level4"
+              },
+              {
+                "value": 5,
+                "description": "Level5"
+              }
+            ],
+            "desc": "Fan Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "indicator-light",
+        "desc": "Indicator Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "physical-controls-locked",
+        "desc": "Physical Control Locked",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "physical-controls-locked",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Physical Control Locked"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "ceiling-fan": {
+    "type": "urn:miot-spec-v2:device:ceiling-fan:0000A059:babai-tycold:1",
+    "description": "Ceiling Fan",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "ceiling-fan",
+        "desc": "Ceiling Fan",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "fan-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低风"
+              },
+              {
+                "value": 2,
+                "description": "High",
+                "comment": "高风"
+              }
+            ],
+            "desc": "Fan Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "light",
+        "desc": "Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "others",
+        "desc": "others",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "ventilation",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "childlock",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "remoter",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "air-one",
+            "format": "bool",
+            "access": [
+              "write",
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "air-two",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "dehumidifier": {
+    "type": "urn:miot-spec-v2:device:dehumidifier:0000A02D:aden-derh16:1",
+    "description": "Dehumidifier",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "dehumidifier",
+        "desc": "Dehumidifier",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              },
+              {
+                "value": 1,
+                "description": "Water Full",
+                "comment": "水满保护"
+              },
+              {
+                "value": 2,
+                "description": "Sensor Fault1",
+                "comment": "温湿度传感器故障"
+              },
+              {
+                "value": 3,
+                "description": "Sensor Fault2",
+                "comment": "铜管温度故障"
+              },
+              {
+                "value": 4,
+                "description": "Communication Fault1",
+                "comment": "板间通讯故障"
+              },
+              {
+                "value": 5,
+                "description": "Filter Clean",
+                "comment": "过滤网清洁提醒"
+              },
+              {
+                "value": 6,
+                "description": "Defrost",
+                "comment": "除霜状态"
+              },
+              {
+                "value": 7,
+                "description": "Fan Motor",
+                "comment": "风机故障"
+              },
+              {
+                "value": 8,
+                "description": "Overload",
+                "comment": "压缩机过载保护"
+              },
+              {
+                "value": 9,
+                "description": "Lack Of Refrigerant",
+                "comment": "缺氟保护"
+              },
+              {
+                "value": 10,
+                "description": "Exhaust Temperature Too High",
+                "comment": "排气温度过高保护"
+              },
+              {
+                "value": 11,
+                "description": "Overload Protection",
+                "comment": "过负荷保护"
+              },
+              {
+                "value": 14,
+                "description": "Compressor Module Protection",
+                "comment": "压缩机模块保护"
+              },
+              {
+                "value": 15,
+                "description": "Compressor Module Overtemperature Protection",
+                "comment": "压缩机模块温度过高保护"
+              },
+              {
+                "value": 16,
+                "description": "Compressor Phase Current Detection Circuit Faulty",
+                "comment": "压缩机相电流检测电路故障"
+              },
+              {
+                "value": 17,
+                "description": "Compressor Phase Protection",
+                "comment": "压缩机缺相保护"
+              },
+              {
+                "value": 18,
+                "description": "Dc Input Voltage Overvoltage Protection",
+                "comment": "直流输入电压过高保护"
+              },
+              {
+                "value": 19,
+                "description": "Communication Between Main Control And Driver Faulty",
+                "comment": "主控与驱动通讯故障"
+              },
+              {
+                "value": 20,
+                "description": "Condenser Temperature Envelope Open Short Circuit",
+                "comment": "冷凝器感温包开短路"
+              },
+              {
+                "value": 21,
+                "description": "Exhaust Temperature Sensing Package Open And Short Circuit",
+                "comment": "排气感温包开短路"
+              },
+              {
+                "value": 22,
+                "description": "Dumping Protection",
+                "comment": "倾倒保护"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Smart",
+                "comment": "智能模式"
+              },
+              {
+                "value": 1,
+                "description": "Sleep",
+                "comment": "睡眠模式"
+              },
+              {
+                "value": 2,
+                "description": "Clothes Drying",
+                "comment": "干衣模式"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 5,
+            "name": "target-humidity",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              40,
+              80,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Humidity"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "environment",
+        "desc": "Environment",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "relative-humidity",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Relative Humidity"
+          },
+          {
+            "iid": 2,
+            "name": "temperature",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              -30,
+              100,
+              0.1
+            ],
+            "value_list": null,
+            "desc": "Temperature"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "alarm",
+        "desc": "Alarm",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "alarm",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Alarm"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "indicator-light",
+        "desc": "Indicator Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Half",
+                "comment": "微光"
+              },
+              {
+                "value": 1,
+                "description": "Full",
+                "comment": "亮光"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "physical-controls-locked",
+        "desc": "Physical Control Locked",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "physical-controls-locked",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Physical Control Locked"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "dm-service",
+        "desc": "dm-service",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "off-delay-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              720,
+              1
+            ],
+            "value_list": null,
+            "desc": "off-delay-time"
+          },
+          {
+            "iid": 2,
+            "name": "dry-after-off",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "dry-after-off"
+          },
+          {
+            "iid": 3,
+            "name": "dry-left-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              2400,
+              1
+            ],
+            "value_list": null,
+            "desc": "dry-left-time"
+          },
+          {
+            "iid": 4,
+            "name": "is-warming-up",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "is-warming-up"
+          },
+          {
+            "iid": 7,
+            "name": "anion",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "anion"
+          },
+          {
+            "iid": 8,
+            "name": "wind-gear",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "wind-gear"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "toggle"
+          },
+          {
+            "iid": 2,
+            "name": "loop-mode",
+            "in": [],
+            "out": [],
+            "desc": "loop-mode"
+          },
+          {
+            "iid": 3,
+            "name": "reset-filter",
+            "in": [],
+            "out": [],
+            "desc": "reset-filter"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "tank-full",
+            "desc": "tank-full"
+          }
+        ]
+      }
+    ]
+  },
+  "diffuser": {
+    "type": "urn:miot-spec-v2:device:diffuser:0000A01E:adream-v1:1",
+    "description": "Diffuser",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "diffuser",
+        "desc": "Diffuser",
+        "properties": [
+          {
+            "iid": 1032,
+            "name": "on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "function",
+        "desc": "function",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "spray-mode",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Standard",
+                "comment": "Standard"
+              },
+              {
+                "value": 1,
+                "description": "Custom",
+                "comment": "Custom"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "fragrance-duration",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "fragrance-interval",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "gear-switch",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Gear 1",
+                "comment": "Gear 1"
+              },
+              {
+                "value": 2,
+                "description": "Gear 2",
+                "comment": "Gear 2"
+              },
+              {
+                "value": 3,
+                "description": "Gear 3",
+                "comment": "Gear 3"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "human-induce",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "local-timer",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "local-timer",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "local-timer-repeat",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "local-timer-repeat"
+          },
+          {
+            "iid": 10,
+            "name": "battery-level",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "battery-level"
+          },
+          {
+            "iid": 11,
+            "name": "time-param",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "time-param",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "time-param"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "quick",
+            "in": [],
+            "out": [],
+            "desc": "quick"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "light",
+        "desc": "light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "ambient-light-switch",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "light-brightness",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "color-config-hs",
+            "format": "uint32",
+            "access": [
+              "notify",
+              "read",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "color-config-hs"
+          },
+          {
+            "iid": 4,
+            "name": "inductive-ambient",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "ambient-light-color",
+            "format": "uint32",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Seven Colors",
+                "comment": "Seven Colors"
+              },
+              {
+                "value": 2,
+                "description": "Yellow",
+                "comment": "Yellow"
+              },
+              {
+                "value": 3,
+                "description": "Blue",
+                "comment": "Blue"
+              },
+              {
+                "value": 4,
+                "description": "Purple",
+                "comment": "Purple"
+              }
+            ],
+            "desc": "ambient-light-color"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "fan": {
+    "type": "urn:miot-spec-v2:device:fan:0000A005:123888-1121:1",
+    "description": "Fan",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "fan",
+        "desc": "Fan",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "fan-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "自动"
+              },
+              {
+                "value": 1,
+                "description": "Level1",
+                "comment": "一档"
+              }
+            ],
+            "desc": "Fan Level"
+          },
+          {
+            "iid": 3,
+            "name": "horizontal-swing",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Horizontal Swing"
+          },
+          {
+            "iid": 4,
+            "name": "vertical-swing",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Vertical Swing"
+          },
+          {
+            "iid": 5,
+            "name": "horizontal-angle",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              360,
+              1
+            ],
+            "value_list": null,
+            "desc": "Horizontal Angle"
+          },
+          {
+            "iid": 6,
+            "name": "vertical-angle",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              90,
+              1
+            ],
+            "value_list": null,
+            "desc": "Vertical Angle"
+          },
+          {
+            "iid": 7,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "自动"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 8,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Idle"
+              },
+              {
+                "value": 2,
+                "description": "Busy"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 9,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "physical-controls-locked",
+        "desc": "Physical Control Locked",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "physical-controls-locked",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Physical Control Locked"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          },
+          {
+            "iid": 2,
+            "name": "charging-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Charging",
+                "comment": "充电中"
+              },
+              {
+                "value": 2,
+                "description": "Not charging",
+                "comment": "未充电"
+              },
+              {
+                "value": 3,
+                "description": "Not chargeable",
+                "comment": "不可充电"
+              }
+            ],
+            "desc": "Charging State"
+          },
+          {
+            "iid": 3,
+            "name": "voltage",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Voltage"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-charge",
+            "in": [],
+            "out": [],
+            "desc": "Start Charge"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          }
+        ]
+      }
+    ]
+  },
+  "humidifier": {
+    "type": "urn:miot-spec-v2:device:humidifier:0000A00E:als1-js03:1",
+    "description": "Humidifier",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "humidifier",
+        "desc": "Humidifier",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "total",
+        "desc": "total",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "main-switch",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "pwm",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "pwm"
+          },
+          {
+            "iid": 4,
+            "name": "interval",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "hour",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "week",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "timing-switch",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "rtc",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "rtc-debug",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "vibe-mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "0",
+                "comment": "关闭"
+              },
+              {
+                "value": 1,
+                "description": "1",
+                "comment": "常亮"
+              },
+              {
+                "value": 2,
+                "description": "2",
+                "comment": "呼吸"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "vibe-light",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "vibe-light"
+          },
+          {
+            "iid": 12,
+            "name": "bat",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "charge",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "0",
+                "comment": "未充电"
+              },
+              {
+                "value": 1,
+                "description": "1",
+                "comment": "充电中"
+              },
+              {
+                "value": 2,
+                "description": "2",
+                "comment": "已充满"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "sterilizer": {
+    "type": "urn:miot-spec-v2:device:sterilizer:0000A04F:era-gc01:1",
+    "description": "Sterilizer",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "custom",
+        "desc": "custom",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "power-switch",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "power-switch"
+          },
+          {
+            "iid": 2,
+            "name": "sterilize",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "sterilize"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "int8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Hehu",
+                "comment": "Hehu"
+              },
+              {
+                "value": 2,
+                "description": "Yanghu",
+                "comment": "Yanghu"
+              },
+              {
+                "value": 3,
+                "description": "Jiehu",
+                "comment": "Jiehu"
+              },
+              {
+                "value": 4,
+                "description": "Qiangli",
+                "comment": "Qiangli"
+              },
+              {
+                "value": 5,
+                "description": "Maichong",
+                "comment": "Maichong"
+              },
+              {
+                "value": 0,
+                "description": "None",
+                "comment": "None"
+              }
+            ],
+            "desc": "mode"
+          },
+          {
+            "iid": 4,
+            "name": "cycle-time",
+            "format": "int8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              3,
+              1
+            ],
+            "value_list": null,
+            "desc": "cycle-time"
+          },
+          {
+            "iid": 5,
+            "name": "workstatus",
+            "format": "int8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Standby",
+                "comment": "Standby"
+              },
+              {
+                "value": 1,
+                "description": "Working",
+                "comment": "Working"
+              }
+            ],
+            "desc": "workstatus"
+          },
+          {
+            "iid": 6,
+            "name": "error",
+            "format": "int8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Zhengchang",
+                "comment": "Zhengchang"
+              },
+              {
+                "value": 1,
+                "description": "Error1",
+                "comment": "Error1"
+              },
+              {
+                "value": 2,
+                "description": "Error2",
+                "comment": "Error2"
+              }
+            ],
+            "desc": "error"
+          },
+          {
+            "iid": 7,
+            "name": "appointment",
+            "format": "uint16",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              1000,
+              1
+            ],
+            "value_list": null,
+            "desc": "appointment"
+          },
+          {
+            "iid": 8,
+            "name": "lefttime",
+            "format": "uint16",
+            "access": [],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "9999",
+                "comment": "9999"
+              }
+            ],
+            "desc": "lefttime"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

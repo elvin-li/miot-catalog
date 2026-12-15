@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+catalog/sample_specs_cache/

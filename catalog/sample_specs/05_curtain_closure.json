@@ -1,0 +1,2026 @@
+{
+  "airer": {
+    "type": "urn:miot-spec-v2:device:airer:0000A00D:aupu-d350m:1:0000D02A",
+    "description": "aupu airer d350m",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "airer",
+        "desc": "Airer",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Overheat",
+                "comment": "电机霍尔信号异常"
+              },
+              {
+                "value": 1,
+                "description": "Encounter Obstacles",
+                "comment": "晾杆遇阻"
+              },
+              {
+                "value": 2,
+                "description": "Overweight",
+                "comment": "晾杆超重 "
+              },
+              {
+                "value": 3,
+                "description": "No Faults"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 2,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Stop",
+                "comment": "停止"
+              },
+              {
+                "value": 1,
+                "description": "Rising",
+                "comment": "上升中"
+              },
+              {
+                "value": 2,
+                "description": "Down",
+                "comment": "下降中"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 3,
+            "name": "motor-control",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pause",
+                "comment": "暂停"
+              },
+              {
+                "value": 1,
+                "description": "Up",
+                "comment": "上升"
+              },
+              {
+                "value": 2,
+                "description": "Down",
+                "comment": "下降"
+              }
+            ],
+            "desc": "Motor Control"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "light",
+        "desc": "Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "clothes-dryer": {
+    "type": "urn:miot-spec-v2:device:clothes-dryer:0000A06D:coc-fdpsm:1",
+    "description": "Clothes Dryer",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "clothes-dryer",
+        "desc": "Clothes Dryer",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              3,
+              1
+            ],
+            "value_list": null,
+            "desc": "Device Fault"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "cleanfly-dryer",
+        "desc": "cleanfly智能衣物烘干机",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "left-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              360,
+              30
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "error-code",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": ""
+              },
+              {
+                "value": 1,
+                "description": ""
+              },
+              {
+                "value": 2,
+                "description": ""
+              },
+              {
+                "value": 3,
+                "description": ""
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "power",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "end-status",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "end-send",
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "button-pressed",
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "error-send",
+            "desc": "异常错误通知（0：无异常，1：倾倒断电，2：倾倒恢复，3：跌落触发）"
+          },
+          {
+            "iid": 4,
+            "name": "power-status",
+            "desc": ""
+          }
+        ]
+      }
+    ]
+  },
+  "curtain": {
+    "type": "urn:miot-spec-v2:device:curtain:0000A00C:090615-1mcu01:1",
+    "description": "Curtain",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "curtain",
+        "desc": "Curtain",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No faults",
+                "comment": "正常"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 2,
+            "name": "motor-control",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pause",
+                "comment": "暂停窗帘"
+              },
+              {
+                "value": 1,
+                "description": "Open",
+                "comment": "打开窗帘"
+              },
+              {
+                "value": 2,
+                "description": "Close",
+                "comment": "关闭窗帘"
+              }
+            ],
+            "desc": "Motor Control"
+          },
+          {
+            "iid": 5,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "CalibStop",
+                "comment": "校准停止"
+              },
+              {
+                "value": 1,
+                "description": "CalibStart",
+                "comment": "行程校准"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 6,
+            "name": "current-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Position"
+          },
+          {
+            "iid": 7,
+            "name": "target-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Position"
+          },
+          {
+            "iid": 8,
+            "name": "motor-reverse",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "MotorPF",
+                "comment": "电机正向"
+              },
+              {
+                "value": 1,
+                "description": "MotorNF",
+                "comment": "电机反向"
+              }
+            ],
+            "desc": "Motor Reverse"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "door": {
+    "type": "urn:miot-spec-v2:device:door:0000A041:chuangmi-515a01:4",
+    "description": "Door",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "lock",
+        "desc": "Lock",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "abnormal-condition",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Frequent Unlocking Failed By Multiple Methods",
+                "comment": "多种方式频繁开锁失败"
+              },
+              {
+                "value": 2,
+                "description": "Frequent Unlocking Failed By Password",
+                "comment": "密码频繁开锁失败"
+              },
+              {
+                "value": 3,
+                "description": "Frequent Unlocking Failed By Fingerprint",
+                "comment": "指纹频繁开锁失败"
+              },
+              {
+                "value": 4,
+                "description": "Frequent Unlocking Failed By NFC",
+                "comment": "NFC频繁开锁失败"
+              },
+              {
+                "value": 5,
+                "description": "Frequent Unlocking Failed By Face",
+                "comment": "人脸频繁开锁失败"
+              },
+              {
+                "value": 8,
+                "description": "Frequent Unlocking Failed By Key",
+                "comment": "钥匙频繁开锁失败"
+              },
+              {
+                "value": 9,
+                "description": "Door Lock Was Damaged",
+                "comment": "门锁被撬"
+              },
+              {
+                "value": 10,
+                "description": "Locked Unsuccessfully",
+                "comment": "超时未按要求上锁"
+              },
+              {
+                "value": 11,
+                "description": "Unlock From Inside After Leaving Home",
+                "comment": "离家后门内开锁"
+              },
+              {
+                "value": 12,
+                "description": "Door Lock Was Reset",
+                "comment": "门锁被重置"
+              },
+              {
+                "value": 15,
+                "description": "Door Lock Fingerprint Sensor Error",
+                "comment": "指纹传感器异常"
+              },
+              {
+                "value": 16,
+                "description": "Door Lock Mechanical Failure",
+                "comment": "机械故障"
+              },
+              {
+                "value": 17,
+                "description": "Door Lock Main Part Failure",
+                "comment": "锁体传感器故障"
+              },
+              {
+                "value": 23,
+                "description": "Leaving The Door Open Timed Out",
+                "comment": "门未关（门超时未关）"
+              },
+              {
+                "value": 25,
+                "description": "Door Was Opened Forcefully",
+                "comment": "有人撬门"
+              },
+              {
+                "value": 26,
+                "description": "Fire Waring",
+                "comment": "火警报警"
+              },
+              {
+                "value": 27,
+                "description": "Hijack Password Alarm",
+                "comment": "挟持密码报警"
+              },
+              {
+                "value": 28,
+                "description": "Hijack Fingerprint Alarm",
+                "comment": "挟持指纹报警"
+              },
+              {
+                "value": 29,
+                "description": "Too Many Fingerprint Recognition Failures",
+                "comment": "指纹识别失败次数过多"
+              },
+              {
+                "value": 30,
+                "description": "Too Many Times To Open The Door With Wrong Password",
+                "comment": "错误密码开门次数过多"
+              },
+              {
+                "value": 31,
+                "description": "Too Many NFC Card Recognition Failures",
+                "comment": "NFC卡识别失败次数过多"
+              },
+              {
+                "value": 32,
+                "description": "Too Many Door Opening Failures",
+                "comment": "组合方式开门失败次数过多"
+              }
+            ],
+            "desc": "Abnormal Condition"
+          },
+          {
+            "iid": 2,
+            "name": "operation-method",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Mobile Phone",
+                "comment": "手机"
+              },
+              {
+                "value": 2,
+                "description": "Finger Print",
+                "comment": "指纹"
+              },
+              {
+                "value": 3,
+                "description": "PassWord",
+                "comment": "密码"
+              },
+              {
+                "value": 4,
+                "description": "NFC",
+                "comment": "NFC"
+              },
+              {
+                "value": 5,
+                "description": "Face",
+                "comment": "人脸"
+              },
+              {
+                "value": 8,
+                "description": "Lock Key",
+                "comment": "机械钥匙"
+              },
+              {
+                "value": 9,
+                "description": "One Time Password",
+                "comment": "一次性密码"
+              },
+              {
+                "value": 10,
+                "description": "Periodic Password",
+                "comment": "周期性密码"
+              },
+              {
+                "value": 13,
+                "description": "Two Step Verification",
+                "comment": "双重验证"
+              },
+              {
+                "value": 15,
+                "description": "Manual",
+                "comment": "手动"
+              },
+              {
+                "value": 16,
+                "description": "Auto",
+                "comment": "自动"
+              }
+            ],
+            "desc": "Operation Method"
+          },
+          {
+            "iid": 3,
+            "name": "operation-id",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Operation ID"
+          },
+          {
+            "iid": 4,
+            "name": "current-time",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Time"
+          },
+          {
+            "iid": 5,
+            "name": "operation-position",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Indoor",
+                "comment": "门内"
+              },
+              {
+                "value": 2,
+                "description": "Outdoor",
+                "comment": "门外"
+              },
+              {
+                "value": 3,
+                "description": "Not Tell The Inside Or Outside Of The Door",
+                "comment": "无法区分门内外"
+              }
+            ],
+            "desc": "Operation Position"
+          },
+          {
+            "iid": 6,
+            "name": "lock-action",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Lock",
+                "comment": "上锁"
+              },
+              {
+                "value": 2,
+                "description": "Unlock",
+                "comment": "开锁"
+              }
+            ],
+            "desc": "Lock Action"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "exception-occurred",
+            "desc": "Exception Occurred"
+          },
+          {
+            "iid": 2,
+            "name": "lock-event",
+            "desc": "Lock Event"
+          }
+        ]
+      },
+      {
+        "iid": 5,
+        "name": "motion-detection",
+        "desc": "Motion Detection",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "motion-detection",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection"
+          },
+          {
+            "iid": 2,
+            "name": "alarm-interval",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              30,
+              1
+            ],
+            "value_list": null,
+            "desc": "Alarm Interval"
+          },
+          {
+            "iid": 3,
+            "name": "detection-sensitivity",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低"
+              },
+              {
+                "value": 2,
+                "description": "High",
+                "comment": "高"
+              }
+            ],
+            "desc": "Detection Sensitivity"
+          },
+          {
+            "iid": 4,
+            "name": "motion-detection-start-time",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection Start Time"
+          },
+          {
+            "iid": 5,
+            "name": "motion-detection-end-time",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Motion Detection End Time"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "video-doorbell",
+        "desc": "Video Doorbell",
+        "properties": [
+          {
+            "iid": 10,
+            "name": "current-time",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Time"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "doorbell-ring",
+            "desc": "Doorbell Ring"
+          },
+          {
+            "iid": 3,
+            "name": "someone-passed-by",
+            "desc": "Someone Passed By"
+          },
+          {
+            "iid": 4,
+            "name": "doorbell-forcibly-removed",
+            "desc": "Doorbell Forcibly Removed"
+          }
+        ]
+      },
+      {
+        "iid": 6,
+        "name": "settings",
+        "desc": "settings",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "stay-time",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": -1,
+                "description": "Close",
+                "comment": "Close"
+              },
+              {
+                "value": 0,
+                "description": "Open",
+                "comment": "Open"
+              },
+              {
+                "value": 5,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 10,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 15,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 20,
+                "description": "Second",
+                "comment": "Second"
+              }
+            ],
+            "desc": "stay-time"
+          },
+          {
+            "iid": 2,
+            "name": "pir-recording-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 10,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 20,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 30,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 40,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 50,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 60,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "Auto"
+              }
+            ],
+            "desc": "pir-recording-time"
+          },
+          {
+            "iid": 3,
+            "name": "video-interval",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 15,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 30,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 60,
+                "description": "Second",
+                "comment": "Second"
+              },
+              {
+                "value": 180,
+                "description": "Second",
+                "comment": "Second"
+              }
+            ],
+            "desc": "video-interval"
+          },
+          {
+            "iid": 4,
+            "name": "pir-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "Low"
+              },
+              {
+                "value": 2,
+                "description": "Middle",
+                "comment": "Middle"
+              },
+              {
+                "value": 3,
+                "description": "Height",
+                "comment": "Height"
+              }
+            ],
+            "desc": "pir-level"
+          },
+          {
+            "iid": 5,
+            "name": "stay-detection-noti",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "stay-detection-noti"
+          },
+          {
+            "iid": 6,
+            "name": "ring-bell-call",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "ring-bell-call"
+          },
+          {
+            "iid": 7,
+            "name": "ring-bell-push",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "ring-bell-push"
+          },
+          {
+            "iid": 8,
+            "name": "ring-bell-wake",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "ring-bell-wake"
+          },
+          {
+            "iid": 9,
+            "name": "day-night-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Day",
+                "comment": "Day"
+              },
+              {
+                "value": 1,
+                "description": "Night",
+                "comment": "Night"
+              },
+              {
+                "value": 2,
+                "description": "Auto",
+                "comment": "Auto"
+              }
+            ],
+            "desc": "day-night-mode"
+          },
+          {
+            "iid": 10,
+            "name": "wdr-switch",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "wdr-switch"
+          },
+          {
+            "iid": 11,
+            "name": "warning",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Close",
+                "comment": "Close"
+              },
+              {
+                "value": 1,
+                "description": "Open",
+                "comment": "Open"
+              }
+            ],
+            "desc": "warning"
+          },
+          {
+            "iid": 12,
+            "name": "device-location",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-location"
+          },
+          {
+            "iid": 13,
+            "name": "auto-upgrade",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Close",
+                "comment": "Close"
+              },
+              {
+                "value": 1,
+                "description": "Open",
+                "comment": "Open"
+              }
+            ],
+            "desc": "auto-upgrade"
+          },
+          {
+            "iid": 14,
+            "name": "door-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Close",
+                "comment": "Close"
+              },
+              {
+                "value": 1,
+                "description": "Open",
+                "comment": "Open"
+              }
+            ],
+            "desc": "door-status"
+          },
+          {
+            "iid": 15,
+            "name": "ble-wifi-mac",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "ble-wifi-mac"
+          },
+          {
+            "iid": 16,
+            "name": "wifi-connect",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "wifi-connect"
+          },
+          {
+            "iid": 17,
+            "name": "sync-settings",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "sync-settings"
+          },
+          {
+            "iid": 18,
+            "name": "quick-replay",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              10,
+              1
+            ],
+            "value_list": null,
+            "desc": "quick-replay"
+          },
+          {
+            "iid": 19,
+            "name": "warning-unread",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1000,
+              1
+            ],
+            "value_list": null,
+            "desc": "warning-unread"
+          },
+          {
+            "iid": 20,
+            "name": "ota-progress",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              -100,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "ota-progress"
+          },
+          {
+            "iid": 21,
+            "name": "sync-settings-new",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Password",
+                "comment": "Password"
+              },
+              {
+                "value": 2,
+                "description": "Fingerprint",
+                "comment": "Fingerprint"
+              },
+              {
+                "value": 3,
+                "description": "NFC",
+                "comment": "NFC"
+              },
+              {
+                "value": 4,
+                "description": "Face",
+                "comment": "Face"
+              }
+            ],
+            "desc": "sync-settings-new"
+          },
+          {
+            "iid": 22,
+            "name": "inner-volume",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "inner-volume"
+          },
+          {
+            "iid": 23,
+            "name": "outer-volume",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "video-record",
+            "in": [],
+            "out": [],
+            "desc": "video-record"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "doorbell-press",
+            "desc": "doorbell-press"
+          },
+          {
+            "iid": 2,
+            "name": "someone-stays",
+            "desc": "someone-stays"
+          }
+        ]
+      }
+    ]
+  },
+  "window-opener": {
+    "type": "urn:miot-spec-v2:device:window-opener:0000A043:babai-82:1",
+    "description": "Window Opener",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "window-opener",
+        "desc": "Window Opener",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 2,
+            "name": "motor-control",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pause",
+                "comment": "暂停"
+              },
+              {
+                "value": 1,
+                "description": "Open",
+                "comment": "打开"
+              },
+              {
+                "value": 2,
+                "description": "Close",
+                "comment": "关闭"
+              }
+            ],
+            "desc": "Motor Control"
+          },
+          {
+            "iid": 5,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "正转"
+              },
+              {
+                "value": 1,
+                "description": "Reversal",
+                "comment": "反转"
+              },
+              {
+                "value": 2,
+                "description": "Calibration",
+                "comment": "校准"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 6,
+            "name": "target-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Position"
+          },
+          {
+            "iid": 7,
+            "name": "current-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Position"
+          },
+          {
+            "iid": 8,
+            "name": "speed-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Norm",
+                "comment": "标准"
+              },
+              {
+                "value": 1,
+                "description": "Gentle",
+                "comment": "柔和"
+              },
+              {
+                "value": 2,
+                "description": "Fast",
+                "comment": "快速"
+              }
+            ],
+            "desc": "Speed Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "open-window-set",
+        "desc": "open-window-set",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "window-power",
+            "format": "uint8",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "window-power"
+          },
+          {
+            "iid": 2,
+            "name": "normal-close-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              20,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "sensor-linkage",
+            "format": "bool",
+            "access": [
+              "write",
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "sensor-linkage"
+          },
+          {
+            "iid": 4,
+            "name": "anti-pinch-hand",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "anti-pinch-hand"
+          },
+          {
+            "iid": 5,
+            "name": "outo-lock",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "outo-lock"
+          },
+          {
+            "iid": 6,
+            "name": "hand-move",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "hand-move"
+          },
+          {
+            "iid": 7,
+            "name": "normal-close-more",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "normal-close-more"
+          },
+          {
+            "iid": 8,
+            "name": "factory-reset",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "page-set",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "rain-feel",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

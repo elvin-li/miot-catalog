@@ -1,0 +1,33 @@
+name: Device Adaptation / Parameter Suggestion
+description: Suggest missing MIoT model metadata or HomeKit / Gemini Home / HA / XiaoAI parameter fixes
+title: "[Device]: <vendor.category.model>"
+labels: ["device-catalog"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: MIoT Model Identifier
+      placeholder: yeelink.light.ceiling22
+    validations:
+      required: true
+  - type: input
+    id: urn
+    attributes:
+      label: MIoT Spec URN (optional)
+      placeholder: urn:miot-spec-v2:device:light:...
+  - type: checkboxes
+    id: ecosystems
+    attributes:
+      label: Affected Ecosystems
+      options:
+        - label: Apple HomeKit
+        - label: Google Home / Gemini for Home
+        - label: Home Assistant 2026.9+ / Matter
+        - label: XiaoAI / Voice Aliases
+  - type: textarea
+    id: details
+    attributes:
+      label: Parameter / Quirks / Expected Behavior
+      placeholder: Describe color temp range, inverted curtain position, multi-gang labels, unreadable props, etc.
+    validations:
+      required: true

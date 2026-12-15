@@ -1,0 +1,170 @@
+{
+  "shard_id": "07_camera_vision",
+  "device_types": {
+    "camera": {
+      "device_type": "camera",
+      "shard": "07_camera_vision",
+      "model_count": 211,
+      "top_vendors": [
+        "careco",
+        "cgzn",
+        "chuangmi",
+        "dtwl",
+        "fnk",
+        "imou99",
+        "isa",
+        "jooan",
+        "limi",
+        "loock",
+        "lumi",
+        "meijin",
+        "midr",
+        "mijia",
+        "miot"
+      ],
+      "sample_models": [
+        "careco.camera.650",
+        "cgzn.camera.camera",
+        "chuangmi.camera.019e04",
+        "chuangmi.camera.021a04",
+        "chuangmi.camera.021e02",
+        "chuangmi.camera.025b02",
+        "chuangmi.camera.026c02",
+        "chuangmi.camera.026c05",
+        "chuangmi.camera.029a02",
+        "chuangmi.camera.029b06"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:camera:0000A01C:careco-650:2:0000D014",
+        "urn:miot-spec-v2:device:camera:0000A01C:cgzn-camera:1",
+        "urn:miot-spec-v2:device:camera:0000A01C:chuangmi-019e04:1"
+      ],
+      "sample_customizes": {
+        "chuangmi.camera.051a01": {
+          "switch_properties": [
+            "on",
+            "time_watermark",
+            "motion_tracking",
+            "motion_detection",
+            "wdr_mode",
+            "glimmer_full_color",
+            "face_switch",
+            "babycry_switch",
+            "pet_switch",
+            "gesture_switch",
+            "cruise_switch",
+            "smart_care_switch",
+            "key_call_switch"
+          ]
+        }
+      }
+    },
+    "sleep-monitor": {
+      "device_type": "sleep-monitor",
+      "shard": "07_camera_vision",
+      "model_count": 2,
+      "top_vendors": [
+        "degree",
+        "jyx"
+      ],
+      "sample_models": [
+        "degree.lunar.smh013",
+        "jyx.lunar.049901"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:sleep-monitor:0000A080:degree-smh013:1",
+        "urn:miot-spec-v2:device:sleep-monitor:0000A080:jyx-049901:1"
+      ],
+      "sample_customizes": {
+        "degree.lunar.smh013": {
+          "exclude_miot_properties": [
+            "search_report",
+            "set_sleep_time",
+            "user_info",
+            "user_info_down",
+            "set_sleep_time_down",
+            "fast_update_switch",
+            "linkage_sleepstage",
+            "linkage_warning",
+            "gen_report",
+            "search_report_today"
+          ],
+          "sensor_properties": [
+            "realtime_heart_rate",
+            "realtime_breath_rate",
+            "realtime_sleepstage"
+          ],
+          "switch_properties": [
+            "fast_update_switch"
+          ]
+        }
+      }
+    },
+    "video-doorbell": {
+      "device_type": "video-doorbell",
+      "shard": "07_camera_vision",
+      "model_count": 36,
+      "top_vendors": [
+        "chuangmi",
+        "dun",
+        "isa",
+        "loock",
+        "madv",
+        "midr",
+        "mxiang",
+        "xiaomi",
+        "ydhome"
+      ],
+      "sample_models": [
+        "chuangmi.cateye.i023a01",
+        "chuangmi.cateye.ipc018",
+        "chuangmi.cateye.ipc508",
+        "dun.cateye.nknk500",
+        "isa.cateye.hldb6",
+        "loock.cateye.v01",
+        "loock.cateye.v02",
+        "loock.cateye.v06",
+        "loock.cateye.v07",
+        "madv.cateye.dlc5jz"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:video-doorbell:0000A03A:chuangmi-i023a01:1",
+        "urn:miot-spec-v2:device:video-doorbell:0000A03A:chuangmi-ipc018:1",
+        "urn:miot-spec-v2:device:video-doorbell:0000A03A:chuangmi-ipc508:1"
+      ],
+      "sample_customizes": {
+        "madv.cateye.mi3iot": {
+          "binary_sensor_properties": [
+            "madv_doorbell.motion_detection"
+          ],
+          "number_properties": [
+            "videodelay",
+            "volume"
+          ],
+          "select_properties": [
+            "night_shot",
+            "ringtone",
+            "alarm_interval",
+            "detection_sensitivity",
+            "motionpush_pushtype",
+            "videolength",
+            "eco_code",
+            "ringer_music"
+          ],
+          "sensor_properties": [
+            "battery_level"
+          ],
+          "switch_properties": [
+            "eco",
+            "motion_detection",
+            "alarm",
+            "autoreply",
+            "fw_autoupgrade",
+            "vistpush",
+            "motionpush"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "shard_id": "12_media_hub",
+  "device_types": {
+    "ble-speaker": {
+      "device_type": "ble-speaker",
+      "shard": "12_media_hub",
+      "model_count": 1,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.btspker.oh3s"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:ble-speaker:0000A0E4:xiaomi-oh3s:2"
+      ],
+      "sample_customizes": {}
+    },
+    "gateway": {
+      "device_type": "gateway",
+      "shard": "12_media_hub",
+      "model_count": 82,
+      "top_vendors": [
+        "090615",
+        "a12s1s",
+        "baiten",
+        "bt2019",
+        "btzn",
+        "bymiot",
+        "cdn",
+        "cgllc",
+        "chuangmi",
+        "hope",
+        "hsmart",
+        "hti",
+        "klwdz1",
+        "limi",
+        "linp"
+      ],
+      "sample_models": [
+        "090615.gateway.ac10",
+        "090615.gateway.ktvrf",
+        "090615.gateway.of32",
+        "090615.gateway.vrfgw",
+        "a12s1s.gateway.001",
+        "baiten.gateway.air02g",
+        "bt2019.gateway.rcuv1",
+        "btzn.gateway.306v1",
+        "btzn.gateway.307v1",
+        "btzn.gateway.569v1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:gateway:0000A019:090615-ac10:1",
+        "urn:miot-spec-v2:device:gateway:0000A019:090615-ktvrf:1",
+        "urn:miot-spec-v2:device:gateway:0000A019:090615-of32:1"
+      ],
+      "sample_customizes": {}
+    },
+    "projector": {
+      "device_type": "projector",
+      "shard": "12_media_hub",
+      "model_count": 141,
+      "top_vendors": [
+        "asu",
+        "beem",
+        "best",
+        "dangb",
+        "fengmi",
+        "gimi",
+        "h2t",
+        "inovel",
+        "jmgo",
+        "kongke",
+        "miir",
+        "swhome",
+        "tuya",
+        "viomi",
+        "wowoto"
+      ],
+      "sample_models": [
+        "asu.projector.apro",
+        "asu.projector.cronus",
+        "asu.projector.proja",
+        "beem.projector.irpjc",
+        "best.projector.2",
+        "dangb.projector.dbd7x",
+        "dangb.projector.dbd7xh",
+        "dangb.projector.dbd7xm",
+        "dangb.projector.dbd7xp",
+        "dangb.projector.dbs2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:projector:0000A02C:asu-apro:1",
+        "urn:miot-spec-v2:device:projector:0000A02C:asu-cronus:1",
+        "urn:miot-spec-v2:device:projector:0000A02C:asu-proja:1"
+      ],
+      "sample_customizes": {}
+    },
+    "repeater": {
+      "device_type": "repeater",
+      "shard": "12_media_hub",
+      "model_count": 8,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.plc.v1",
+        "xiaomi.repeater.mc04",
+        "xiaomi.repeater.rd10m",
+        "xiaomi.repeater.rn12",
+        "xiaomi.repeater.v1",
+        "xiaomi.repeater.v2",
+        "xiaomi.repeater.v3",
+        "xiaomi.repeater.v6"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:repeater:0000A037:xiaomi-plc-v1:1",
+        "urn:miot-spec-v2:device:repeater:0000A037:xiaomi-mc04:1",
+        "urn:miot-spec-v2:device:repeater:0000A037:xiaomi-rd10m:1"
+      ],
+      "sample_customizes": {}
+    },
+    "router": {
+      "device_type": "router",
+      "shard": "12_media_hub",
+      "model_count": 87,
+      "top_vendors": [
+        "isa",
+        "miot",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "isa.router.mr01hl",
+        "miot.router.ax06",
+        "miot.router.ax08",
+        "miot.router.sfsd",
+        "miot.router.zxmlyq",
+        "xiaomi.router.cr5508",
+        "xiaomi.router.cr6606",
+        "xiaomi.router.cr8806",
+        "xiaomi.router.cr8808",
+        "xiaomi.router.cr8809"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:router:0000A036:isa-mr01hl:1",
+        "urn:miot-spec-v2:device:router:0000A036:miot-ax06:1",
+        "urn:miot-spec-v2:device:router:0000A036:miot-ax08:1"
+      ],
+      "sample_customizes": {}
+    },
+    "speaker": {
+      "device_type": "speaker",
+      "shard": "12_media_hub",
+      "model_count": 73,
+      "top_vendors": [
+        "090615",
+        "bwos",
+        "coolki",
+        "future",
+        "hope",
+        "jiqid",
+        "liany",
+        "miot",
+        "onemore",
+        "orion",
+        "txdd",
+        "wise",
+        "xfocus",
+        "xiaomi",
+        "xiaoya"
+      ],
+      "sample_models": [
+        "090615.wifispeaker.x6bj",
+        "bwos.wifispeaker.yx01",
+        "coolki.wifispeaker.yk13",
+        "future.wifispeaker.amp02",
+        "hope.wifispeaker.4plus",
+        "hope.wifispeaker.5plus",
+        "hope.wifispeaker.box3x",
+        "hope.wifispeaker.m9",
+        "hope.wifispeaker.mini3a",
+        "hope.wifispeaker.mini3s"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:speaker:0000A015:090615-x6bj:1",
+        "urn:miot-spec-v2:device:speaker:0000A015:bwos-yx01:1",
+        "urn:miot-spec-v2:device:speaker:0000A015:coolki-yk13:1"
+      ],
+      "sample_customizes": {
+        "wise.wifispeaker.x7": {
+          "switch_properties": [
+            "key_one",
+            "key_two",
+            "key_three",
+            "key_four",
+            "key_five",
+            "key_six",
+            "key_seven",
+            "key_eight",
+            "key_nine",
+            "key_ten",
+            "key_eleven",
+            "key_twelve",
+            "key_thirteen",
+            "key_fourteen",
+            "key_fifteen",
+            "key_sixteen"
+          ]
+        }
+      }
+    },
+    "stb": {
+      "device_type": "stb",
+      "shard": "12_media_hub",
+      "model_count": 28,
+      "top_vendors": [
+        "123888",
+        "693948",
+        "ayzn",
+        "best",
+        "cgzn",
+        "coolki",
+        "delian",
+        "deocea",
+        "future",
+        "heiman",
+        "ikecin",
+        "jilian",
+        "kiwik",
+        "lfsmt",
+        "miir"
+      ],
+      "sample_models": [
+        "123888.stb.1101",
+        "693948.stb.khp",
+        "ayzn.stb.irstb",
+        "best.stb.1",
+        "cgzn.stb.stb",
+        "coolki.stb.yk0001",
+        "delian.stb.delian",
+        "deocea.stb.cq",
+        "future.stb.iptv",
+        "heiman.stb.rc1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:stb:0000A011:123888-1101:1",
+        "urn:miot-spec-v2:device:stb:0000A011:693948-khp:1",
+        "urn:miot-spec-v2:device:stb:0000A011:ayzn-irstb:1"
+      ],
+      "sample_customizes": {}
+    },
+    "television": {
+      "device_type": "television",
+      "shard": "12_media_hub",
+      "model_count": 91,
+      "top_vendors": [
+        "123888",
+        "693948",
+        "ayzn",
+        "beem",
+        "best",
+        "bright",
+        "cgzn",
+        "coolki",
+        "dec",
+        "delian",
+        "deocea",
+        "ecloud",
+        "ezhome",
+        "fest",
+        "future"
+      ],
+      "sample_models": [
+        "123888.tv.xhzn11",
+        "693948.tv.khp",
+        "ayzn.tv.irtv",
+        "beem.tv.irtvc",
+        "best.tv.1",
+        "bright.tv.tv",
+        "cgzn.tv.tv",
+        "coolki.tv.yk0002",
+        "coolki.tv.yk0010",
+        "dec.tv.faxian"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:television:0000A010:123888-xhzn11:1",
+        "urn:miot-spec-v2:device:television:0000A010:693948-khp:1",
+        "urn:miot-spec-v2:device:television:0000A010:ayzn-irtv:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

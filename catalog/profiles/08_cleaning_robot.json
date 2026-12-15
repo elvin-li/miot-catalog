@@ -1,0 +1,825 @@
+{
+  "shard_id": "08_cleaning_robot",
+  "device_types": {
+    "dishwasher": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "dishwasher.on": "On",
+          "dishwasher.status": "Active (derived: status in [1, 4])",
+          "dishwasher.fault": "StatusFault (0=No Faults, !=0=Fault)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "child-protected-status",
+          "wash-end-reminder",
+          "regular-preservation-data",
+          "reservation-complete-time",
+          "reservation-left-time",
+          "water-softener-left-level",
+          "rinse-left-level"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left-time": {
+            "unit_in": "minutes",
+            "unit_out": "seconds",
+            "scale": 60,
+            "range": [0, 1439]
+          },
+          "reservation-left-time": {
+            "unit_in": "minutes",
+            "unit_out": "seconds",
+            "scale": 60,
+            "range": [0, 1439]
+          }
+        },
+        "siri_short_alias_zh": "洗碗机",
+        "siri_short_alias_en": "Dishwasher"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DISHWASHER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.RunCycle",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "智能洗",
+          "节能洗",
+          "超快洗",
+          "日常洗",
+          "超净洗"
+        ],
+        "mode_synonyms_en": [
+          "Smart",
+          "Energy Saving",
+          "Quick Wash",
+          "Daily Wash",
+          "Ultra Clean"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "regular-preservation-data",
+          "water-softener-left-level",
+          "rinse-left-level",
+          "child-protected-status"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "child-protected-status": "diagnostic",
+          "water-softener-left-level": "diagnostic",
+          "rinse-left-level": "diagnostic",
+          "wash-end-reminder": "config",
+          "regular-preservation-data": "config"
+        },
+        "translation_key": "dishwasher",
+        "matter_device_type_hex": "0x0075",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "洗碗机",
+          "智能洗碗机"
+        ],
+        "aliases_en": [
+          "dishwasher"
+        ],
+        "quick_intents": [
+          "打开洗碗机",
+          "关闭洗碗机",
+          "开始洗碗",
+          "暂停洗碗机",
+          "洗碗机还有多久"
+        ],
+        "confirm_required_actions": [
+          "start-wash",
+          "stop-washing"
+        ]
+      },
+      "model_overrides": {
+        "*.dishwasher.*": {
+          "button_actions": ["start-wash", "pause", "stop-washing"],
+          "select_properties": ["mode"],
+          "sensor_properties": ["temperature", "left-time", "door-state", "soft-water-salt", "tds"],
+          "switch_properties": ["on", "dryer", "auto-dryer"]
+        },
+        "viomi.dishwasher.v01": {
+          "zh": "云米互联网洗碗机（8套嵌入式）",
+          "transport": "miio2miot",
+          "chunk_properties": 1
+        }
+      }
+    },
+    "dryer": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "dryer.on": "On",
+          "dryer.status": "Active (derived: status==1)",
+          "dryer.fault": "StatusFault (0=No Faults, !=0=Fault)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "physical-controls-locked",
+          "child-protected-enabled",
+          "reservation-dry-status",
+          "reservation-left-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left-time": {
+            "unit_in": "minutes",
+            "unit_out": "seconds",
+            "scale": 60,
+            "range": [0, 1439]
+          },
+          "reservation-left-time": {
+            "unit_in": "minutes",
+            "unit_out": "seconds",
+            "scale": 60,
+            "range": [0, 1439]
+          }
+        },
+        "siri_short_alias_zh": "烘干机",
+        "siri_short_alias_en": "Dryer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DRYER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.RunCycle",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "快烘",
+          "混合",
+          "阳光烘",
+          "除菌",
+          "大件",
+          "羽绒服",
+          "棉麻",
+          "定时烘",
+          "冷风护理",
+          "衬衫",
+          "婴幼烘"
+        ],
+        "mode_synonyms_en": [
+          "Quick Dry",
+          "Mix",
+          "Super Dry",
+          "AntiBacteria",
+          "Bedding",
+          "Down Coat",
+          "Cotton Linen",
+          "Time Dry",
+          "Cold Air",
+          "Shirt",
+          "Baby Care"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "physical-controls-locked",
+          "child-protected-enabled"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "physical-controls-locked": "config",
+          "child-protected-enabled": "config"
+        },
+        "translation_key": "dryer",
+        "matter_device_type_hex": "0x007C",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "烘干机",
+          "干衣机"
+        ],
+        "aliases_en": [
+          "dryer",
+          "clothes dryer"
+        ],
+        "quick_intents": [
+          "打开烘干机",
+          "关闭烘干机",
+          "开始烘干",
+          "暂停烘干",
+          "烘干机还有多久"
+        ],
+        "confirm_required_actions": [
+          "start-drying",
+          "stop-dry"
+        ]
+      },
+      "model_overrides": {
+        "sfy.dry.c001": {
+          "ble_mesh_fast_path": true,
+          "notes": "BLE Mesh dryer model (0000C844); route via gateway mesh fast-path"
+        }
+      }
+    },
+    "hand-dryer": {
+      "homekit": {
+        "primary_service": "Fanv2",
+        "characteristics_map": {
+          "on": "Active (0=Inactive, 1=Active)",
+          "speed-level": "RotationSpeed (level->percentage)",
+          "fan-level": "RotationSpeed (level->percentage)",
+          "fault": "StatusFault (0=No Faults, !=0=Fault)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "uv",
+          "status"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speed-level": {
+            "enum_values": [1],
+            "scale_to_percent": true
+          }
+        },
+        "siri_short_alias_zh": "干手机",
+        "siri_short_alias_en": "Hand Dryer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.FAN",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "自动",
+          "低风",
+          "高风",
+          "热风",
+          "冷风"
+        ],
+        "mode_synonyms_en": [
+          "Auto",
+          "Low",
+          "High",
+          "Warm",
+          "Cool"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "status"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "fan",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "uv": "config"
+        },
+        "translation_key": "hand_dryer",
+        "matter_device_type_hex": "0x002B",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "room-ids",
+            "points",
+            "vacuum-room-ids",
+            "room-name"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "干手机",
+          "烘手机"
+        ],
+        "aliases_en": [
+          "hand dryer"
+        ],
+        "quick_intents": [
+          "打开干手机",
+          "关闭干手机",
+          "开启干手机紫外线"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "miot.handdry.hd3": {
+          "notes": "Placeholder MIoT spec declares service 'vacuum' (siid=2) with robot-cleaner props under hand-dryer URN; room-ids/points/vacuum-room-ids/room-name have empty access=[] and must not be polled."
+        }
+      }
+    },
+    "mopping-machine": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "mopping-machine.status": "On (derived: status==6)",
+          "mopping-machine.start-mop": "On=true",
+          "mopping-machine.stop-sweeping": "On=false",
+          "battery.battery-level": "BatteryLevel (clamp 0..100%)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "status",
+          "mode"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "battery-level": {
+            "unit": "percentage",
+            "raw_range": [1, 101],
+            "clamp": [0, 100]
+          }
+        },
+        "siri_short_alias_zh": "洗地机",
+        "siri_short_alias_en": "Mopping Machine"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.MOP",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Dock",
+          "action.devices.traits.Modes",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "干拖",
+          "标准",
+          "强力"
+        ],
+        "mode_synonyms_en": [
+          "Dry",
+          "Basic",
+          "Strong"
+        ],
+        "hidden_diagnostic_props": [
+          "battery-level"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "vacuum",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery-level": "diagnostic"
+        },
+        "translation_key": "mopping_machine",
+        "matter_device_type_hex": "0x0074",
+        "poll_hint": {
+          "recommended_interval_s": 20,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "洗地机",
+          "拖地机",
+          "擦地机"
+        ],
+        "aliases_en": [
+          "mop",
+          "mopping machine",
+          "floor washer"
+        ],
+        "quick_intents": [
+          "开始拖地",
+          "停止拖地",
+          "洗地机回去充电",
+          "洗地机还有多少电"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "kxf321.mop.mo001": {
+          "notes": "battery-level value_range is [1, 101, 1]; clamp to [0, 100]"
+        },
+        "szkj.mop.mjhvc1": {
+          "zh": "米家高温无线洗地机",
+          "notes": "Cordless high-temperature floor washer with base-station self-cleaning"
+        }
+      }
+    },
+    "vacuum": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "vacuum.status": "On (derived: status==Busy/Sweeping)",
+          "vacuum.start-sweep": "On=true",
+          "vacuum.stop-sweeping": "On=false",
+          "battery.battery-level": "BatteryLevel (0..100%)",
+          "vacuum.fault": "StatusFault (0=No Faults, !=0=Fault)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "cleaning-area",
+          "cleaning-time",
+          "filter-life-level",
+          "brush-life-level",
+          "mop-life-level",
+          "dust-bag-life-level",
+          "map-view",
+          "frame-info",
+          "clean-info",
+          "room-ids",
+          "zone-ids",
+          "restricted-sweep-areas",
+          "restricted-mop-areas",
+          "restricted-walls"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "battery-level": {
+            "unit": "percentage",
+            "range": [0, 100]
+          }
+        },
+        "siri_short_alias_zh": "扫地机器人",
+        "siri_short_alias_en": "Robot Vacuum"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.VACUUM",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Dock",
+          "action.devices.traits.Modes",
+          "action.devices.traits.EnergyStorage",
+          "action.devices.traits.Locator"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "安静",
+          "标准",
+          "强力",
+          "超强",
+          "单扫",
+          "单拖",
+          "扫拖"
+        ],
+        "mode_synonyms_en": [
+          "Quiet",
+          "Standard",
+          "Strong",
+          "Turbo",
+          "Sweep",
+          "Mop",
+          "Sweep and Mop"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "filter-life-level",
+          "brush-life-level",
+          "mop-life-level",
+          "dust-bag-life-level",
+          "cleaning-area",
+          "cleaning-time",
+          "map-view",
+          "frame-info",
+          "clean-info"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "vacuum",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "brush-life-level": "diagnostic",
+          "mop-life-level": "diagnostic",
+          "dust-bag-life-level": "diagnostic",
+          "battery-level": "diagnostic",
+          "volume": "config"
+        },
+        "translation_key": "vacuum",
+        "matter_device_type_hex": "0x0074",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "room-ids",
+            "points",
+            "zone-points",
+            "restrict-points",
+            "target-point",
+            "cur-cleaning-path",
+            "map-view",
+            "frame-info"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "扫地机",
+          "扫地机器人",
+          "扫拖机器人"
+        ],
+        "aliases_en": [
+          "robot vacuum",
+          "vacuum"
+        ],
+        "quick_intents": [
+          "开始扫地",
+          "暂停扫地",
+          "停止清扫",
+          "扫地机回去充电",
+          "开始洗拖布",
+          "开始集尘",
+          "扫地机在哪"
+        ],
+        "confirm_required_actions": [
+          "delete-map"
+        ]
+      },
+      "model_overrides": {
+        "dreame.vacuum.p2008": {
+          "zh": "追觅慧目F9 扫拖机器人",
+          "miot_type": "urn:miot-spec-v2:device:vacuum:0000A006:dreame-p2008:2"
+        },
+        "dreame.vacuum.*": {
+          "exclude_miot_properties": ["delete-timer", "clean-info", "map-view", "frame-info"],
+          "exclude_miot_services": ["consumable", "annoy", "remote", "time"]
+        },
+        "ijai.vacuum.*": {
+          "exclude_miot_properties": ["vacuum.on", "*-points", "multi-prop-vacuum", "cur-cleaning-path", "consumablesinfo", "dnd-start-*", "dnd-end-*"],
+          "exclude_miot_services": ["order"],
+          "recommended_interval_s": 120
+        },
+        "roborock.vacuum.*": {
+          "recommended_interval_s": 30,
+          "notes": "Legacy models map via miio2miot (get_status/get_consumable)"
+        },
+        "roidmi.vacuum.*": {
+          "exclude_miot_services": ["custom"]
+        },
+        "xiaomi.vacuum.*": {
+          "recommended_interval_s": 90,
+          "notes": "Use chunked polling: status/area/time 11s, mode/sweep_mop_type 16s, consumables 300s"
+        }
+      }
+    },
+    "vacuum-cleaner": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "cleaner.battery-level": "BatteryLevel (1..100%)",
+          "cleaner.charging-state": "ChargingState (0=NotCharging, 1=Charging, 2=Full)",
+          "cleaner.error": "StatusLowBattery (1=LowBattery)"
+        },
+        "bridge_budget_tier": "subservice",
+        "demoted_aux_props": [
+          "switch",
+          "suction-strength",
+          "error"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "battery-level": {
+            "unit": "percentage",
+            "range": [1, 100]
+          }
+        },
+        "siri_short_alias_zh": "无线吸尘器",
+        "siri_short_alias_en": "Stick Vacuum"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.VACUUM",
+        "traits": [
+          "action.devices.traits.EnergyStorage",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "标准",
+          "强力",
+          "持久"
+        ],
+        "mode_synonyms_en": [
+          "Standard",
+          "Powerful",
+          "Eco"
+        ],
+        "hidden_diagnostic_props": [
+          "error",
+          "charging-state"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "battery",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "error": "diagnostic",
+          "charging-state": "diagnostic",
+          "suction-strength": "diagnostic"
+        },
+        "translation_key": "vacuum_cleaner",
+        "matter_device_type_hex": "0x0011",
+        "poll_hint": {
+          "recommended_interval_s": 120,
+          "unreadable_props": [
+            "switch",
+            "charging-state",
+            "battery-level",
+            "suction-strength",
+            "error"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "无线吸尘器",
+          "手持吸尘器",
+          "吸尘器"
+        ],
+        "aliases_en": [
+          "stick vacuum",
+          "cordless vacuum",
+          "vacuum cleaner"
+        ],
+        "quick_intents": [
+          "吸尘器还有多少电",
+          "吸尘器在充电吗"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "haikuo.cleaner.m7": {
+          "unreadable_props": ["switch", "charging-state", "battery-level", "suction-strength", "error"],
+          "notes": "All properties in cleaner service declare access=[]; rely on notify/push updates only"
+        }
+      }
+    },
+    "washer": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "washer.on": "On",
+          "washer.status": "Active (derived: status==1)",
+          "washer.fault": "StatusFault (0=No Faults, !=0=Fault)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "physical-controls-locked",
+          "child-protected-enabled",
+          "reservation-wash-status",
+          "reservation-left-time",
+          "security-notify-flag",
+          "no-stop-running-flag"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left-time": {
+            "unit_in": "minutes",
+            "unit_out": "seconds",
+            "scale": 60,
+            "range": [0, 1439]
+          },
+          "reservation-left-time": {
+            "unit_in": "minutes",
+            "unit_out": "seconds",
+            "scale": 60,
+            "range": [0, 2880]
+          }
+        },
+        "siri_short_alias_zh": "洗衣机",
+        "siri_short_alias_en": "Washer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.WASHER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.RunCycle",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "日常洗",
+          "快洗",
+          "除菌洗",
+          "煮洗",
+          "婴童洗",
+          "单脱水",
+          "筒自洁"
+        ],
+        "mode_synonyms_en": [
+          "Daily Wash",
+          "Quick Wash",
+          "Sterilization",
+          "Boiling",
+          "Baby Care",
+          "Spin",
+          "Drum Clean"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "physical-controls-locked",
+          "child-protected-enabled",
+          "security-notify-flag",
+          "no-stop-running-flag"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "physical-controls-locked": "config",
+          "child-protected-enabled": "config",
+          "security-notify-flag": "diagnostic",
+          "no-stop-running-flag": "diagnostic",
+          "power-consumption": "diagnostic",
+          "water-consumption": "diagnostic"
+        },
+        "translation_key": "washer",
+        "matter_device_type_hex": "0x0073",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "洗衣机",
+          "洗烘一体机",
+          "滚筒洗衣机"
+        ],
+        "aliases_en": [
+          "washer",
+          "washing machine"
+        ],
+        "quick_intents": [
+          "打开洗衣机",
+          "关闭洗衣机",
+          "开始洗衣",
+          "暂停洗衣机",
+          "洗衣机还有多久"
+        ],
+        "confirm_required_actions": [
+          "start-wash",
+          "stop-washing"
+        ]
+      },
+      "model_overrides": {
+        "mibx5.washer.*": {
+          "notes": "Washer-dryer combo exposing detergent-self-delivery, drying-level, power-consumption, and water-consumption"
+        },
+        "mibx5.washer.f28": {
+          "zh": "米家洗衣机 精护洗Pro 洗烘10kg",
+          "select_actions": ["clean-start"]
+        },
+        "minij.washer.v20": {
+          "zh": "米家互联网迷你波轮洗衣机Pro 3kg",
+          "descriptions_for_off": "Off,Standby,Idle,Pause,Paused,Completed,Fault,END,E6",
+          "descriptions_for_on": "Busy,Delay,Run"
+        },
+        "viomi.washer.*": {
+          "exclude_miot_services": ["key-press"]
+        }
+      }
+    }
+  }
+}

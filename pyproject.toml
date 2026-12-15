@@ -1,0 +1,9 @@
+[project]
+name = "miot-catalog"
+version = "1.0.0"
+description = "Full-scale MIoT device catalog with UHCB binary and O(1) shard indexes and 4-ecosystem adaptation profiles"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

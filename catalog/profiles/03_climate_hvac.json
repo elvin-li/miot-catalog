@@ -1,0 +1,1031 @@
+{
+  "shard_id": "03_climate_hvac",
+  "device_types": {
+    "air-conditioner": {
+      "homekit": {
+        "primary_service": "HeaterCooler",
+        "characteristics_map": {
+          "air-conditioner.on": "Active (0=INACTIVE, 1=ACTIVE)",
+          "air-conditioner.mode": "TargetHeaterCoolerState (Auto=0, Heat=1, Cool=2; Dry/Fan-only mapped via Cool fallback or auxiliary Switch/Fanv2 subservice)",
+          "air-conditioner.target-temperature": "CoolingThresholdTemperature & HeatingThresholdTemperature (16..32°C, step 1 or 0.5°C)",
+          "environment.temperature": "CurrentTemperature (°C; fallback to target-temperature if absent)",
+          "environment.relative-humidity": "CurrentRelativeHumidity (optional HumiditySensor subservice, 0..100%)",
+          "fan-control.fan-level": "RotationSpeed (Auto=0, Low=33%, Medium=66%, High=100%)",
+          "fan-control.fan-percent": "RotationSpeed (1..100%)",
+          "fan-control.vertical-swing": "SwingMode (0=DISABLED, 1=ENABLED)",
+          "fan-control.horizontal-swing": "SwingMode (secondary swing toggle if vertical-swing already bound)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "fault-value",
+          "indicator-light.on",
+          "indicator-light.brightness",
+          "alarm",
+          "buzzer",
+          "physical-controls-locked",
+          "filter-life-level",
+          "filter-used-time",
+          "auto-clean",
+          "autoclean-worktime",
+          "outdoor-temp",
+          "power-consumption",
+          "electricity",
+          "enhance.timer",
+          "machine-state",
+          "flag-bit",
+          "iot-linkage",
+          "other.dev-manage-map",
+          "other.sensor-temp-adj",
+          "other.sensor-humi-adj"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_temperature": {
+            "min_c": 16,
+            "max_c": 32,
+            "step": 1,
+            "min_step": 0.5
+          },
+          "rotation_speed": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "levels_map": {
+              "auto": 0,
+              "low": 33,
+              "medium": 66,
+              "high": 100
+            }
+          }
+        },
+        "siri_short_alias_zh": "空调",
+        "siri_short_alias_en": "Air Conditioner"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.AC_UNIT",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "3-in-1 / VRF systems bundling air-conditioner, fresh-air, and floor-heat services expose distinct zone names rather than channel indices",
+        "mode_synonyms_zh": [
+          "制冷",
+          "制热",
+          "自动",
+          "除湿",
+          "送风",
+          "节能",
+          "睡眠",
+          "柔风",
+          "防直吹",
+          "独立除湿"
+        ],
+        "mode_synonyms_en": [
+          "cool",
+          "heat",
+          "auto",
+          "dry",
+          "fan-only",
+          "eco",
+          "sleep",
+          "soft wind",
+          "un-straight-blowing"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "fault-value",
+          "outdoor-temp",
+          "power-consumption",
+          "electricity",
+          "filter-life-level",
+          "autoclean-worktime",
+          "machine-state",
+          "flag-bit",
+          "iot-linkage",
+          "sensor-temp-adj",
+          "sensor-humi-adj",
+          "enhance.timer"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "fault-value": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "mosquito-life": "diagnostic",
+          "outdoor-temp": "diagnostic",
+          "power-consumption": "diagnostic",
+          "electricity": "diagnostic",
+          "indicator-light.on": "config",
+          "indicator-light.brightness": "config",
+          "alarm": "config",
+          "physical-controls-locked": "config",
+          "eco": "config",
+          "sleep-mode": "config",
+          "un-straight-blowing": "config",
+          "auto-clean": "config",
+          "room-size": "config",
+          "aircond-temp-upper": "config",
+          "aircond-temp-lower": "config"
+        },
+        "translation_key": "air_conditioner",
+        "matter_device_type_hex": "0x0072",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "fault",
+            "enhance.timer",
+            "machine-state",
+            "flag-bit"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "空调",
+          "客厅空调",
+          "卧室空调",
+          "中央空调",
+          "冷气"
+        ],
+        "aliases_en": [
+          "air conditioner",
+          "ac",
+          "aircon"
+        ],
+        "quick_intents": [
+          "打开空调",
+          "关闭空调",
+          "空调调到26度",
+          "空调开制冷",
+          "空调开制热",
+          "空调调成自动模式",
+          "空调风速调小",
+          "打开空调扫风"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "090615.aircondition.ktf": {
+          "current_temp_property": "setmode.roomtemp",
+          "spec_patch": "drop s:4; add switch s:2 & environment.temperature s:4",
+          "note": "VRF AC reads current room temperature from setmode.roomtemp"
+        },
+        "daikin.aircondition.k2": {
+          "read_only_props": [
+            "ac-on",
+            "ac-mode",
+            "ac-fan-level"
+          ],
+          "format": "string",
+          "note": "Status properties use read-only string format"
+        },
+        "daikin.aircondition.k5": {
+          "mode_string_map": {
+            "COOL": 0,
+            "DEHUMI": 1,
+            "DRY": 1,
+            "FAN": 2,
+            "HEAT": 4
+          },
+          "fan_string_map": {
+            "LOW": 0
+          }
+        },
+        "qdhkl.aircondition.a42": {
+          "mode_enum_override": {
+            "1": "Cool",
+            "2": "Dry",
+            "4": "Fan",
+            "8": "Heat",
+            "9": "Auto",
+            "10": "Heat_cool"
+          }
+        },
+        "lumi.acpartner.*": {
+          "miio_cloud_props": [
+            "ac_power",
+            "load_power"
+          ],
+          "power_cost_stats": true,
+          "note": "Aqara AC Partner gateway with IR control and power metering"
+        },
+        "miir.aircondition.*": {
+          "ir_only": true,
+          "stateless_actions": [
+            "turn_on",
+            "turn_off",
+            "fan_speed_up",
+            "fan_speed_down",
+            "temperature_up",
+            "temperature_down"
+          ],
+          "note": "IR blaster AC without two-way state feedback"
+        },
+        "xiaomi.aircondition.*": {
+          "exclude_miot_services": [
+            "iot_linkage",
+            "machine_state",
+            "flag_bit"
+          ],
+          "exclude_miot_properties": [
+            "enhance.timer"
+          ],
+          "note": "Omit high-noise telemetry services from voice and HA discovery"
+        },
+        "viomi.aircondition.y116": {
+          "interval_seconds": 200,
+          "exclude_miot_properties": [
+            "fault",
+            "autoclean_worktime"
+          ],
+          "note": "Extended polling interval for rate-limited cloud status"
+        }
+      }
+    },
+    "bath-heater": {
+      "homekit": {
+        "primary_service": "HeaterCooler",
+        "characteristics_map": {
+          "ptc-bath-heater.heating": "Active (0=INACTIVE, 1=ACTIVE)",
+          "ptc-bath-heater.mode": "TargetHeaterCoolerState (Heat/Quick Heat -> HEAT; Fan/Ventilate -> Fanv2 subservice or COOL; Idle -> INACTIVE)",
+          "ptc-bath-heater.target-temperature": "HeatingThresholdTemperature (20..45°C, step 1)",
+          "ptc-bath-heater.temperature": "CurrentTemperature (°C; fallback to environment.temperature or target-temperature)",
+          "ptc-bath-heater.fan-level": "RotationSpeed (0..100%)",
+          "ptc-bath-heater.vertical-swing": "SwingMode (0=DISABLED, 1=ENABLED)",
+          "light.on": "Lightbulb.On (linked Lightbulb subservice on same bridged accessory)",
+          "light.brightness": "Lightbulb.Brightness (1..100% -> 0..100)",
+          "light.color-temperature": "Lightbulb.ColorTemperature (1000000/K clamped to [140, 500] mired when present)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "left-time",
+          "count-down",
+          "delay-time",
+          "off-delay-time",
+          "flex-switch",
+          "child-lock",
+          "room-size",
+          "indicator-light",
+          "buzzer",
+          "wifisinr",
+          "pair",
+          "class-sku"
+        ],
+        "mired_clamp": [
+          140,
+          500
+        ],
+        "step_rules": {
+          "target_temperature": {
+            "min_c": 20,
+            "max_c": 45,
+            "step": 1
+          },
+          "light_brightness": {
+            "in_range": [
+              1,
+              100
+            ],
+            "out_range": [
+              0,
+              100
+            ],
+            "step": 1
+          },
+          "light_color_temperature": {
+            "kelvin_to_mired": "round(1000000 / kelvin)",
+            "min_mired": 140,
+            "max_mired": 500
+          },
+          "stop_working_action": "Maps turn-off request to ptc-bath-heater.stop-working when discrete on bool is absent"
+        },
+        "siri_short_alias_zh": "浴霸",
+        "siri_short_alias_en": "Bath Heater"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.HEATER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Brightness"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "Expose PTC heating/ventilation/blow/dry unit and ceiling light (light.on, night-light, external-light) as distinct named endpoints",
+        "mode_synonyms_zh": [
+          "暖风",
+          "强暖",
+          "弱暖",
+          "吹风",
+          "换气",
+          "干燥",
+          "除湿",
+          "自动淋浴",
+          "待机",
+          "照明",
+          "夜灯"
+        ],
+        "mode_synonyms_en": [
+          "heat",
+          "quick heat",
+          "warm",
+          "fan",
+          "ventilate",
+          "dry",
+          "shower",
+          "idle",
+          "light",
+          "night light"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "left-time",
+          "count-down",
+          "flex-switch",
+          "wifisinr",
+          "pair",
+          "class-sku",
+          "fan-motor",
+          "yl-bath-heater"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "left-time": "diagnostic",
+          "count-down": "diagnostic",
+          "flex-switch": "config",
+          "child-lock": "config",
+          "room-size": "config",
+          "delay-time": "config",
+          "off-delay-time": "config"
+        },
+        "translation_key": "bath_heater",
+        "matter_device_type_hex": "0x0301",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "fault",
+            "wifisinr",
+            "class-sku"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "浴霸",
+          "卫生间浴霸",
+          "浴室暖风机",
+          "浴霸灯"
+        ],
+        "aliases_en": [
+          "bath heater",
+          "bathroom heater",
+          "bathroom fan light"
+        ],
+        "quick_intents": [
+          "打开浴霸",
+          "关闭浴霸",
+          "打开浴霸暖风",
+          "打开浴霸强暖",
+          "打开浴霸换气",
+          "打开浴霸干燥",
+          "打开浴霸照明",
+          "浴霸停止工作"
+        ],
+        "confirm_required_actions": [
+          "ptc-bath-heater.heating",
+          "ptc-bath-heater.mode=Heat",
+          "ptc-bath-heater.mode=Quick Heat"
+        ]
+      },
+      "model_overrides": {
+        "yeelink.bhf_light.v1": {
+          "extend_model": "yeelink.bhf_light.v2",
+          "interval_seconds": 30,
+          "note": "Legacy miio2miot bath heater with CT light and bh_mode mapping"
+        },
+        "yeelink.bhf_light.v10": {
+          "exclude_miot_services": [
+            "yl_bath_heater"
+          ],
+          "exclude_miot_properties": [
+            "ptc_bath_heater.mode"
+          ]
+        },
+        "aupu.bhf_light.a3spro": {
+          "select_properties": [
+            "mode",
+            "ventilate_gear"
+          ],
+          "sensor_properties": [
+            "fault",
+            "left_time",
+            "count_down"
+          ],
+          "switch_properties": [
+            "external_light",
+            "night_light"
+          ]
+        },
+        "aupu.bhf_light.s368m": {
+          "ignore_fan_switch": true,
+          "switch_properties": [
+            "fan_control.on",
+            "onoff.on",
+            "blow",
+            "ventilation",
+            "dryer"
+          ]
+        },
+        "opple.bhf_light.acmoto": {
+          "exclude_miot_services": [
+            "pair",
+            "wifisinr",
+            "class_sku",
+            "fan_motor"
+          ],
+          "fan_level_enum": {
+            "1": "low",
+            "128": "medium",
+            "255": "high"
+          },
+          "aura_light_rgb": true
+        },
+        "mike.bhf_light.2": {
+          "spec_patch": "rename p:3.1->mode-a, p:3.11->mode-b, p:3.12->mode-c",
+          "switch_properties": [
+            "heating",
+            "blow",
+            "ventilation",
+            "mode",
+            "horizontal_swing"
+          ]
+        }
+      }
+    },
+    "heater": {
+      "homekit": {
+        "primary_service": "HeaterCooler",
+        "characteristics_map": {
+          "heater.on": "Active (0=INACTIVE, 1=ACTIVE)",
+          "heater.status": "CurrentHeaterCoolerState (0=IDLE, 1=HEATING when Active=1; else INACTIVE)",
+          "heater.target-temperature": "HeatingThresholdTemperature (16..35°C, step 1)",
+          "environment.temperature": "CurrentTemperature (°C; fallback to heater.temperature or target-temperature)",
+          "heater.heat-level": "RotationSpeed (stepped % for Low/Medium/High/Auto heat levels)",
+          "heater.horizontal-swing": "SwingMode (0=DISABLED, 1=ENABLED)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (0=DISABLED, 1=ENABLED)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "countdown-time",
+          "delay-time",
+          "customer.screen",
+          "indicator-light.brightness",
+          "alarm.alarm",
+          "buzzer",
+          "return-to-middle"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_temperature": {
+            "min_c": 16,
+            "max_c": 35,
+            "step": 1
+          },
+          "target_heater_cooler_state": {
+            "allowed": [
+              "HEAT"
+            ]
+          }
+        },
+        "siri_short_alias_zh": "电暖器",
+        "siri_short_alias_en": "Heater"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.HEATER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "制热",
+          "恒温",
+          "低档",
+          "中档",
+          "高档",
+          "节能",
+          "暖风",
+          "睡眠"
+        ],
+        "mode_synonyms_en": [
+          "heat",
+          "auto",
+          "low",
+          "medium",
+          "high",
+          "eco",
+          "warm",
+          "sleep"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "status",
+          "countdown-time",
+          "delay-time",
+          "screen",
+          "indicator-light",
+          "alarm"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "physical-controls-locked": "config",
+          "countdown-time": "config",
+          "delay-time": "config",
+          "screen": "config",
+          "indicator-light.brightness": "config",
+          "alarm.alarm": "config",
+          "return-to-middle": "config"
+        },
+        "translation_key": "heater",
+        "matter_device_type_hex": "0x0301",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "fault"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电暖器",
+          "取暖器",
+          "暖风机",
+          "踢脚线取暖器",
+          "踢脚线电暖器"
+        ],
+        "aliases_en": [
+          "heater",
+          "space heater",
+          "fan heater"
+        ],
+        "quick_intents": [
+          "打开电暖器",
+          "关闭电暖器",
+          "电暖器调到25度",
+          "电暖器开高档",
+          "电暖器定时两小时",
+          "打开电暖器摇头"
+        ],
+        "confirm_required_actions": [
+          "heater.on=true"
+        ]
+      },
+      "model_overrides": {
+        "leshow.heater.bs1": {
+          "current_temp_property": "environment.temperature",
+          "note": "Baseboard heater reads ambient temperature from environment service"
+        },
+        "zhimi.heater.na1": {
+          "number_properties": [
+            "countdown_time"
+          ],
+          "switch_properties": [
+            "on",
+            "return_to_middle"
+          ]
+        },
+        "zhimi.heater.nb1": {
+          "brightness_for_off": 2,
+          "brightness_for_on": 0,
+          "number_properties": [
+            "countdown_time"
+          ],
+          "switch_properties": [
+            "on",
+            "return_to_middle"
+          ],
+          "note": "Indicator brightness enum inverted (0=on, 2=off)"
+        },
+        "xiaomi.heater.ma8": {
+          "button_actions": [
+            "toggle"
+          ]
+        }
+      }
+    },
+    "thermostat": {
+      "homekit": {
+        "primary_service": "Thermostat",
+        "characteristics_map": {
+          "thermostat.on": "TargetHeatingCoolingState (false -> 0=OFF)",
+          "thermostat.mode": "TargetHeatingCoolingState (Heat=1, Cool=2, Auto=3; schedule/eco/free modes map to HEAT or AUTO)",
+          "thermostat.target-temperature": "TargetTemperature (°C; 5..35 room HVAC or 30..70 floor/boiler heating)",
+          "environment.temperature": "CurrentTemperature (°C; fallback to thermostat.temperature or heatold.tempfloor)",
+          "environment.relative-humidity": "CurrentRelativeHumidity (0..100%, if present)",
+          "thermostat.fan-level": "RotationSpeed (linked Fanv2 subservice for 3-in-1 FCU thermostats)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "child-lock",
+          "physical-controls-locked",
+          "temp-compensation",
+          "remaining-time-mode",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday",
+          "sensortype",
+          "maxsettemp",
+          "minsettemp",
+          "timer-info"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_temperature": {
+            "min_c": 5,
+            "max_c": 70,
+            "room_default_range": [
+              16,
+              35
+            ],
+            "step": 1,
+            "min_step": 0.5
+          },
+          "temperature_display_units": {
+            "default": 0,
+            "comment": "0=Celsius"
+          }
+        },
+        "siri_short_alias_zh": "温控器",
+        "siri_short_alias_en": "Thermostat"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.THERMOSTAT",
+        "traits": [
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.FanSpeed"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "3-in-1 thermostats (e.g. cnhdm.airrtc.wkq01, bean.airrtc.nt01) expose AC, Floor Heating, and Fresh Air as separate named endpoints",
+        "mode_synonyms_zh": [
+          "制热",
+          "制冷",
+          "自动",
+          "节能",
+          "除湿",
+          "送风",
+          "地暖",
+          "自由模式",
+          "定时模式"
+        ],
+        "mode_synonyms_en": [
+          "heat",
+          "cool",
+          "auto",
+          "eco",
+          "dry",
+          "fan-only",
+          "floor heating",
+          "free mode",
+          "timer"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "temp-compensation",
+          "monday",
+          "tuesday",
+          "wednesday",
+          "thursday",
+          "friday",
+          "saturday",
+          "sunday",
+          "timer-info",
+          "sensortype",
+          "maxsettemp",
+          "minsettemp",
+          "remaining-time-mode"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "child-lock": "config",
+          "physical-controls-locked": "config",
+          "temp-compensation": "config",
+          "remaining-time-mode": "config",
+          "antifreeze-set": "config",
+          "screen-lock-enable": "config",
+          "power-hold": "config",
+          "schedule-enable": "config"
+        },
+        "translation_key": "thermostat",
+        "matter_device_type_hex": "0x0301",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "fault",
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "温控器",
+          "地暖",
+          "地暖温控器",
+          "空调温控器",
+          "三合一温控器"
+        ],
+        "aliases_en": [
+          "thermostat",
+          "floor heating",
+          "climate panel"
+        ],
+        "quick_intents": [
+          "打开地暖",
+          "关闭地暖",
+          "温控器调到22度",
+          "地暖调到24度",
+          "温控器设为节能模式",
+          "查询当前室温"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "cnhdm.airrtc.wkq01": {
+          "multi_endpoint": [
+            "thermostat_ac",
+            "floor_heating",
+            "fresh_air"
+          ],
+          "note": "3-in-1 controller packs AC (2.1..2.5), floor heating (2.8, 2.10), and fresh air (2.7, 2.9) into thermostat service"
+        },
+        "cubee.airrtc.th123e": {
+          "current_temp_property": "heatold.tempfloor",
+          "exclude_miot_properties": [
+            "fault",
+            "sensortype",
+            "maxsettemp",
+            "minsettemp"
+          ]
+        },
+        "suittc.airrtc.wk168": {
+          "turn_on_hvac": "heat",
+          "interval_seconds": 30,
+          "spec_patch": "p:2.3 value_list expanded to 1..16"
+        },
+        "tofan.airrtc.wk01": {
+          "spec_patch": "drop s:2/s:4; rebuild thermostat (on, mode-a, fault, target-temperature) + air-conditioner subservice",
+          "append_props": [
+            "air_conditioner.mode"
+          ]
+        },
+        "fawad.airrtc.*": {
+          "exclude_miot_services": [
+            "thermostat_vrf"
+          ],
+          "exclude_miot_properties": [
+            "timer_info",
+            "monday_timer",
+            "tuesday_timer",
+            "wednesday_timer",
+            "thursday_timer",
+            "friday_timer",
+            "saturday_timer"
+          ]
+        }
+      }
+    },
+    "towel-rack": {
+      "homekit": {
+        "primary_service": "HeaterCooler",
+        "characteristics_map": {
+          "towel-rack.on": "Active (0=INACTIVE, 1=ACTIVE)",
+          "towel-rack.target-temperature": "HeatingThresholdTemperature (30..65°C, step 1)",
+          "towel-rack.temperature": "CurrentTemperature (°C; fallback to target-temperature when no surface probe)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (0=DISABLED, 1=ENABLED)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "eco",
+          "once-heat-time",
+          "heated-time",
+          "res-heat-time",
+          "left-time",
+          "dry-time",
+          "ui-code",
+          "bsp-info",
+          "notify-info",
+          "get-res"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_temperature": {
+            "min_c": 30,
+            "max_c": 65,
+            "step": 1
+          },
+          "target_heater_cooler_state": {
+            "allowed": [
+              "HEAT"
+            ]
+          },
+          "fallback_without_temp": "Expose as Switch if model lacks target-temperature"
+        },
+        "siri_short_alias_zh": "电热毛巾架",
+        "siri_short_alias_en": "Towel Rack"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.HEATER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "智能烘干",
+          "轻柔",
+          "恒温",
+          "最爱",
+          "预热",
+          "睡眠",
+          "除菌",
+          "除湿",
+          "节能"
+        ],
+        "mode_synonyms_en": [
+          "smart dry",
+          "gentle",
+          "constant temperature",
+          "favorite",
+          "preheat",
+          "sleep",
+          "sterilize",
+          "dehumidify",
+          "eco"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "heated-time",
+          "res-heat-time",
+          "left-time",
+          "ui-code",
+          "bsp-info",
+          "notify-info",
+          "get-res"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "climate",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "heated-time": "diagnostic",
+          "res-heat-time": "diagnostic",
+          "left-time": "diagnostic",
+          "ui-code": "diagnostic",
+          "physical-controls-locked": "config",
+          "eco": "config",
+          "once-heat-time": "config",
+          "dry-time": "config"
+        },
+        "translation_key": "towel_rack",
+        "matter_device_type_hex": "0x0301",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "fault",
+            "notify-info",
+            "bsp-info",
+            "get-res"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电热毛巾架",
+          "毛巾架",
+          "烘干毛巾架",
+          "智能毛巾架"
+        ],
+        "aliases_en": [
+          "towel rack",
+          "heated towel rail",
+          "towel warmer"
+        ],
+        "quick_intents": [
+          "打开电热毛巾架",
+          "关闭电热毛巾架",
+          "毛巾架调到50度",
+          "毛巾架开启除菌模式",
+          "毛巾架开启恒温模式"
+        ],
+        "confirm_required_actions": [
+          "towel-rack.on=true"
+        ]
+      },
+      "model_overrides": {
+        "jyf.tow_w.ts03": {
+          "auto_cloud": true,
+          "interval_seconds": 120,
+          "chunk_coordinators": [
+            {
+              "interval": 31,
+              "props": [
+                "on"
+              ]
+            },
+            {
+              "interval": 41,
+              "props": [
+                "target_temperature"
+              ]
+            },
+            {
+              "interval": 51,
+              "props": [
+                "temperature"
+              ]
+            },
+            {
+              "interval": 61,
+              "props": [
+                "left_time"
+              ]
+            }
+          ],
+          "exclude_miot_properties": [
+            "mode",
+            "fault"
+          ]
+        },
+        "ows.towel_w.mj1x0": {
+          "miio_commands": [
+            "get_props"
+          ],
+          "number_properties": [
+            "target_temperature",
+            "dry_time"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "temperature"
+          ]
+        }
+      }
+    }
+  }
+}

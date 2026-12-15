@@ -1,0 +1,459 @@
+{
+  "illumination-sensor": {
+    "type": "urn:miot-spec-v2:device:illumination-sensor:0000A029:lumi-agl01:1:0000C80C",
+    "description": "Illumination Sensor with Voltage",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "illumination-sensor",
+        "desc": "Illumination Sensor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "illumination",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "lux",
+            "value_range": [
+              0,
+              83000,
+              1
+            ],
+            "value_list": null,
+            "desc": "Illumination"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "voltage",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "mV",
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Voltage"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Normal",
+                "comment": "正常"
+              },
+              {
+                "value": 2,
+                "description": "Low",
+                "comment": "低"
+              }
+            ],
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "public-add",
+        "desc": "公共添加部分",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "avoid-incodeletion",
+            "format": "uint8",
+            "access": [
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "设备防误删",
+                "comment": "设备防误删"
+              }
+            ],
+            "desc": "设备防误删功能"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "avoid-incodeletion",
+            "desc": "avoid-incodeletion"
+          }
+        ]
+      }
+    ]
+  },
+  "temperature-humidity-sensor": {
+    "type": "urn:miot-spec-v2:device:temperature-humidity-sensor:0000A00A:anseny-0121b:1",
+    "description": "Temperature Humidity Sensor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "temperature-humidity-sensor",
+        "desc": "Temperature Humidity Sensor",
+        "properties": [
+          {
+            "iid": 1001,
+            "name": "temperature",
+            "format": "float",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              -30,
+              100,
+              0.1
+            ],
+            "value_list": null,
+            "desc": "Temperature"
+          },
+          {
+            "iid": 1002,
+            "name": "relative-humidity",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Relative Humidity"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "time-management",
+        "desc": "Time Management",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "current-time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Time"
+          },
+          {
+            "iid": 1027,
+            "name": "hour-system",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "12",
+                "comment": "12"
+              },
+              {
+                "value": 2,
+                "description": "24",
+                "comment": "24"
+              }
+            ],
+            "desc": "Hour System"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "device-display-unit",
+        "desc": "Device Display Unit",
+        "properties": [
+          {
+            "iid": 1026,
+            "name": "temperature-display-unit",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Celsius",
+                "comment": "Celsius"
+              },
+              {
+                "value": 2,
+                "description": "Fahrenheit",
+                "comment": "Fahrenheit"
+              }
+            ],
+            "desc": "Temperature Display Unit"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "single-use-battery",
+        "desc": "Single Use Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "history-data",
+        "desc": "history-data",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "history-data",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "start-time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-synic",
+            "in": [
+              3
+            ],
+            "out": [],
+            "desc": "start-synic"
+          },
+          {
+            "iid": 2,
+            "name": "stop-synic",
+            "in": [],
+            "out": [],
+            "desc": "stop-synic"
+          }
+        ],
+        "events": []
+      }
+    ]
+  }
+}

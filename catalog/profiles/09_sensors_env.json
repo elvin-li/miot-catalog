@@ -1,0 +1,269 @@
+{
+  "shard_id": "09_sensors_env",
+  "device_types": {
+    "illumination-sensor": {
+      "homekit": {
+        "primary_service": "LightSensor",
+        "characteristics_map": {
+          "illumination-sensor.illumination": {
+            "service": "LightSensor",
+            "characteristic": "CurrentAmbientLightLevel",
+            "unit": "lux",
+            "range": [0, 83000],
+            "clamp": [0.0001, 100000.0]
+          },
+          "battery.battery-level": {
+            "service": "BatteryService",
+            "characteristic": "StatusLowBattery",
+            "mapping": {
+              "1": 0,
+              "2": 1
+            },
+            "notes": "MIoT spec uses enum 1=Normal, 2=Low (unit='none', not percentage)"
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "voltage",
+          "avoid-incodeletion"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "illumination": {
+            "min": 0.0001,
+            "max": 83000,
+            "step": 1,
+            "zero_clamp": 0.0001
+          }
+        },
+        "siri_short_alias_zh": "光照传感器",
+        "siri_short_alias_en": "Light Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "光照",
+          "照度",
+          "亮度"
+        ],
+        "mode_synonyms_en": [
+          "illuminance",
+          "light level",
+          "ambient light"
+        ],
+        "hidden_diagnostic_props": [
+          "voltage",
+          "battery-level",
+          "avoid-incodeletion"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "illuminance",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "battery.voltage": "diagnostic",
+          "battery.battery-level": "diagnostic",
+          "avoid-incodeletion": "config"
+        },
+        "translation_key": "illumination_sensor",
+        "matter_device_type_hex": "0x0106",
+        "poll_hint": {
+          "recommended_interval_s": 300,
+          "unreadable_props": [
+            "avoid-incodeletion"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "光照传感器",
+          "光线传感器",
+          "亮度传感器"
+        ],
+        "aliases_en": [
+          "light sensor",
+          "illumination sensor",
+          "ambient light sensor"
+        ],
+        "quick_intents": [
+          "查询当前光照度",
+          "现在房间亮不亮",
+          "Query ambient light level"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "lumi.sen_ill.*": {
+          "battery_level_enum": {
+            "1": "Normal",
+            "2": "Low"
+          },
+          "voltage_unit": "mV",
+          "notes": "Both lumi.sen_ill.agl01 and lumi.sen_ill.mgl01 report battery-level as 1/2 enum rather than 0-100%, voltage in mV, and have write+notify-only public-add.avoid-incodeletion"
+        }
+      }
+    },
+    "temperature-humidity-sensor": {
+      "homekit": {
+        "primary_service": "TemperatureSensor",
+        "characteristics_map": {
+          "temperature-humidity-sensor.temperature": {
+            "service": "TemperatureSensor",
+            "characteristic": "CurrentTemperature",
+            "unit": "celsius",
+            "range": [-30, 100],
+            "step": 0.1
+          },
+          "temperature-humidity-sensor.relative-humidity": {
+            "service": "HumiditySensor",
+            "characteristic": "CurrentRelativeHumidity",
+            "unit": "percentage",
+            "range": [0, 100],
+            "step": 1
+          },
+          "single-use-battery.battery-level": {
+            "service": "BatteryService",
+            "characteristic": "BatteryLevel",
+            "unit": "percentage",
+            "range": [0, 100],
+            "low_battery_threshold": 20
+          },
+          "battery.battery-level": {
+            "service": "BatteryService",
+            "characteristic": "BatteryLevel",
+            "unit": "percentage",
+            "range": [0, 100],
+            "low_battery_threshold": 20
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "serial-no",
+          "current-time",
+          "hour-system",
+          "temperature-display-unit",
+          "history-data",
+          "start-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "temperature": {
+            "min": -30.0,
+            "max": 100.0,
+            "step": 0.1
+          },
+          "relative-humidity": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "siri_short_alias_zh": "温湿度计",
+        "siri_short_alias_en": "Thermometer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.HumiditySetting",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "温度",
+          "湿度",
+          "温湿度",
+          "室温"
+        ],
+        "mode_synonyms_en": [
+          "temperature",
+          "humidity",
+          "room temperature",
+          "indoor climate"
+        ],
+        "hidden_diagnostic_props": [
+          "serial-no",
+          "current-time",
+          "hour-system",
+          "temperature-display-unit",
+          "history-data",
+          "start-time",
+          "battery-level"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "temperature",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "single-use-battery.battery-level": "diagnostic",
+          "battery.battery-level": "diagnostic",
+          "time-management.hour-system": "config",
+          "device-display-unit.temperature-display-unit": "config"
+        },
+        "translation_key": "temperature_humidity_sensor",
+        "matter_device_type_hex": "0x0302",
+        "poll_hint": {
+          "recommended_interval_s": 300,
+          "unreadable_props": [
+            "current-time",
+            "history-data",
+            "start-time"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "温湿度计",
+          "温度计",
+          "湿度计",
+          "电子温湿度计"
+        ],
+        "aliases_en": [
+          "temperature and humidity sensor",
+          "thermometer",
+          "hygrometer"
+        ],
+        "quick_intents": [
+          "查询室内温度",
+          "查询室内湿度",
+          "现在家里多少度"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "cgllc.sensor_ht.dk2": {
+          "sensor_properties": [
+            "battery_level"
+          ],
+          "notes": "Explicit battery_level sensor property from sample_customizes"
+        },
+        "miaomiaoce.sensor_ht.t1": {
+          "exclude_miot_services": [
+            "battery"
+          ],
+          "notes": "Exclude unreliable battery service from vendor_customizes"
+        },
+        "miaomiaoce.sensor_ht.t6": {
+          "exclude_miot_services": [
+            "battery"
+          ],
+          "notes": "Exclude unreliable battery service from vendor_customizes"
+        },
+        "ihome.sensor_ht.esth": {
+          "ble_mesh_fast_path": true,
+          "notes": "BLE Mesh variant among temperature-humidity-sensor models"
+        }
+      }
+    }
+  }
+}

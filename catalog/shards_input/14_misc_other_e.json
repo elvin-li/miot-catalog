@@ -1,0 +1,388 @@
+{
+  "shard_id": "14_misc_other_e",
+  "device_types": {
+    "stationary-bicycle": {
+      "device_type": "stationary-bicycle",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "jb2004",
+        "yesoul"
+      ],
+      "sample_models": [
+        "jb2004.exbike.jb909",
+        "yesoul.exbike.jsc01y"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:stationary-bicycle:0000A0AE:jb2004-jb909:1",
+        "urn:miot-spec-v2:device:stationary-bicycle:0000A0AE:yesoul-jsc01y:1"
+      ],
+      "sample_customizes": {}
+    },
+    "story-machine": {
+      "device_type": "story-machine",
+      "shard": "14_misc_other",
+      "model_count": 5,
+      "top_vendors": [
+        "jiqid"
+      ],
+      "sample_models": [
+        "jiqid.mistory.ipen1",
+        "jiqid.mistory.pro",
+        "jiqid.mistory.v1",
+        "jiqid.mistory.zjj",
+        "jiqid.mistudy.v2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:story-machine:0000A05B:jigid-ipen1:1",
+        "urn:miot-spec-v2:device:story-machine:0000A05B:jiqid-pro:1",
+        "urn:miot-spec-v2:device:story-machine:0000A05B:jiqid-v1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "suitcase": {
+      "device_type": "suitcase",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "runmi"
+      ],
+      "sample_models": [
+        "runmi.suitcase.v1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:suitcase:0000A072:runmi-v1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "table": {
+      "device_type": "table",
+      "shard": "14_misc_other",
+      "model_count": 24,
+      "top_vendors": [
+        "agkey",
+        "hbada1",
+        "hfzn",
+        "jstar",
+        "kukeli",
+        "miuni",
+        "mns168",
+        "morlin",
+        "nineam",
+        "qushui",
+        "univer",
+        "vcheng",
+        "wnzq",
+        "wzt",
+        "xlang"
+      ],
+      "sample_models": [
+        "agkey.desk.k2",
+        "hbada1.desk.s203u2",
+        "hfzn.desk.hf01",
+        "jstar.desk.jcb36",
+        "kukeli.desk.cxxz01",
+        "miuni.desk.mztz",
+        "mns168.desk.nssjz",
+        "morlin.desk.mdszz",
+        "nineam.desk.hoo01",
+        "nineam.desk.hoo021"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:table:0000A068:agkey-k2:1",
+        "urn:miot-spec-v2:device:table:0000A068:hbada1-s203u2:1",
+        "urn:miot-spec-v2:device:table:0000A068:hfzn-hf01:1"
+      ],
+      "sample_customizes": {
+        "nineam.desk.hoo01": {
+          "number_properties": [
+            "target_height",
+            "stand_height",
+            "sit_height",
+            "interval"
+          ],
+          "select_properties": [
+            "mode",
+            "desk_control"
+          ],
+          "sensor_properties": [
+            "current_height",
+            "fault"
+          ],
+          "state_property": "standing_desk.moving_status",
+          "switch_properties": [
+            "on",
+            "lock_status"
+          ]
+        }
+      }
+    },
+    "teabar": {
+      "device_type": "teabar",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.teabar.mtb01",
+        "xiaomi.teabar.mtb02"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:teabar:0000A0EB:xiaomi-mtb01:1",
+        "urn:miot-spec-v2:device:teabar:0000A0EB:xiaomi-mtb02:1"
+      ],
+      "sample_customizes": {}
+    },
+    "timer": {
+      "device_type": "timer",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "hoto"
+      ],
+      "sample_models": [
+        "hoto.timer.kt"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:timer:0000A0BD:hoto-kt:1"
+      ],
+      "sample_customizes": {}
+    },
+    "toilet": {
+      "device_type": "toilet",
+      "shard": "14_misc_other",
+      "model_count": 65,
+      "top_vendors": [
+        "445",
+        "aosi",
+        "cozy",
+        "dawn",
+        "dfl888",
+        "dz888",
+        "fbis",
+        "fojee",
+        "hegii",
+        "hjk666",
+        "horow",
+        "hsgczx",
+        "huida",
+        "ijomoo",
+        "miabs"
+      ],
+      "sample_models": [
+        "445.toilet.cnlzmt",
+        "445.toilet.mt01",
+        "445.toilet.mt02",
+        "445.toilet.mt03",
+        "445.toilet.mt04",
+        "445.toilet.mt06",
+        "445.toilet.mt09",
+        "445.toilet.mt10",
+        "445.toilet.tjznmt",
+        "445.toilet.xmt015"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:toilet:0000A02E:445-cnlzmt:1",
+        "urn:miot-spec-v2:device:toilet:0000A02E:445-mt01:1",
+        "urn:miot-spec-v2:device:toilet:0000A02E:445-mt02:1"
+      ],
+      "sample_customizes": {
+        "dawn.toilet.02": {
+          "button_actions": [
+            "stop_working",
+            "fangai",
+            "fanquan",
+            "paopaowei",
+            "chongshui",
+            "tunxi",
+            "fuxi",
+            "honggan",
+            "zijie"
+          ],
+          "select_properties": [
+            "target_temperature",
+            "washing_strength",
+            "nozzle_position",
+            "sensing_distance"
+          ],
+          "switch_properties": [
+            "on",
+            "auto_flush",
+            "foot_sensing",
+            "moistening_wall",
+            "auto_clamshell"
+          ]
+        }
+      }
+    },
+    "tracker": {
+      "device_type": "tracker",
+      "shard": "14_misc_other",
+      "model_count": 4,
+      "top_vendors": [
+        "913101",
+        "miot",
+        "xiaoxun"
+      ],
+      "sample_models": [
+        "913101.tracker.d1",
+        "miot.tracker.1",
+        "miot.tracker.a2",
+        "xiaoxun.tracker.v1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:tracker:0000A039:913101-d1:1",
+        "urn:miot-spec-v2:device:tracker:0000A039:miot-1:1",
+        "urn:miot-spec-v2:device:tracker:0000A039:miot-a2:1"
+      ],
+      "sample_customizes": {}
+    },
+    "tv-box": {
+      "device_type": "tv-box",
+      "shard": "14_misc_other",
+      "model_count": 12,
+      "top_vendors": [
+        "beem",
+        "miir",
+        "ondawn",
+        "slocom",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "beem.tvbox.iradc",
+        "beem.tvbox.irvdc",
+        "miir.tvbox.ir01",
+        "ondawn.tvbox.2",
+        "slocom.tvbox.dshz",
+        "xiaomi.tvbox.4prob1",
+        "xiaomi.tvbox.4smv1",
+        "xiaomi.tvbox.5b1",
+        "xiaomi.tvbox.5maxb1",
+        "xiaomi.tvbox.b1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:tv-box:0000A020:beem-iradc:1",
+        "urn:miot-spec-v2:device:tv-box:0000A020:beem-irvdc:1",
+        "urn:miot-spec-v2:device:tv-box:0000A020:miir-ir01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "uwb": {
+      "device_type": "uwb",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "miot"
+      ],
+      "sample_models": [
+        "miot.uwb.1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:uwb:0000A0B3:miot-1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "watch": {
+      "device_type": "watch",
+      "shard": "14_misc_other",
+      "model_count": 67,
+      "top_vendors": [
+        "mijia",
+        "miot",
+        "miwear",
+        "xiaomi",
+        "xiaoxun"
+      ],
+      "sample_models": [
+        "mijia.watch.n62",
+        "mijia.watch.n62car",
+        "mijia.watch.n62cg",
+        "mijia.watch.n62lte",
+        "mijia.watch.n62s",
+        "mijia.watch.o62",
+        "mijia.watch.o62lte",
+        "mijia.watch.o62m",
+        "miot.watch.1",
+        "miot.watch.nfert"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:watch:0000A07C:mijia-n62:1",
+        "urn:miot-spec-v2:device:watch:0000A07C:mijia-n62car:1",
+        "urn:miot-spec-v2:device:watch:0000A07C:mijia-n62cg:1"
+      ],
+      "sample_customizes": {}
+    },
+    "water-faucet": {
+      "device_type": "water-faucet",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "090615",
+        "becbas"
+      ],
+      "sample_models": [
+        "090615.wafa.f11026",
+        "becbas.wafa.f05"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:water-faucet:0000A0D7:090615-f11026:1",
+        "urn:miot-spec-v2:device:water-faucet:0000A0D7:becbas-f05:1"
+      ],
+      "sample_customizes": {}
+    },
+    "water-softener": {
+      "device_type": "water-softener",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "smith",
+        "yunmi"
+      ],
+      "sample_models": [
+        "smith.w_soften.cxs05ta1",
+        "yunmi.w_soften.vs100"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:water-softener:0000A09D:smith-cxs05ta1:1",
+        "urn:miot-spec-v2:device:water-softener:0000A09D:yunmi-vs100:1"
+      ],
+      "sample_customizes": {}
+    },
+    "watermon": {
+      "device_type": "watermon",
+      "shard": "14_misc_other",
+      "model_count": 3,
+      "top_vendors": [
+        "aizbot",
+        "poemik"
+      ],
+      "sample_models": [
+        "aizbot.watermon.wd2",
+        "aizbot.watermon.wdj1",
+        "poemik.watermon.9"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:watermon:0000A0F1:aizbot-wd2:1:0000C847",
+        "urn:miot-spec-v2:device:watermon:0000A0F1:aizbot-wdj1:1",
+        "urn:miot-spec-v2:device:watermon:0000A0F1:poemik-9:1"
+      ],
+      "sample_customizes": {}
+    },
+    "weather-sensor": {
+      "device_type": "weather-sensor",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "evecca"
+      ],
+      "sample_models": [
+        "evecca.sen_w.rs004a"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:weather-sensor:0000A0A5:evecca-rs004a:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

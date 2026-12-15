@@ -1,0 +1,1513 @@
+{
+  "carlight": {
+    "type": "urn:miot-spec-v2:device:carlight:0000A0D2:careco-p601:1",
+    "description": "Carlight",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "ambient-light",
+        "desc": "Ambient Light",
+        "properties": [
+          {
+            "iid": 3,
+            "name": "brightness",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Brightness"
+          },
+          {
+            "iid": 4,
+            "name": "color",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "rgb",
+            "value_range": [
+              0,
+              16777215,
+              1
+            ],
+            "value_list": null,
+            "desc": "Color"
+          },
+          {
+            "iid": 5,
+            "name": "parking-lights",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Parking Lights"
+          },
+          {
+            "iid": 6,
+            "name": "flow",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Flow"
+          },
+          {
+            "iid": 7,
+            "name": "flow-speed-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Low",
+                "comment": "Low"
+              },
+              {
+                "value": 1,
+                "description": "High",
+                "comment": "High"
+              }
+            ],
+            "desc": "Flow Speed Level"
+          },
+          {
+            "iid": 8,
+            "name": "flow-speed-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Brightness",
+                "comment": "常亮"
+              },
+              {
+                "value": 1,
+                "description": "Breathing",
+                "comment": "呼吸"
+              }
+            ],
+            "desc": "Flow Speed Level"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "carlinkage",
+        "desc": "carlinkage",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "follow-near-light",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "auto-hold-on",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "headlamp-delay",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "time-lapse-lighting",
+            "format": "uint8",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "None",
+                "comment": "None"
+              },
+              {
+                "value": 1,
+                "description": "Headlamp Delay Lighting",
+                "comment": "Headlamp Delay Lighting"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "app-on-off",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "park-assist-on",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "park-assist-lighting",
+            "format": "bool",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "charging-linkage-on",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 14,
+            "name": "charge-linkage-light",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 15,
+            "name": "auto-hold-mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 16,
+            "name": "car-delay-close",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Close",
+                "comment": "Close"
+              },
+              {
+                "value": 15,
+                "description": "15",
+                "comment": "15"
+              },
+              {
+                "value": 30,
+                "description": "30",
+                "comment": "30"
+              },
+              {
+                "value": 60,
+                "description": "60",
+                "comment": "60"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 17,
+            "name": "linkage-power-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Awake",
+                "comment": "Awake"
+              },
+              {
+                "value": 1,
+                "description": "Acc",
+                "comment": "Acc"
+              }
+            ],
+            "desc": "linkage-power-mode"
+          },
+          {
+            "iid": 19,
+            "name": "car-battery-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 20,
+            "name": "function-code",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "UnProtection",
+                "comment": "UnProtection"
+              },
+              {
+                "value": 1,
+                "description": "Protection",
+                "comment": "Protection"
+              }
+            ],
+            "desc": "function-code"
+          },
+          {
+            "iid": 21,
+            "name": "custom-color",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              16777215,
+              1
+            ],
+            "value_list": null,
+            "desc": "custom-color"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "bright-change",
+            "desc": "bright-change"
+          },
+          {
+            "iid": 2,
+            "name": "color-change",
+            "desc": "color-change"
+          },
+          {
+            "iid": 3,
+            "name": "linkage-power-mode",
+            "desc": "linkage-power-mode"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "debug",
+        "desc": "debug",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "speed",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "ram-log-a",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "ram-log-b",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "ram-log-c",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "ram-log-d",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "ram-log-e",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "ram-log-f",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "ram-log-g",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "ram-log-h",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "ram-log-i",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "ram-log-j",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "ram-log-k",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "ram-log-l",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "supplement",
+        "desc": "supplement",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "hot-spot-addr",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "hot-spot-init",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "UnInitialized",
+                "comment": "UnInitialized"
+              },
+              {
+                "value": 1,
+                "description": "Initialized",
+                "comment": "Initialized"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "hot-sopt-addr",
+            "desc": "hot-sopt-addr"
+          }
+        ]
+      }
+    ]
+  },
+  "light": {
+    "type": "urn:miot-spec-v2:device:light:0000A001:090615-ailig1:1:0000C802",
+    "description": "Lightctl Light",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "light",
+        "desc": "",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "brightness",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Brightness"
+          },
+          {
+            "iid": 3,
+            "name": "color-temperature",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "kelvin",
+            "value_range": [
+              2700,
+              6500,
+              1
+            ],
+            "value_list": null,
+            "desc": "Color Temperature"
+          },
+          {
+            "iid": 4,
+            "name": "default-power-on-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "On",
+                "comment": "上电开灯"
+              },
+              {
+                "value": 1,
+                "description": "Store",
+                "comment": "记忆状态"
+              },
+              {
+                "value": 2,
+                "description": "On Naremote",
+                "comment": "开灯+禁学遥控"
+              },
+              {
+                "value": 3,
+                "description": "Stoee Naremote",
+                "comment": "记忆+禁学遥控"
+              }
+            ],
+            "desc": "Default Power On State"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          },
+          {
+            "iid": 2,
+            "name": "toggle-light-mode",
+            "in": [],
+            "out": [],
+            "desc": "Toggle Light Mode"
+          },
+          {
+            "iid": 3,
+            "name": "toggle-light-mode",
+            "in": [],
+            "out": [],
+            "desc": "Toggle Light Mode"
+          },
+          {
+            "iid": 4,
+            "name": "toggle-light-mode",
+            "in": [],
+            "out": [],
+            "desc": "Toggle Light Mode"
+          },
+          {
+            "iid": 5,
+            "name": "toggle-light-mode",
+            "in": [],
+            "out": [],
+            "desc": "Toggle Light Mode"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "setmode",
+        "desc": "setmode",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "flex-switch",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Stopflex",
+                "comment": "凌动关"
+              },
+              {
+                "value": 1,
+                "description": "Useflex",
+                "comment": "凌动开"
+              }
+            ],
+            "desc": "flex-switch"
+          },
+          {
+            "iid": 2,
+            "name": "remote",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Exitremote",
+                "comment": "Exitremote"
+              },
+              {
+                "value": 1,
+                "description": "Addremote",
+                "comment": "Addremote"
+              },
+              {
+                "value": 2,
+                "description": "Delremote",
+                "comment": "Delremote"
+              }
+            ],
+            "desc": "remote"
+          },
+          {
+            "iid": 3,
+            "name": "delaytime",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              20,
+              1
+            ],
+            "value_list": null,
+            "desc": "delaytime"
+          },
+          {
+            "iid": 4,
+            "name": "sencea",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              2700,
+              206599,
+              1
+            ],
+            "value_list": null,
+            "desc": "sencea"
+          },
+          {
+            "iid": 5,
+            "name": "senceb",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              2700,
+              206599,
+              1
+            ],
+            "value_list": null,
+            "desc": "senceb"
+          },
+          {
+            "iid": 6,
+            "name": "sencec",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              2700,
+              206599,
+              1
+            ],
+            "value_list": null,
+            "desc": "sencec"
+          },
+          {
+            "iid": 7,
+            "name": "senced",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              2700,
+              206599,
+              1
+            ],
+            "value_list": null,
+            "desc": "senced"
+          },
+          {
+            "iid": 8,
+            "name": "senceslc",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              1,
+              20,
+              1
+            ],
+            "value_list": null,
+            "desc": "senceslc"
+          },
+          {
+            "iid": 9,
+            "name": "minlight",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              20,
+              1
+            ],
+            "value_list": null,
+            "desc": "minlight"
+          },
+          {
+            "iid": 10,
+            "name": "remoteadra",
+            "format": "uint32",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "remoteadrb",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "remoteadrc",
+            "format": "uint32",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "remoteadrd",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 14,
+            "name": "remoteadre",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 15,
+            "name": "remoteadrf",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "night-light": {
+    "type": "urn:miot-spec-v2:device:night-light:0000A0AB:careco-o654:1",
+    "description": "Night Light",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          },
+          {
+            "iid": 1,
+            "name": "charging-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Charging",
+                "comment": "Charging"
+              },
+              {
+                "value": 1,
+                "description": "Not Charging",
+                "comment": "Not Charging"
+              }
+            ],
+            "desc": "Charging State"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1001,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          },
+          {
+            "iid": 1099,
+            "name": "battery-run-out",
+            "desc": "Battery Run Out"
+          }
+        ]
+      },
+      {
+        "iid": 7,
+        "name": "light",
+        "desc": "light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "on"
+          },
+          {
+            "iid": 2,
+            "name": "brightness",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "brightness"
+          },
+          {
+            "iid": 3,
+            "name": "color-temperature",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              2700,
+              5000,
+              1
+            ],
+            "value_list": null,
+            "desc": "color-temperature"
+          },
+          {
+            "iid": 4,
+            "name": "mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Custom",
+                "comment": "Custom"
+              },
+              {
+                "value": 1,
+                "description": "Front",
+                "comment": "Front"
+              },
+              {
+                "value": 2,
+                "description": "Drawer",
+                "comment": "Drawer"
+              },
+              {
+                "value": 3,
+                "description": "Warm",
+                "comment": "Warm"
+              },
+              {
+                "value": 4,
+                "description": "Night Light",
+                "comment": "Night Light"
+              }
+            ],
+            "desc": "mode"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "device-status",
+        "desc": "device-status",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "Off"
+              },
+              {
+                "value": 1,
+                "description": "Auto",
+                "comment": "Auto"
+              },
+              {
+                "value": 2,
+                "description": "On",
+                "comment": "On"
+              }
+            ],
+            "desc": "mode"
+          },
+          {
+            "iid": 2,
+            "name": "test",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "log",
+        "desc": "log",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "time"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "shard_id": "01_lighting",
+  "device_types": {
+    "carlight": {
+      "device_type": "carlight",
+      "shard": "01_lighting",
+      "model_count": 4,
+      "top_vendors": [
+        "careco",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "careco.carlight.p601",
+        "xiaomi.carlight.cars1",
+        "xiaomi.carlight.cars3",
+        "xiaomi.carlight.cars4"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:carlight:0000A0D2:careco-p601:1",
+        "urn:miot-spec-v2:device:carlight:0000A0D2:xiaomi-cars1:3",
+        "urn:miot-spec-v2:device:carlight:0000A0D2:xiaomi-cars3:2"
+      ],
+      "sample_customizes": {}
+    },
+    "light": {
+      "device_type": "light",
+      "shard": "01_lighting",
+      "model_count": 3069,
+      "top_vendors": [
+        "090615",
+        "180",
+        "364656",
+        "397",
+        "704719",
+        "881878",
+        "abhome",
+        "actek",
+        "advent",
+        "aihome",
+        "aiicn",
+        "aikeji",
+        "aikhsp",
+        "ailol",
+        "aimore"
+      ],
+      "sample_models": [
+        "090615.light.ailig1",
+        "090615.light.cx20",
+        "090615.light.cxlg01",
+        "090615.light.dd20",
+        "090615.light.demo2",
+        "090615.light.grlg2",
+        "090615.light.grlg3",
+        "090615.light.grlig1",
+        "090615.light.hycxd1",
+        "090615.light.hycxv2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:light:0000A001:090615-ailig1:1:0000C802",
+        "urn:miot-spec-v2:device:light:0000A001:090615-cx20:1:0000C802",
+        "urn:miot-spec-v2:device:light:0000A001:090615-cxlg01:1:0000C802"
+      ],
+      "sample_customizes": {}
+    },
+    "night-light": {
+      "device_type": "night-light",
+      "shard": "01_lighting",
+      "model_count": 3,
+      "top_vendors": [
+        "careco",
+        "philips",
+        "yeelink"
+      ],
+      "sample_models": [
+        "careco.nlight.o654",
+        "philips.light.nlight",
+        "yeelink.light.nl1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:night-light:0000A0AB:careco-o654:1",
+        "urn:miot-spec-v2:device:night-light:0000A0AB:philips-nlight:1",
+        "urn:miot-spec-v2:device:night-light:0000A0AB:yeelink-nl1:1"
+      ],
+      "sample_customizes": {
+        "yeelink.light.nl1": {
+          "interval_seconds": 15,
+          "motion_timeout": 120,
+          "sensor_attributes": [
+            "no_motion_seconds"
+          ],
+          "use_ble_object": true
+        }
+      }
+    }
+  }
+}

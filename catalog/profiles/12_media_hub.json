@@ -1,0 +1,1203 @@
+{
+  "shard_id": "12_media_hub",
+  "device_types": {
+    "ble-speaker": {
+      "homekit": {
+        "primary_service": "Speaker",
+        "characteristics_map": {
+          "speaker.volume": {
+            "characteristic": "Volume",
+            "range": [0, 100],
+            "unit": "percentage"
+          },
+          "play-control.playing-state": {
+            "characteristic": "CurrentMediaState",
+            "mapping": {
+              "1": 0,
+              "2": 1
+            }
+          },
+          "battery.battery-level": {
+            "service": "BatteryService",
+            "characteristic": "BatteryLevel",
+            "range": [0, 100],
+            "unit": "percentage"
+          },
+          "battery.charging-state": {
+            "service": "BatteryService",
+            "characteristic": "ChargingState",
+            "mapping": {
+              "false": 0,
+              "true": 1
+            }
+          },
+          "light.on": {
+            "service": "Lightbulb",
+            "characteristic": "On"
+          },
+          "light.color": {
+            "service": "Lightbulb",
+            "characteristic": "Hue,Saturation",
+            "conversion": "rgb24_int_to_hsv"
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "setting.auto-shutdown",
+          "setting.auto-shutdown-time",
+          "setting.prompt-broadcast",
+          "setting.indicator-light",
+          "setting.power-broadcast",
+          "sound-effect.st-step",
+          "sound-effect.st-play-option",
+          "sound-effect.st-user-option",
+          "sound-effect.st-custom-mode-id",
+          "sound-effect.st-gain",
+          "sound-effect.st-ratio",
+          "sound-effect.st-device-cancel",
+          "combine-playback.combine-equip",
+          "wifi.*",
+          "sd.*",
+          "playing-list.*",
+          "cp-account-status.*",
+          "demo-test.*"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speaker.volume": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "light.color": {
+            "min": 0,
+            "max": 16777215,
+            "step": 1,
+            "format": "uint32_rgb24"
+          },
+          "sound-effect.eq_db": {
+            "props": ["treble", "bass", "mid"],
+            "min": -6,
+            "max": 6,
+            "step": 1,
+            "unit": "dB"
+          }
+        },
+        "siri_short_alias_zh": "蓝牙音箱",
+        "siri_short_alias_en": "Bluetooth speaker"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SPEAKER",
+        "traits": [
+          "action.devices.traits.Volume",
+          "action.devices.traits.MediaState",
+          "action.devices.traits.TransportControl",
+          "action.devices.traits.Modes",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.ColorSetting"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "蓝牙模式",
+          "本地模式",
+          "USB模式",
+          "列表循环",
+          "随机循环",
+          "单曲循环",
+          "均衡音效",
+          "室内音效",
+          "户外音效",
+          "自定义音效"
+        ],
+        "mode_synonyms_en": [
+          "Bluetooth mode",
+          "local mode",
+          "USB mode",
+          "list repeat",
+          "shuffle",
+          "single repeat",
+          "balanced",
+          "indoor",
+          "outdoor",
+          "custom"
+        ],
+        "hidden_diagnostic_props": [
+          "play-control.local-mode-disabled",
+          "play-control.playing-mode-error",
+          "wifi.error-code",
+          "wifi.wifi-password",
+          "playing-list.refresh-token",
+          "playing-list.music-data-key",
+          "playing-list.error-code",
+          "cp-account-status.*",
+          "sd.sd-state",
+          "demo-test.binding-life-ctrl",
+          "demo-test.vip-life-ctrl"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "media_player",
+        "device_class": "speaker",
+        "state_class": null,
+        "entity_category_overrides": {
+          "setting.auto-shutdown": "config",
+          "setting.auto-shutdown-time": "config",
+          "setting.prompt-broadcast": "config",
+          "setting.indicator-light": "config",
+          "setting.power-broadcast": "config",
+          "sound-effect.treble": "config",
+          "sound-effect.bass": "config",
+          "sound-effect.mid": "config",
+          "battery.battery-level": "diagnostic",
+          "battery.charging-state": "diagnostic",
+          "bluetooth-speaker.connect-state": "diagnostic",
+          "wifi.wifi-state": "diagnostic",
+          "wifi.error-code": "diagnostic",
+          "sd.sd-state": "diagnostic",
+          "sd.sd-storage-total": "diagnostic",
+          "sd.sd-storage-used": "diagnostic",
+          "sd.sd-storage-full": "diagnostic",
+          "play-control.playing-mode-error": "diagnostic"
+        },
+        "translation_key": "ble_speaker",
+        "matter_device_type_hex": "0x0022",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "wifi.wifi-password",
+            "playing-list.refresh-token",
+            "demo-test.binding-life-ctrl",
+            "demo-test.vip-life-ctrl"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "蓝牙音箱",
+          "便携音箱",
+          "户外音箱",
+          "小爱蓝牙音箱"
+        ],
+        "aliases_en": [
+          "Bluetooth speaker",
+          "portable speaker",
+          "BLE speaker"
+        ],
+        "quick_intents": [
+          "播放音乐",
+          "暂停播放",
+          "下一首",
+          "上一首",
+          "音量调到50%",
+          "打开氛围灯",
+          "切换户外音效"
+        ],
+        "confirm_required_actions": [
+          "sd.sd-format",
+          "playing-list.cp-unbind",
+          "playing-list.cp-clear-data",
+          "playing-list.delete-music-by-ids"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.btspker.oh3s": {
+          "notes": "Dual-mode Wi-Fi + BLE speaker with ambient RGB light (color 0..16777215, Flow/Flare/Color/Breath), 3-band EQ (-6..6 dB), TWS/BIS combine-playback, SD card playback, and QQ/WY cloud playlist sync."
+        }
+      }
+    },
+    "gateway": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "gateway.on": {
+            "characteristic": "On"
+          },
+          "light.on": {
+            "service": "Lightbulb",
+            "characteristic": "On",
+            "optional": true
+          },
+          "light.brightness": {
+            "service": "Lightbulb",
+            "characteristic": "Brightness",
+            "range": [0, 100],
+            "optional": true
+          },
+          "illumination-sensor.illumination": {
+            "service": "LightSensor",
+            "characteristic": "CurrentAmbientLightLevel",
+            "optional": true
+          }
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "gateway.status",
+          "gateway.access-mode",
+          "gateway.ip-address",
+          "gateway.wifi-ssid",
+          "device-information.serial-no"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "gateway.status": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "read_only": true
+          }
+        },
+        "siri_short_alias_zh": "智能网关",
+        "siri_short_alias_en": "Smart gateway"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.GATEWAY",
+        "traits": [
+          "action.devices.traits.OnOff"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "智能网关",
+          "中枢网关",
+          "多模网关",
+          "开启网关",
+          "关闭网关"
+        ],
+        "mode_synonyms_en": [
+          "smart gateway",
+          "smart hub",
+          "multimode gateway",
+          "turn on gateway",
+          "turn off gateway"
+        ],
+        "hidden_diagnostic_props": [
+          "gateway.status",
+          "gateway.access-mode",
+          "gateway.ip-address",
+          "gateway.wifi-ssid"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "gateway.status": "diagnostic",
+          "gateway.access-mode": "diagnostic",
+          "gateway.ip-address": "diagnostic",
+          "gateway.wifi-ssid": "diagnostic"
+        },
+        "translation_key": "gateway",
+        "matter_device_type_hex": "0x0016",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "网关",
+          "智能网关",
+          "多模网关",
+          "中枢网关"
+        ],
+        "aliases_en": [
+          "gateway",
+          "smart hub",
+          "multimode gateway"
+        ],
+        "quick_intents": [
+          "打开网关",
+          "关闭网关",
+          "查看网关状态"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "lumi.gateway.v3": {
+          "miio2miot": true,
+          "notes": "Miio-to-MIoT bridge with RGB nightlight (prop.4.1 via set_rgb, value > 0 -> on) and illumination sensor; expose Lightbulb/LightSensor subservices and SecuritySystem for arming if enabled.",
+          "homekit": {
+            "primary_service": "Lightbulb",
+            "bridge_budget_tier": "primary"
+          },
+          "gemini_home": {
+            "traits": [
+              "action.devices.traits.OnOff",
+              "action.devices.traits.Brightness",
+              "action.devices.traits.ColorSetting",
+              "action.devices.traits.ArmDisarm"
+            ],
+            "challenge_hint": "pinNeeded"
+          }
+        },
+        "lumi.gateway.mcn001": {
+          "spec_patch": true,
+          "notes": "Xiaomi Multimode Gateway 2; spec_patches marks p:2.1 (access-mode), p:2.3 (wifi-ssid), p:2.5 read/notify diagnostic-only with mdi:ip on p:2.2.",
+          "ha_matter": {
+            "ha_platform": "sensor"
+          }
+        },
+        "xiaomi.gateway.hub1": {
+          "spec_patch": true,
+          "notes": "Xiaomi Central Hub Gateway; spec_patches drops e:2.1 and sets p:2.1 (access-mode), p:2.2 (ip-address), p:2.3 (wifi-ssid) read/notify diagnostic-only.",
+          "ha_matter": {
+            "ha_platform": "sensor"
+          }
+        }
+      }
+    },
+    "projector": {
+      "homekit": {
+        "primary_service": "Television",
+        "characteristics_map": {
+          "ble-control.turn-on": {
+            "characteristic": "Active",
+            "target_value": 1
+          },
+          "projector.turn-off": {
+            "characteristic": "Active",
+            "target_value": 0
+          },
+          "projector.input-control": {
+            "characteristic": "ActiveIdentifier",
+            "mapping": {
+              "1": "HDMI 1",
+              "2": "HDMI 2",
+              "3": "HDMI 3",
+              "4": "HDMI"
+            }
+          },
+          "speaker.volume": {
+            "service": "TelevisionSpeaker",
+            "characteristic": "Volume",
+            "range": [0, 100],
+            "unit": "percentage"
+          },
+          "play-control.playing-state": {
+            "characteristic": "RemoteKey",
+            "mapping": {
+              "1": "PLAY",
+              "0": "PAUSE"
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "keyevent.keycode",
+          "message-router.request",
+          "message-router.response",
+          "projector.fault",
+          "projector.status"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speaker.volume": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "scale_note": "Some models such as asu.projector.apro report max volume 50; scale linearly to 0..100 for HAP TelevisionSpeaker."
+          }
+        },
+        "siri_short_alias_zh": "投影仪",
+        "siri_short_alias_en": "Projector"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.TV",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Volume",
+          "action.devices.traits.InputSelector",
+          "action.devices.traits.TransportControl",
+          "action.devices.traits.MediaState",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "HDMI 1",
+          "HDMI 2",
+          "HDMI 3",
+          "HDMI",
+          "影院模式",
+          "标准模式"
+        ],
+        "mode_synonyms_en": [
+          "HDMI 1",
+          "HDMI 2",
+          "HDMI 3",
+          "HDMI",
+          "cinema mode",
+          "standard mode"
+        ],
+        "hidden_diagnostic_props": [
+          "keyevent.keycode",
+          "message-router.request",
+          "message-router.response"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "media_player",
+        "device_class": "tv",
+        "state_class": null,
+        "entity_category_overrides": {
+          "keyevent.keycode": "diagnostic",
+          "message-router.request": "diagnostic",
+          "message-router.response": "diagnostic"
+        },
+        "translation_key": "projector",
+        "matter_device_type_hex": "0x0023",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "keyevent.keycode",
+            "message-router.request",
+            "message-router.response"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "投影仪",
+          "激光投影",
+          "智能投影",
+          "家用投影仪"
+        ],
+        "aliases_en": [
+          "projector",
+          "laser projector",
+          "smart projector"
+        ],
+        "quick_intents": [
+          "打开投影仪",
+          "关闭投影仪",
+          "切换到HDMI 1",
+          "投影仪声音调大",
+          "暂停播放",
+          "继续播放"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "fengmi.projector.*": {
+          "auto_cloud": true,
+          "number_properties": ["speaker.volume"],
+          "text_actions": ["message_router.post"],
+          "notes": "Fengmi projectors require cloud transport and expose speaker.volume as number plus message_router.post text command."
+        },
+        "asu.projector.apro": {
+          "speaker.volume_range": [0, 50],
+          "notes": "Volume capped at 0..50; power-on uses ble-control.turn-on while power-off uses projector.turn-off."
+        },
+        "miir.projector.*": {
+          "ir_stateless": true,
+          "notes": "IR-blaster controlled projector without readable power/volume state."
+        }
+      }
+    },
+    "repeater": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {},
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "repeater.connected-device-number",
+          "device-information.firmware-revision"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "repeater.connected-device-number": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "read_only": true
+          }
+        },
+        "siri_short_alias_zh": "WiFi放大器",
+        "siri_short_alias_en": "Wi-Fi repeater"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.ROUTER",
+        "traits": [],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "WiFi放大器",
+          "无线中继器",
+          "电力猫"
+        ],
+        "mode_synonyms_en": [
+          "Wi-Fi repeater",
+          "Wi-Fi extender",
+          "powerline extender"
+        ],
+        "hidden_diagnostic_props": [
+          "repeater.connected-device-number"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": null,
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "repeater.connected-device-number": "diagnostic"
+        },
+        "translation_key": "repeater",
+        "matter_device_type_hex": "0x0016",
+        "poll_hint": {
+          "recommended_interval_s": 120,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "WiFi放大器",
+          "无线中继器",
+          "信号放大器",
+          "电力猫"
+        ],
+        "aliases_en": [
+          "Wi-Fi repeater",
+          "Wi-Fi extender",
+          "signal booster"
+        ],
+        "quick_intents": [
+          "WiFi放大器连接了多少设备",
+          "查看中继器状态"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "xiaomi.plc.v1": {
+          "notes": "Xiaomi Powerline (PLC) extender exposing only read/notify connected-device-number (0..100)."
+        }
+      }
+    },
+    "router": {
+      "homekit": {
+        "primary_service": "WiFiRouter",
+        "characteristics_map": {
+          "wifi.on": {
+            "service": "Switch",
+            "characteristic": "On"
+          },
+          "custom-router.router-led-status": {
+            "service": "Switch",
+            "characteristic": "On",
+            "optional": true
+          }
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "router.download-speed",
+          "router.upload-speed",
+          "router.connected-device-number",
+          "router.network-connection-type",
+          "router.ip-address",
+          "router.status",
+          "router.fault",
+          "router.ppp-username",
+          "router.ppp-encrypted-password",
+          "router.static-ip-address",
+          "router.subnet-mask",
+          "router.gateway-ip-address",
+          "router.dns-ip-address",
+          "router.online-time",
+          "wifi.wifi-encrypted-pwd",
+          "customer-wifi.*",
+          "customer-wlan.*",
+          "device.*",
+          "device-list.*"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "router.download-speed": {
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "unit": "B/s"
+          },
+          "router.upload-speed": {
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "unit": "B/s"
+          }
+        },
+        "siri_short_alias_zh": "路由器",
+        "siri_short_alias_en": "Router"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.ROUTER",
+        "traits": [
+          "action.devices.traits.NetworkControl",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Reboot"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "主WiFi",
+          "访客WiFi",
+          "双频合一",
+          "路由器指示灯"
+        ],
+        "mode_synonyms_en": [
+          "main Wi-Fi",
+          "guest Wi-Fi",
+          "dual-band combine",
+          "router LED"
+        ],
+        "hidden_diagnostic_props": [
+          "router.ppp-username",
+          "router.ppp-encrypted-password",
+          "router.static-ip-address",
+          "router.subnet-mask",
+          "router.gateway-ip-address",
+          "router.dns-ip-address",
+          "router.fault",
+          "wifi.wifi-encrypted-pwd",
+          "customer-wifi.fifth-g-pwd",
+          "customer-wifi.two-g-pwd",
+          "customer-wifi.ecdh-value",
+          "custom-router.rt-manage-pwd",
+          "customer-wlan.pppoe-pwd"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "data_rate",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "router.download-speed": "diagnostic",
+          "router.upload-speed": "diagnostic",
+          "router.connected-device-number": "diagnostic",
+          "router.ip-address": "diagnostic",
+          "router.status": "diagnostic",
+          "router.fault": "diagnostic",
+          "router.rssi": "diagnostic",
+          "router.online-time": "diagnostic",
+          "wifi.wifi-ssid": "diagnostic",
+          "wifi.on": "config",
+          "wifi.wifi-ssid-hidden": "config",
+          "custom-router.router-led-status": "config",
+          "custom-router.router-auto-update": "config"
+        },
+        "translation_key": "router",
+        "matter_device_type_hex": "0x0016",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "router.ppp-encrypted-password",
+            "wifi.wifi-encrypted-pwd",
+            "customer-wifi.fifth-g-pwd",
+            "customer-wifi.two-g-pwd",
+            "custom-router.rt-manage-pwd",
+            "custom-router.customer-did"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "路由器",
+          "小米路由器",
+          "全屋路由",
+          "无线路由器"
+        ],
+        "aliases_en": [
+          "router",
+          "Xiaomi router",
+          "Wi-Fi router"
+        ],
+        "quick_intents": [
+          "打开访客WiFi",
+          "关闭访客WiFi",
+          "查看路由器网速",
+          "路由器连接了多少设备",
+          "关闭路由器指示灯"
+        ],
+        "confirm_required_actions": [
+          "custom-router.reboot-router",
+          "custom-router.reset-router",
+          "custom-router.disconnect-router"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.router.rd08": {
+          "spec_patch": true,
+          "notes": "Xiaomi Router BE6500 Pro; spec_patches normalizes p:2.1 (download-speed) and p:2.2 (upload-speed) unit to B/s with mdi:download/mdi:upload."
+        },
+        "isa.router.mr01hl": {
+          "notes": "Enterprise/custom router schema with PPPoE/WAN/Wi-Fi password properties; redact all credential fields from voice and HomeKit bridges."
+        }
+      }
+    },
+    "speaker": {
+      "homekit": {
+        "primary_service": "Speaker",
+        "characteristics_map": {
+          "speaker.volume": {
+            "characteristic": "Volume",
+            "range": [0, 100],
+            "unit": "percentage"
+          },
+          "speaker.mute": {
+            "characteristic": "Mute"
+          },
+          "play-control.playing-state": {
+            "characteristic": "CurrentMediaState",
+            "mapping": {
+              "1": 0,
+              "2": 1
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "microphone.mute",
+          "play-control.seek-time",
+          "zone-state-one.playing-info",
+          "device-control.key-name",
+          "intelligent-speaker.silent-execution"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speaker.volume": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        },
+        "siri_short_alias_zh": "智能音箱",
+        "siri_short_alias_en": "Smart speaker"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SPEAKER",
+        "traits": [
+          "action.devices.traits.Volume",
+          "action.devices.traits.MediaState",
+          "action.devices.traits.TransportControl",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "播放",
+          "暂停",
+          "静音",
+          "勿扰模式",
+          "睡眠模式",
+          "单曲循环",
+          "列表循环",
+          "随机播放"
+        ],
+        "mode_synonyms_en": [
+          "play",
+          "pause",
+          "mute",
+          "do not disturb",
+          "sleep mode",
+          "single repeat",
+          "list repeat",
+          "shuffle"
+        ],
+        "hidden_diagnostic_props": [
+          "device-state.device-info",
+          "device-control.key-name",
+          "play-control.seek-time"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "media_player",
+        "device_class": "speaker",
+        "state_class": null,
+        "entity_category_overrides": {
+          "microphone.mute": "config",
+          "sleep_mode": "config",
+          "no_disturb": "config"
+        },
+        "translation_key": "speaker",
+        "matter_device_type_hex": "0x0022",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "小爱音箱",
+          "智能音箱",
+          "音箱",
+          "小爱同学",
+          "背景音乐主机"
+        ],
+        "aliases_en": [
+          "smart speaker",
+          "XiaoAi speaker",
+          "speaker"
+        ],
+        "quick_intents": [
+          "播放音乐",
+          "暂停播放",
+          "下一首",
+          "上一首",
+          "音量调到50%",
+          "静音",
+          "停止闹钟"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "wise.wifispeaker.x7": {
+          "switch_properties": [
+            "key_one",
+            "key_two",
+            "key_three",
+            "key_four",
+            "key_five",
+            "key_six",
+            "key_seven",
+            "key_eight",
+            "key_nine",
+            "key_ten",
+            "key_eleven",
+            "key_twelve",
+            "key_thirteen",
+            "key_fourteen",
+            "key_fifteen",
+            "key_sixteen"
+          ],
+          "gemini_home": {
+            "multi_gang_disambiguation": "Expose 16 scene switches key_one..key_sixteen as separate named toggles/switches using user-assigned room/scene names."
+          },
+          "notes": "WISE background-music scene panel with 16 programmable switch keys."
+        },
+        "090615.wifispeaker.x6bj": {
+          "notes": "Wall-mounted background-music controller embedding 2x switch, curtain, 2x light (2700-6500K), air-conditioner, zone-state-one (volume 0..15), and 16-key device-control (typo key-thiteem..key-sixteem in spec); expose embedded appliances as HomeKit subservices/HA entities."
+        },
+        "xiaomi.wifispeaker.*": {
+          "button_actions": ["wake_up", "play_music", "tv_switchon", "stop_alarm"],
+          "switch_properties": ["on", "sleep_mode", "no_disturb"],
+          "text_actions": ["play_text", "execute_text_directive"],
+          "notes": "Supports TTS (play_text) and natural-language voice directive execution (execute_text_directive); wake_up action has empty action_params on l04m/l06a/l09a/lx04/x08a."
+        },
+        "xiaomi.wifispeaker.l05b": {
+          "spec_patch": true,
+          "notes": "spec_patches adds play action (iid 2) on service:play (iid 3)."
+        },
+        "xiaomi.wifispeaker.l15a": {
+          "spec_patch": true,
+          "notes": "spec_patches drops broken properties p:3.3 and p:6.1..p:6.4."
+        },
+        "xiaomi.wifispeaker.x08e": {
+          "spec_patch": true,
+          "notes": "spec_patches renames p:3.1 to playing-state-a."
+        },
+        "yuemee.wifispeaker.*": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 30,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": true
+            }
+          },
+          "notes": "Flagged ble_mesh in models_index (sa2, sa6)."
+        }
+      }
+    },
+    "stb": {
+      "homekit": {
+        "primary_service": "Television",
+        "characteristics_map": {
+          "ir-stb-control.turn-on": {
+            "characteristic": "Active",
+            "target_value": 1
+          },
+          "ir-stb-control.turn-off": {
+            "characteristic": "Active",
+            "target_value": 0
+          },
+          "ir-stb-control.volume-up": {
+            "service": "TelevisionSpeaker",
+            "characteristic": "VolumeSelector",
+            "value": 0
+          },
+          "ir-stb-control.volume-down": {
+            "service": "TelevisionSpeaker",
+            "characteristic": "VolumeSelector",
+            "value": 1
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "message-router.request",
+          "message-router.response"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "ir_stateless": {
+            "stateless": true,
+            "note": "Most stb models (miir.stb.ir01, ayzn.stb.irstb, 123888.stb.1101) use stateless IR actions or message-router.post without readable power/channel state."
+          }
+        },
+        "siri_short_alias_zh": "机顶盒",
+        "siri_short_alias_en": "Set-top box"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SETTOP",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Channel",
+          "action.devices.traits.Volume",
+          "action.devices.traits.TransportControl"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "机顶盒",
+          "IPTV",
+          "上一个频道",
+          "下一个频道",
+          "静音",
+          "主页",
+          "返回"
+        ],
+        "mode_synonyms_en": [
+          "set-top box",
+          "cable box",
+          "channel up",
+          "channel down",
+          "mute",
+          "home",
+          "back"
+        ],
+        "hidden_diagnostic_props": [
+          "message-router.request",
+          "message-router.response"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "media_player",
+        "device_class": "receiver",
+        "state_class": null,
+        "entity_category_overrides": {
+          "message-router.request": "diagnostic",
+          "message-router.response": "diagnostic"
+        },
+        "translation_key": "stb",
+        "matter_device_type_hex": "0x0028",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "message-router.request",
+            "message-router.response"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "机顶盒",
+          "电视盒子",
+          "IPTV机顶盒",
+          "广电盒"
+        ],
+        "aliases_en": [
+          "set-top box",
+          "cable box",
+          "IPTV box"
+        ],
+        "quick_intents": [
+          "打开机顶盒",
+          "关闭机顶盒",
+          "换到下一个台",
+          "调大机顶盒音量",
+          "机顶盒静音"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "123888.stb.1101": {
+          "notes": "Exposes only message-router (request, response, post) for command dispatch with no readable state properties."
+        },
+        "miir.stb.ir01": {
+          "ir_stateless": true,
+          "notes": "IR-blaster controlled virtual STB; write-only IR remote actions with no state feedback."
+        }
+      }
+    },
+    "television": {
+      "homekit": {
+        "primary_service": "Television",
+        "characteristics_map": {
+          "television.turn-on": {
+            "characteristic": "Active",
+            "target_value": 1
+          },
+          "television.turn-off": {
+            "characteristic": "Active",
+            "target_value": 0
+          },
+          "television.input-control": {
+            "characteristic": "ActiveIdentifier",
+            "mapping": {
+              "1": "HDMI 1",
+              "2": "HDMI 2"
+            }
+          },
+          "speaker.volume": {
+            "service": "TelevisionSpeaker",
+            "characteristic": "Volume",
+            "range": [0, 100],
+            "unit": "percentage"
+          },
+          "speaker.mute": {
+            "service": "TelevisionSpeaker",
+            "characteristic": "Mute"
+          },
+          "play-control.playing-state": {
+            "characteristic": "RemoteKey",
+            "mapping": {
+              "1": "PLAY"
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "television.status",
+          "television.fault",
+          "television.mode",
+          "television.brightness",
+          "play-control.seek-time",
+          "message-router.request",
+          "message-router.response"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speaker.volume": {
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          "television.brightness": {
+            "min": 1,
+            "max": 100,
+            "step": 1
+          },
+          "play-control.seek-time": {
+            "min": -30000,
+            "max": 30000,
+            "step": 10,
+            "unit": "seconds"
+          }
+        },
+        "siri_short_alias_zh": "电视",
+        "siri_short_alias_en": "TV"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.TV",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Volume",
+          "action.devices.traits.InputSelector",
+          "action.devices.traits.Channel",
+          "action.devices.traits.TransportControl",
+          "action.devices.traits.MediaState",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "HDMI 1",
+          "HDMI 2",
+          "自动模式",
+          "静音",
+          "下一个频道",
+          "上一个频道"
+        ],
+        "mode_synonyms_en": [
+          "HDMI 1",
+          "HDMI 2",
+          "auto mode",
+          "mute",
+          "channel up",
+          "channel down"
+        ],
+        "hidden_diagnostic_props": [
+          "television.status",
+          "television.fault",
+          "message-router.request",
+          "message-router.response"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "media_player",
+        "device_class": "tv",
+        "state_class": null,
+        "entity_category_overrides": {
+          "television.status": "diagnostic",
+          "television.fault": "diagnostic",
+          "television.brightness": "config",
+          "message-router.request": "diagnostic",
+          "message-router.response": "diagnostic"
+        },
+        "translation_key": "television",
+        "matter_device_type_hex": "0x0023",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "television.channel-control",
+            "play-control.seek-time",
+            "message-router.request",
+            "message-router.response"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电视",
+          "小米电视",
+          "客厅电视",
+          "智能电视"
+        ],
+        "aliases_en": [
+          "TV",
+          "television",
+          "smart TV"
+        ],
+        "quick_intents": [
+          "打开电视",
+          "关闭电视",
+          "电视声音大一点",
+          "电视静音",
+          "切换到HDMI 1",
+          "换下一个台",
+          "暂停播放"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "xiaomi.tv.*": {
+          "auto_cloud": true,
+          "number_properties": ["speaker.volume"],
+          "switch_properties": ["is_on"],
+          "text_actions": ["message_router.post"],
+          "notes": "Xiaomi smart TVs use auto_cloud transport, expose speaker.volume as number, is_on as switch, and message_router.post for voice/text directives."
+        },
+        "miir.tv.*": {
+          "ir_stateless": true,
+          "notes": "IR-blaster controlled virtual TV (miir.tv.ir01, miir.tv.hir01); stateless write-only IR actions without power/volume state feedback."
+        }
+      }
+    }
+  }
+}

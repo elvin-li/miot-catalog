@@ -1,0 +1,60 @@
+name: Daily MIoT Spec Incremental Sync
+
+on:
+  schedule:
+    - cron: "0 20 * * *" # 04:00 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync released instances from miot-spec.org
+        run: |
+          python3 -c "
+          import json
+          from pathlib import Path
+          from catalog_builder.sync_miot import fetch_live_instances, parse_urn_parts, assign_shard
+          root = Path('.')
+          idx_path = root / 'catalog' / 'models_index.json'
+          idx = json.loads(idx_path.read_text(encoding='utf-8'))
+          live, err = fetch_live_instances()
+          assert not err, err
+          added = 0
+          for model, info in live.items():
+              urn = info['urn']
+              dt_name, _, ver = parse_urn_parts(urn)
+              if model not in idx:
+                  idx[model] = {
+                      'urn': urn,
+                      'dt': dt_name,
+                      'v': ver,
+                      'vendor': model.split('.', 1)[0] if '.' in model else 'unknown',
+                      'shard': assign_shard(dt_name),
+                  }
+                  added += 1
+          idx_path.write_text(json.dumps(idx, ensure_ascii=False, sort_keys=True) + '\n', encoding='utf-8')
+          print('Synced live instances:', len(live), 'added:', added)
+          "
+      - name: Recompile UHCB & 256 O(1) shards if changed
+        run: |
+          if [ -n "$(git status --porcelain catalog/models_index.json)" ]; then
+            python3 -m catalog_builder.compile_index
+            python3 -m catalog_builder.validate
+          fi
+      - name: Commit & push catalog updates
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog/models_index.json dist/v1/
+            git commit -m "chore(sync): daily miot-spec.org incremental update"
+            git push
+          fi

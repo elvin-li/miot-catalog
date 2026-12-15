@@ -1,0 +1,521 @@
+{
+  "shard_id": "10_sensors_safety",
+  "device_types": {
+    "gas-sensor": {
+      "device_type": "gas-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 9,
+      "top_vendors": [
+        "bkxh",
+        "lumi",
+        "mingpu",
+        "mirsz",
+        "rttrp",
+        "yuemee"
+      ],
+      "sample_models": [
+        "bkxh.sensor_gas.s2",
+        "lumi.sensor_gas.acn02",
+        "lumi.sensor_gas.mcn02",
+        "lumi.sensor_natgas.v1",
+        "mingpu.sensor_gas.det1",
+        "mirsz.sensor_gas.ga500",
+        "rttrp.sensor_gas.jy500",
+        "yuemee.sensor_gas.0605",
+        "yuemee.sensor_gas.56712"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:gas-sensor:0000A022:bkxh-s2:1",
+        "urn:miot-spec-v2:device:gas-sensor:0000A022:lumi-acn02:1",
+        "urn:miot-spec-v2:device:gas-sensor:0000A022:lumi-mcn02:1"
+      ],
+      "sample_customizes": {
+        "lumi.sensor_gas.mcn02": {
+          "chunk_properties": 1,
+          "exclude_miot_services": [
+            "gas_sensor_control"
+          ],
+          "sensor_properties": [
+            "status"
+          ]
+        },
+        "yuemee.sensor_gas.56712": {
+          "chunk_coordinators": [
+            {
+              "interval": 21,
+              "props": [
+                "status"
+              ]
+            },
+            {
+              "interval": 120,
+              "props": [
+                "updown"
+              ]
+            },
+            {
+              "interval": 300,
+              "props": [
+                "read_log_data"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "ir-remote-control": {
+      "device_type": "ir-remote-control",
+      "shard": "10_sensors_safety",
+      "model_count": 1,
+      "top_vendors": [
+        "bymiot"
+      ],
+      "sample_models": [
+        "bymiot.ir.wlv1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:ir-remote-control:0000A025:bymiot-wlv1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "magnet-sensor": {
+      "device_type": "magnet-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 30,
+      "top_vendors": [
+        "bkxh",
+        "bright",
+        "btzn",
+        "bull",
+        "bymiot",
+        "cgllc",
+        "dctrls",
+        "ghome",
+        "giot",
+        "isa",
+        "line",
+        "linp",
+        "lumi",
+        "mirsz",
+        "shuse"
+      ],
+      "sample_models": [
+        "bkxh.magnet.yf01",
+        "bright.magnet.gate",
+        "btzn.magnet.v1",
+        "bull.magnet.pid068",
+        "bull.magnet.yf01",
+        "bymiot.magnet.wlv2",
+        "bymiot.magnet.wlv3",
+        "cgllc.magnet.hodor",
+        "dctrls.magnet.window",
+        "ghome.magnet.sf007"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:magnet-sensor:0000A016:bkxh-yf01:1",
+        "urn:miot-spec-v2:device:magnet-sensor:0000A016:bright-gate:1",
+        "urn:miot-spec-v2:device:magnet-sensor:0000A016:btzn-v1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "motion-sensor": {
+      "device_type": "motion-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 20,
+      "top_vendors": [
+        "ainice",
+        "bymiot",
+        "cgllc",
+        "line",
+        "linp",
+        "lumi",
+        "mipin",
+        "mirsz",
+        "shuse",
+        "xiaomi",
+        "yeelink"
+      ],
+      "sample_models": [
+        "ainice.motion.bt",
+        "bymiot.motion.wlv2",
+        "cgllc.motion.cgpr1",
+        "line.motion.ftr1",
+        "line.motion.tr1",
+        "linp.motion.h1",
+        "linp.motion.hs1bb1",
+        "linp.motion.hs1bb2",
+        "lumi.motion.acn001",
+        "lumi.motion.bmgl01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:motion-sensor:0000A014:ainice-bt:2",
+        "urn:miot-spec-v2:device:motion-sensor:0000A014:bymiot-wlv2:1",
+        "urn:miot-spec-v2:device:motion-sensor:0000A014:cgllc-cgpr1:1"
+      ],
+      "sample_customizes": {
+        "ainice.motion.bt": {
+          "binary_sensor_properties": [
+            "online_status",
+            "ble_near",
+            "bt_status"
+          ],
+          "interval_seconds": 5,
+          "miot_type": "urn:miot-spec-v2:device:motion-sensor:0000A014:ainice-bt:2",
+          "number_properties": [
+            "offline_timeout",
+            "motion_timeout",
+            "online_level",
+            "offline_level",
+            "online_duration",
+            "offline_duration",
+            "ble_in_threshold",
+            "ble_out_threshold",
+            "ble_far_timeout"
+          ],
+          "select_properties": [
+            "bt_level"
+          ],
+          "sensor_properties": [
+            "motion_state"
+          ],
+          "state_property": "motion_sensor.motion_status",
+          "switch_properties": [
+            "gesture_enabled",
+            "gesture_switch"
+          ]
+        },
+        "cgllc.motion.cgpr1": {
+          "sensor_properties": [
+            "illumination",
+            "no_motion_duration"
+          ]
+        },
+        "lumi.motion.bmgl01": {
+          "binary_sensor_attributes": [
+            "light_strong"
+          ],
+          "sensor_attributes": [
+            "trigger_at"
+          ],
+          "use_ble_object": true
+        }
+      }
+    },
+    "occupancy-sensor": {
+      "device_type": "occupancy-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 59,
+      "top_vendors": [
+        "090615",
+        "ainice",
+        "bogin8",
+        "brains",
+        "bull",
+        "bymiot",
+        "cdn",
+        "dnake",
+        "ed01",
+        "gaosd",
+        "giot",
+        "googo",
+        "grom",
+        "hly",
+        "izq"
+      ],
+      "sample_models": [
+        "090615.sensor_occupy.mw",
+        "090615.sensor_occupy.xw",
+        "ainice.sensor_occupy.3b",
+        "ainice.sensor_occupy.bt",
+        "ainice.sensor_occupy.rd",
+        "bogin8.sensor_occupy.bj",
+        "brains.sensor_occupy.r4",
+        "bull.sensor_occupy.t1w1",
+        "bull.sensor_occupy.yf02",
+        "bymiot.sensor_occupy.gl"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:occupancy-sensor:0000A0BF:090615-mw:1:0000C824",
+        "urn:miot-spec-v2:device:occupancy-sensor:0000A0BF:090615-xw:1:0000C824",
+        "urn:miot-spec-v2:device:occupancy-sensor:0000A0BF:ainice-3b:2"
+      ],
+      "sample_customizes": {
+        "ainice.sensor_occupy.3b": {
+          "binary_sensor_properties": [
+            "current_occupied",
+            "a_occupied",
+            "b_occupied",
+            "c_occupied",
+            "d_occupied",
+            "e_occupied"
+          ],
+          "button_actions": [
+            "reboot"
+          ],
+          "chunk_coordinators": [
+            {
+              "interval": 3,
+              "props": [
+                "current_occupied",
+                "a_occupied",
+                "b_occupied",
+                "c_occupied",
+                "d_occupied",
+                "e_occupied"
+              ]
+            },
+            {
+              "interval": 5,
+              "props": [
+                "total_occupied",
+                "illumination"
+              ]
+            }
+          ],
+          "exclude_miot_properties": [
+            "zone_param",
+            "target_param",
+            "duration_param",
+            "time_param",
+            "map_read",
+            "map_write",
+            "radar_duration"
+          ],
+          "interval_seconds": 90,
+          "parallel_updates": 1,
+          "select_actions": [
+            "reset_target"
+          ],
+          "select_properties": [
+            "map_index",
+            "traction"
+          ],
+          "sensor_properties": [
+            "total_occupied",
+            "illumination"
+          ],
+          "state_property": "occupancy_sensor.current_occupied",
+          "switch_properties": [
+            "radar_switch",
+            "count_switch"
+          ]
+        },
+        "ainice.sensor_occupy.bt": {
+          "chunk_coordinators": [
+            {
+              "interval": 10,
+              "props": [
+                "online_status"
+              ]
+            }
+          ],
+          "parallel_updates": 1,
+          "scanner_properties": [
+            "online_status"
+          ],
+          "select_actions": [
+            "send_magic_package"
+          ],
+          "select_properties": [
+            "bt_power_level"
+          ],
+          "switch_properties": [
+            "indicator_switch",
+            "bt_pair_switch"
+          ]
+        },
+        "izq.sensor_occupy.24": {
+          "interval_seconds": 15,
+          "number_properties": [
+            "no_one_determine_time",
+            "detect_range",
+            "enterin_confirm_time"
+          ],
+          "sensor_properties": [
+            "occupancy_status",
+            "illumination",
+            "distance",
+            "has_someone_duration",
+            "no_one_duration"
+          ],
+          "switch_properties": [
+            "led_enable"
+          ]
+        },
+        "izq.sensor_occupy.solo": {
+          "button_actions": [
+            "led_toggle",
+            "find_device",
+            "reset_occupy_state"
+          ],
+          "chunk_coordinators": [
+            {
+              "interval": 3,
+              "props": [
+                "occupancy_status",
+                "illumination"
+              ]
+            }
+          ],
+          "number_properties": [
+            "bio_sensitive"
+          ],
+          "sensor_properties": [
+            "occupancy_status",
+            "illumination"
+          ],
+          "switch_properties": [
+            "shadow_tracking"
+          ]
+        },
+        "izq.sensor_occupy.trio": {
+          "button_actions": [
+            "led_toggle",
+            "find_device",
+            "reset_occupy_state"
+          ],
+          "chunk_coordinators": [
+            {
+              "interval": 3,
+              "props": [
+                "occupancy_status",
+                "illumination"
+              ]
+            }
+          ],
+          "number_properties": [
+            "bio_sensitive"
+          ],
+          "sensor_properties": [
+            "occupancy_status",
+            "illumination"
+          ],
+          "switch_properties": [
+            "shadow_tracking"
+          ]
+        }
+      }
+    },
+    "remote-control": {
+      "device_type": "remote-control",
+      "shard": "10_sensors_safety",
+      "model_count": 192,
+      "top_vendors": [
+        "090615",
+        "3399xx",
+        "704719",
+        "ailol",
+        "al425",
+        "alight",
+        "belede",
+        "bjkcz",
+        "boerg",
+        "bull",
+        "bymiot",
+        "cddz",
+        "cdn",
+        "chuangmi",
+        "cxw"
+      ],
+      "sample_models": [
+        "090615.remote.akswr1",
+        "090615.remote.akswr2",
+        "090615.remote.akswr3",
+        "090615.remote.btsw1",
+        "090615.remote.desksw",
+        "090615.remote.hydesk",
+        "090615.remote.mlsw0a",
+        "090615.remote.ptxf14",
+        "090615.remote.ptxsd1",
+        "090615.remote.x1swd"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:remote-control:0000A021:090615-akswr1:1",
+        "urn:miot-spec-v2:device:remote-control:0000A021:090615-akswr2:1",
+        "urn:miot-spec-v2:device:remote-control:0000A021:090615-akswr3:1"
+      ],
+      "sample_customizes": {}
+    },
+    "smoke-sensor": {
+      "device_type": "smoke-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 7,
+      "top_vendors": [
+        "bkxh",
+        "lumi",
+        "mirsz",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "bkxh.sensor_smoke.s1",
+        "lumi.sensor_smoke.acn01",
+        "lumi.sensor_smoke.acn03",
+        "lumi.sensor_smoke.mcn02",
+        "lumi.sensor_smoke.v1",
+        "mirsz.sensor_smoke.s500",
+        "xiaomi.sensor_smoke.yg2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:smoke-sensor:0000A023:bkxh-s1:1:0000D020",
+        "urn:miot-spec-v2:device:smoke-sensor:0000A023:lumi-acn01:1",
+        "urn:miot-spec-v2:device:smoke-sensor:0000A023:lumi-acn03:1"
+      ],
+      "sample_customizes": {}
+    },
+    "submersion-sensor": {
+      "device_type": "submersion-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 19,
+      "top_vendors": [
+        "bkxh",
+        "evecca",
+        "iotpfk",
+        "line",
+        "linp",
+        "lumi",
+        "mirsz",
+        "shuse",
+        "sixwgh",
+        "uimeen",
+        "xiaomi",
+        "yutai",
+        "zhiee"
+      ],
+      "sample_models": [
+        "bkxh.flood.yf02",
+        "evecca.flood.rs001",
+        "iotpfk.flood.001",
+        "line.flood.ftw1",
+        "line.flood.tw1",
+        "linp.flood.rs1bb",
+        "lumi.flood.acn001",
+        "lumi.flood.bmcn01",
+        "lumi.sensor_wleak.aq1",
+        "mirsz.flood.wa500"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:submersion-sensor:0000A024:bkxh-yf02:1:0000D017",
+        "urn:miot-spec-v2:device:submersion-sensor:0000A024:evecca-rs001:1",
+        "urn:miot-spec-v2:device:submersion-sensor:0000A024:iotpfk-001:1:0000D017"
+      ],
+      "sample_customizes": {}
+    },
+    "vibration-sensor": {
+      "device_type": "vibration-sensor",
+      "shard": "10_sensors_safety",
+      "model_count": 2,
+      "top_vendors": [
+        "lumi"
+      ],
+      "sample_models": [
+        "lumi.vibration.agl01",
+        "lumi.vibration.aq1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:vibration-sensor:0000A09B:lumi-agl01:1",
+        "urn:miot-spec-v2:device:vibration-sensor:0000A09B:lumi-aq1:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

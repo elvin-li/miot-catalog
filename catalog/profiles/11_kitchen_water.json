@@ -1,0 +1,1767 @@
+{
+  "shard_id": "11_kitchen_water",
+  "device_types": {
+    "electric-steamer": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "status": "On (status in [3,4,6] -> true; write true -> start-cook, write false -> cancel-cooking)",
+          "target-temperature": "TargetTemperature (optional TemperatureSensor/Thermostat subservice, 40..100 C)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "recipe-id",
+          "recipe-sync",
+          "reservation-left-time",
+          "keep-warm-left-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 40,
+            "max": 100,
+            "step": 5,
+            "unit": "celsius"
+          },
+          "target-time": {
+            "min": 0,
+            "max": 840,
+            "step": 1,
+            "unit": "minutes"
+          },
+          "keep-warm-time": {
+            "min": 0,
+            "max": 480,
+            "step": 1,
+            "unit": "minutes"
+          }
+        },
+        "siri_short_alias_zh": "电蒸锅",
+        "siri_short_alias_en": "Electric Steamer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.MULTICOOKER",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "自选",
+          "蒸",
+          "炖",
+          "酸奶",
+          "保温"
+        ],
+        "mode_synonyms_en": [
+          "Optional",
+          "Steam",
+          "Stew",
+          "Yogurt",
+          "Keep Warm"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "recipe-id",
+          "recipe-sync",
+          "keep-warm-left-time"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "recipe-id": "config",
+          "recipe-sync": "config",
+          "auto-keep-warm": "config"
+        },
+        "translation_key": "electric_steamer",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电蒸锅",
+          "米家智能电蒸锅",
+          "蒸锅"
+        ],
+        "aliases_en": [
+          "electric steamer",
+          "steamer"
+        ],
+        "quick_intents": [
+          "开始蒸煮",
+          "暂停电蒸锅",
+          "取消烹饪",
+          "切换炖煮模式",
+          "查询剩余时间"
+        ],
+        "confirm_required_actions": [
+          "start-cook",
+          "start-recipe-cook"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.esteamer.mes01": {
+          "button_actions": [
+            "start_cook",
+            "pause",
+            "cancel_cooking",
+            "resume_cook"
+          ],
+          "notes": "Action start-recipe-cook takes [target-temperature, target-time, recipe-id, reservation-left-time, keep-warm-time, auto-keep-warm]; emits low-water-level event."
+        }
+      }
+    },
+    "ice-maker": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "syn.ice-switch": "On",
+          "status": "InUse (2=Making -> true)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "ice-maker-order",
+          "ice-maker-order-switch",
+          "onekey-clean",
+          "ice-size",
+          "auto-water"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "ice-maker-order": {
+            "min": 1,
+            "max": 1439,
+            "step": 1,
+            "unit": "minutes"
+          },
+          "ice-size": {
+            "min": 0,
+            "max": 16,
+            "step": 1,
+            "write_only": true
+          }
+        },
+        "siri_short_alias_zh": "制冰机",
+        "siri_short_alias_en": "Ice Maker"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.FREEZER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "待机",
+          "制冰",
+          "清洗",
+          "紫外线杀菌",
+          "自动上水"
+        ],
+        "mode_synonyms_en": [
+          "Standby",
+          "Ice Making",
+          "Washing",
+          "UV Sterilize",
+          "Auto Water"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "ice-maker-order"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "uv": "config",
+          "auto-water": "config",
+          "ice-size": "config",
+          "ice-maker-order": "config",
+          "ice-maker-order-switch": "config"
+        },
+        "translation_key": "ice_maker",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "syn.onekey-clean",
+            "syn.ice-size"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "制冰机",
+          "自动制冰机"
+        ],
+        "aliases_en": [
+          "ice maker",
+          "ice machine"
+        ],
+        "quick_intents": [
+          "打开制冰机",
+          "关闭制冰机",
+          "开启紫外线杀菌",
+          "一键清洗制冰机",
+          "查询是否冰满"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "induction-cooker": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "status": "On (1=Ruing/2=Timing/3=CookAppoint -> true; write true -> start-cook, write false -> cancel-cooking)",
+          "custom.temperature": "CurrentTemperature (aux TemperatureSensor subservice, 0..255 C)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "error-code",
+          "buzzer-mark",
+          "finish-push",
+          "phase",
+          "step-flag",
+          "version",
+          "cook-data",
+          "charge-data",
+          "user-id",
+          "information",
+          "error-recorded-index",
+          "error-recorded-data",
+          "selfcheck-value",
+          "selfcheck-cmd"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "unit": "celsius"
+          },
+          "fire-gears": {
+            "min": 0,
+            "max": 99,
+            "step": 1
+          },
+          "heat_level": {
+            "min": 1,
+            "max": 99,
+            "step": 1
+          }
+        },
+        "siri_short_alias_zh": "电磁炉",
+        "siri_short_alias_en": "Induction Cooker"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.COOKTOP",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "火锅",
+          "蒸煮",
+          "慢炖",
+          "炒菜",
+          "煎炸"
+        ],
+        "mode_synonyms_en": [
+          "Hotpot",
+          "Steam Boil",
+          "Simmer",
+          "Stir Fry",
+          "Deep Fry"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "error-code",
+          "phase",
+          "step-flag",
+          "version",
+          "buzzer-mark",
+          "finish-push"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "error-code": "diagnostic",
+          "buzzer-mark": "config",
+          "finish-push": "config",
+          "voice-state": "config",
+          "online-voice-state": "config",
+          "version": "diagnostic"
+        },
+        "translation_key": "induction_cooker",
+        "matter_device_type_hex": "0x0078",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "induction-cooker.cook-mode",
+            "custom.cook-data",
+            "custom.charge-data",
+            "custom.user-id",
+            "custom.information",
+            "custom.bell",
+            "custom.recipe-name",
+            "custom.menu-order",
+            "custom.menu-id",
+            "custom.step-total-time",
+            "custom.error-recorded-index",
+            "custom.error-recorded-data",
+            "custom.selfcheck-value",
+            "custom.selfcheck-cmd"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电磁炉",
+          "米家电磁炉",
+          "电磁灶"
+        ],
+        "aliases_en": [
+          "induction cooker",
+          "cooktop",
+          "induction stove"
+        ],
+        "quick_intents": [
+          "打开电磁炉",
+          "关闭电磁炉",
+          "暂停烹饪",
+          "电磁炉调成火锅模式",
+          "电磁炉调大火力"
+        ],
+        "confirm_required_actions": [
+          "start-cook",
+          "start-cooking",
+          "set-fire",
+          "set-temperature"
+        ]
+      },
+      "model_overrides": {
+        "chunmi.ihcooker.v2": {
+          "select_actions": [
+            "start_cook"
+          ],
+          "number_properties": [
+            "heat_level"
+          ],
+          "switch_properties": [
+            "induction_cooker.on",
+            "buzzer_mark"
+          ],
+          "button_actions": [
+            "cancel_cooking",
+            "pause"
+          ]
+        },
+        "chunmi.ihcooker.v1": {
+          "protocol": "miio2miot",
+          "notes": "Legacy miio-translated model; cook-mode is action-only input and cannot be polled."
+        },
+        "chunmi.ihcooker.chefnic": {
+          "protocol": "miio2miot",
+          "notes": "Legacy miio-translated model; cook-mode is action-only input and cannot be polled."
+        }
+      }
+    },
+    "juicer": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "status": "On (2=Busy/6=KeepWarm -> true; write true -> start-cook, write false -> cancel-cooking)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "tank_status",
+          "timeout_time",
+          "boiling_point",
+          "alarm",
+          "pot_lift_memory",
+          "auto_screen_on"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left-time": {
+            "min": 0,
+            "max": 65535,
+            "step": 1,
+            "unit": "seconds"
+          }
+        },
+        "siri_short_alias_zh": "破壁机",
+        "siri_short_alias_en": "Blender"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.BLENDER",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "豆浆",
+          "米糊",
+          "果汁",
+          "浓汤",
+          "奶昔",
+          "玉米汁"
+        ],
+        "mode_synonyms_en": [
+          "Soy Milk",
+          "Rice Paste",
+          "Juice",
+          "Soup",
+          "Milkshake",
+          "Corn Juice"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "tank_status",
+          "boiling_point",
+          "timeout_time",
+          "alarm"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "alarm": "config",
+          "auto_keep_warm": "config",
+          "pot_lift_memory": "config",
+          "auto_screen_on": "config",
+          "boiling_point": "diagnostic"
+        },
+        "translation_key": "juicer",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "juicer.cook-mode"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "破壁机",
+          "榨汁机",
+          "料理机",
+          "豆浆机"
+        ],
+        "aliases_en": [
+          "juicer",
+          "blender",
+          "soy milk maker"
+        ],
+        "quick_intents": [
+          "开始打豆浆",
+          "开始榨汁",
+          "暂停破壁机",
+          "取消破壁机工作",
+          "查询破壁机剩余时间"
+        ],
+        "confirm_required_actions": [
+          "start-cook"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.juicer.dems2": {
+          "select_properties": [
+            "cook_mode"
+          ],
+          "number_properties": [
+            "keep_warm_time",
+            "target_temperature",
+            "working_level",
+            "target_time"
+          ],
+          "button_actions": [
+            "start_cook",
+            "cancel_cooking",
+            "resume_cook",
+            "set_recipe",
+            "pause"
+          ]
+        },
+        "viomi.juicer.v1": {
+          "protocol": "miio2miot"
+        }
+      }
+    },
+    "kettle": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "kettle.on": "On",
+          "kettle.temperature": "CurrentTemperature (aux TemperatureSensor subservice, avoids Thermostat room-temp pollution)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "no_disturb",
+          "boiling_reminder",
+          "keep_warm_reminder",
+          "custom_knob_temp",
+          "lift_remember_temp"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 40,
+            "max": 100,
+            "step": 1,
+            "unit": "celsius",
+            "note": "Some third-party specs report narrower ranges (e.g. ghome-sf009 declares 16..32)"
+          },
+          "keep-warm-temperature": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "celsius"
+          }
+        },
+        "siri_short_alias_zh": "电水壶",
+        "siri_short_alias_en": "Kettle"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.KETTLE",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "烧水",
+          "自动",
+          "保温"
+        ],
+        "mode_synonyms_en": [
+          "Boil",
+          "Auto",
+          "Keep Warm"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "kettle_lifting",
+          "no_disturb",
+          "boiling_reminder",
+          "keep_warm_reminder"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "auto-keep-warm": "config",
+          "no_disturb": "config",
+          "custom_knob_temp": "config",
+          "lift_remember_temp": "config",
+          "boiling_reminder": "config",
+          "keep_warm_reminder": "config"
+        },
+        "translation_key": "kettle",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电水壶",
+          "恒温水壶",
+          "烧水壶",
+          "热水壶"
+        ],
+        "aliases_en": [
+          "kettle",
+          "smart kettle",
+          "water kettle"
+        ],
+        "quick_intents": [
+          "打开电水壶",
+          "关闭电水壶",
+          "把水烧到85度",
+          "开启自动保温",
+          "查询当前水温"
+        ],
+        "confirm_required_actions": [
+          "on",
+          "stop_work"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.kettle.v20": {
+          "binary_sensor_properties": [
+            "kettle_lifting"
+          ],
+          "button_actions": [
+            "stop_work"
+          ],
+          "number_properties": [
+            "target_temperature",
+            "keep_warm_temperature",
+            "keep_warm_time",
+            "target_mode"
+          ],
+          "switch_properties": [
+            "on",
+            "auto_keep_warm",
+            "no_disturb",
+            "custom_knob_temp",
+            "lift_remember_temp",
+            "boiling_reminder",
+            "keep_warm_reminder"
+          ]
+        },
+        "yunmi.kettle.r3": {
+          "spec_patch": {
+            "p:3.1": {
+              "unit": "ppm"
+            }
+          },
+          "notes": "Instant-heating water bar categorized under kettle; patch adds ppm unit to TDS property."
+        }
+      }
+    },
+    "microwave-oven": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "status": "On (2=Running/4=AppointRunning -> true; write true -> start-cook, write false -> cancel-cooking)",
+          "custom.lock-status": "LockPhysicalControls",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "cross-zero-timeout",
+          "pause-timeout",
+          "sequence",
+          "menu-id",
+          "cook-data",
+          "user-id",
+          "information",
+          "setting-data"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left-time": {
+            "min": 0,
+            "max": 6039,
+            "step": 1,
+            "unit": "seconds"
+          },
+          "weight": {
+            "min": 0,
+            "max": 3000,
+            "step": 1,
+            "unit": "g"
+          }
+        },
+        "siri_short_alias_zh": "微波炉",
+        "siri_short_alias_en": "Microwave Oven"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.MICROWAVE",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "快热",
+          "高火",
+          "中高火",
+          "中火",
+          "中低火",
+          "低火",
+          "解冻"
+        ],
+        "mode_synonyms_en": [
+          "Quick Heat",
+          "High",
+          "Medium High",
+          "Medium",
+          "Medium Low",
+          "Low",
+          "Defrost"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "cross-zero-timeout",
+          "pause-timeout",
+          "sequence",
+          "phase"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "lock-status": "config",
+          "cross-zero-timeout": "diagnostic",
+          "pause-timeout": "diagnostic"
+        },
+        "translation_key": "microwave_oven",
+        "matter_device_type_hex": "0x0079",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "microwave-oven.cook-mode",
+            "custom.cook-data",
+            "custom.user-id",
+            "custom.information",
+            "custom.bell",
+            "custom.delete-seq",
+            "custom.setting-data"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "微波炉",
+          "米家微波炉"
+        ],
+        "aliases_en": [
+          "microwave",
+          "microwave oven"
+        ],
+        "quick_intents": [
+          "启动微波炉快热",
+          "暂停微波炉",
+          "取消微波炉加热",
+          "查询微波炉剩余时间"
+        ],
+        "confirm_required_actions": [
+          "start-cook",
+          "cooking-start"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "oven": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "status": "On (2=Busy -> true; write true -> start-cook, write false -> cancel-cooking)",
+          "oven.temperature": "CurrentTemperature (aux TemperatureSensor subservice)",
+          "light.on": "On (aux Lightbulb subservice for cavity light)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "working-time",
+          "timeout_time",
+          "cook_step",
+          "water_box_status"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 30,
+            "max": 250,
+            "step": 1,
+            "unit": "celsius"
+          },
+          "left-time": {
+            "min": 0,
+            "max": 1440,
+            "step": 1,
+            "unit": "minutes"
+          }
+        },
+        "siri_short_alias_zh": "烤箱",
+        "siri_short_alias_en": "Oven"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.OVEN",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "烘烤",
+          "空气炸",
+          "解冻",
+          "蒸烤",
+          "高温自清洁"
+        ],
+        "mode_synonyms_en": [
+          "Bake",
+          "Air Fry",
+          "Defrost",
+          "Steam Bake",
+          "Cavity Sterilize"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "working-time",
+          "timeout_time",
+          "cook_step"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "restart": "config",
+          "furnace_light_mode": "config"
+        },
+        "translation_key": "oven",
+        "matter_device_type_hex": "0x007B",
+        "poll_hint": {
+          "recommended_interval_s": 20,
+          "unreadable_props": [
+            "oven.cook-mode"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "烤箱",
+          "电烤箱",
+          "蒸烤箱",
+          "微烤一体机"
+        ],
+        "aliases_en": [
+          "oven",
+          "smart oven",
+          "steam oven"
+        ],
+        "quick_intents": [
+          "打开烤箱",
+          "暂停烤箱",
+          "关闭烤箱",
+          "打开烤箱炉灯",
+          "查询烤箱温度和剩余时间"
+        ],
+        "confirm_required_actions": [
+          "start-cook",
+          "start_cooke"
+        ]
+      },
+      "model_overrides": {
+        "chunmi.oven.s1": {
+          "button_actions": [
+            "start_cooke",
+            "cancel_cooking",
+            "pause"
+          ],
+          "notes": "Upstream customizes spell start action as start_cooke; exposes target_temperature and cook_mode."
+        },
+        "xiaomi.oven.cm30l": {
+          "select_actions": [
+            "start_cook"
+          ],
+          "select_properties": [
+            "furnace_light_mode"
+          ],
+          "sensor_properties": [
+            "status",
+            "fault",
+            "left_time",
+            "working_time",
+            "temperature",
+            "timeout_time",
+            "cook_step",
+            "door_state",
+            "water_box_status"
+          ]
+        },
+        "chunmi.microwave.n23l01": {
+          "protocol": "miio2miot",
+          "button_actions": [
+            "pause"
+          ]
+        },
+        "viomi.oven.so1": {
+          "protocol": "miio2miot"
+        }
+      }
+    },
+    "pet-drinking-fountain": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "pet-drinking-fountain.on": "On",
+          "filter.filter-life-level": "FilterLifeLevel (aux FilterMaintenance subservice, %)",
+          "water_shortage_status": "StatusFault / LeakSensor-inverted water alert",
+          "battery_level": "BatteryLevel (aux BatteryService on battery-capable models)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "physical_controls_locked",
+          "no_disturb",
+          "event_time",
+          "event_mode",
+          "event_water",
+          "event_timezone",
+          "factory_mode_switch"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "water-regulation": {
+            "min": 1,
+            "max": 3,
+            "step": 1
+          },
+          "filter-left-time": {
+            "min": 0,
+            "max": 30,
+            "step": 1,
+            "unit": "days"
+          }
+        },
+        "siri_short_alias_zh": "宠物饮水机",
+        "siri_short_alias_en": "Pet Fountain"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.PETFEEDER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "普通模式",
+          "智能模式",
+          "持续出水",
+          "间歇出水"
+        ],
+        "mode_synonyms_en": [
+          "Normal",
+          "Smart",
+          "Continuous",
+          "Intermittent"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "event_time",
+          "event_mode",
+          "event_water",
+          "event_timezone",
+          "factory_mode_switch",
+          "usb_insert_state"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "filter-left-time": "diagnostic",
+          "battery_level": "diagnostic",
+          "charging_state": "diagnostic",
+          "low_battery": "diagnostic",
+          "no_disturb": "config",
+          "physical_controls_locked": "config",
+          "out_water_interval": "config"
+        },
+        "translation_key": "pet_drinking_fountain",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "water.rest-water",
+            "factory_mode_switch"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "宠物饮水机",
+          "猫饮水机",
+          "智能饮水机"
+        ],
+        "aliases_en": [
+          "pet drinking fountain",
+          "pet waterer",
+          "cat water fountain"
+        ],
+        "quick_intents": [
+          "打开宠物饮水机",
+          "关闭宠物饮水机",
+          "宠物饮水机切换智能模式",
+          "宠物饮水机缺水了吗",
+          "查询滤芯剩余寿命"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "xiaomi.pet_waterer.70m2": {
+          "chunk_coordinators": [
+            {
+              "interval": 15,
+              "props": [
+                "status",
+                "water_shortage_status",
+                "pump_block",
+                "fault"
+              ]
+            },
+            {
+              "interval": 30,
+              "props": [
+                "battery_level",
+                "charging_state",
+                "low_battery",
+                "usb_insert_state"
+              ]
+            },
+            {
+              "interval": 60,
+              "props": [
+                "mode",
+                "out_water_interval",
+                "no_disturb",
+                "physical_controls_locked",
+                "time_period_start",
+                "time_period_end"
+              ]
+            },
+            {
+              "interval": 300,
+              "props": [
+                "filter_life_level",
+                "filter_left_time"
+              ]
+            }
+          ],
+          "exclude_miot_properties": [
+            "event_time",
+            "event_mode",
+            "event_water",
+            "event_timezone",
+            "factory_mode_switch"
+          ]
+        },
+        "xiaomi.pet_waterer.iv02": {
+          "exclude_miot_properties": [
+            "time_period_start",
+            "time_period_end",
+            "event_timezone"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "low_battery",
+            "pump_block"
+          ]
+        },
+        "mmgg.pet_waterer.s1": {
+          "binary_sensor_properties": [
+            "no_water_flag",
+            "pump_block_flag",
+            "lid_up_flag"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "reset_clean_time"
+          ]
+        },
+        "mmgg.pet_waterer.s4": {
+          "binary_sensor_properties": [
+            "no_water_flag",
+            "pump_block_flag"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "reset_clean_time"
+          ]
+        },
+        "mmgg.pet_waterer.wi11": {
+          "binary_sensor_properties": [
+            "no_water_flag",
+            "pump_block_flag",
+            "lid_up_flag"
+          ],
+          "button_actions": [
+            "reset_filter_life",
+            "reset_clean_time"
+          ]
+        }
+      }
+    },
+    "pressure-cooker": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "status": "On (2=Busy/3=KeepWarm/4=Delay -> true; write true -> start-cook, write false -> cancel-cooking)",
+          "cover-state": "ContactSensorState (aux ContactSensor for lid lock state)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "error-code",
+          "finish-push",
+          "akw-flg",
+          "menu-id",
+          "menu-type",
+          "cook-data",
+          "action-out-string",
+          "press-status"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left-time": {
+            "min": 0,
+            "max": 1440,
+            "step": 1,
+            "unit": "minutes"
+          },
+          "cook-time": {
+            "min": 0,
+            "max": 1440,
+            "step": 1,
+            "unit": "minutes"
+          }
+        },
+        "siri_short_alias_zh": "电压力锅",
+        "siri_short_alias_en": "Pressure Cooker"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.PRESSURECOOKER",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "煮饭",
+          "杂粮粥",
+          "牛羊肉",
+          "鸡鸭肉",
+          "豆类",
+          "蹄筋",
+          "煲汤",
+          "保温"
+        ],
+        "mode_synonyms_en": [
+          "Rice",
+          "Multigrain Porridge",
+          "Red Meat",
+          "Poultry",
+          "Beans",
+          "Tendons",
+          "Soup",
+          "Keep Warm"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "error-code",
+          "akw-flg",
+          "finish-push",
+          "menu-type",
+          "press-status"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "error-code": "diagnostic",
+          "finish-push": "config",
+          "press-status": "diagnostic",
+          "cover-state": "diagnostic"
+        },
+        "translation_key": "pressure_cooker",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "pressure-cooker.cook-mode",
+            "custom.cook-data",
+            "custom.action-out-string"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电压力锅",
+          "高压锅",
+          "压力锅"
+        ],
+        "aliases_en": [
+          "pressure cooker",
+          "smart pressure cooker"
+        ],
+        "quick_intents": [
+          "用电压力锅煲汤",
+          "取消电压力锅烹饪",
+          "查询电压力锅剩余时间",
+          "查询压力锅压力状态"
+        ],
+        "confirm_required_actions": [
+          "start-cook",
+          "cooking-start"
+        ]
+      },
+      "model_overrides": {
+        "chunmi.pre_cooker.mini1": {
+          "binary_sensor_properties": [
+            "cover_state",
+            "cook_finish_flag"
+          ],
+          "select_actions": [
+            "start_cook"
+          ],
+          "button_actions": [
+            "cancel_cooking"
+          ]
+        }
+      }
+    },
+    "water-dispenser": {
+      "homekit": {
+        "primary_service": "Valve",
+        "characteristics_map": {
+          "status": "Active & InUse (2=Busy -> InUse=1)",
+          "temperature": "CurrentTemperature (aux TemperatureSensor subservice, 0..100 C)",
+          "physical-controls-locked": "LockPhysicalControls",
+          "filter.filter-life-level": "FilterLifeLevel (aux FilterMaintenance subservice, %)",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "physical-controls-locked",
+          "oled-close-time",
+          "buzz-state",
+          "buzz-ctrl",
+          "mute-mode",
+          "power-version",
+          "in-temp-string",
+          "out-temp-string",
+          "event-out-string",
+          "in-temp-int"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 40,
+            "max": 100,
+            "step": 1,
+            "unit": "celsius"
+          },
+          "boil-point": {
+            "min": 85,
+            "max": 100,
+            "step": 1,
+            "unit": "celsius"
+          }
+        },
+        "siri_short_alias_zh": "饮水机",
+        "siri_short_alias_en": "Water Dispenser"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DISPENSER",
+        "traits": [
+          "action.devices.traits.Dispense",
+          "action.devices.traits.TemperatureControl",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "常温",
+          "温水",
+          "泡奶",
+          "泡茶",
+          "开水",
+          "清洗"
+        ],
+        "mode_synonyms_en": [
+          "Ambient",
+          "Warm",
+          "Milk",
+          "Tea",
+          "Boiling",
+          "Clean"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "power-version",
+          "oled-close-time",
+          "buzz-state",
+          "in-temp-string",
+          "out-temp-string"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "physical-controls-locked": "config",
+          "filter-life-level": "diagnostic",
+          "filter-used-time": "diagnostic",
+          "filter-used-flow": "diagnostic",
+          "filter-left-flow": "diagnostic",
+          "boil-point": "config",
+          "oled-close-time": "config",
+          "buzz-state": "config",
+          "power-version": "diagnostic"
+        },
+        "translation_key": "water_dispenser",
+        "matter_device_type_hex": "0x0042",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "custom.in-temp-string",
+            "custom.out-temp-string",
+            "custom.event-out-string",
+            "custom.in-temp-int"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "饮水机",
+          "净饮机",
+          "即热饮水机",
+          "管线机"
+        ],
+        "aliases_en": [
+          "water dispenser",
+          "hot water dispenser"
+        ],
+        "quick_intents": [
+          "饮水机水温调到55度",
+          "打开饮水机紫外线杀菌",
+          "查询饮水机出水TDS",
+          "查询滤芯寿命",
+          "关闭童锁"
+        ],
+        "confirm_required_actions": [
+          "target-temperature"
+        ]
+      },
+      "model_overrides": {
+        "era.ysj.b65": {
+          "number_properties": [
+            "out_water_volume",
+            "feidian"
+          ],
+          "select_properties": [
+            "mode",
+            "filter_reset"
+          ],
+          "sensor_properties": [
+            "status",
+            "current_water",
+            "filter_life_level"
+          ]
+        },
+        "xiaomi.ysj.v2": {
+          "binary_sensor_properties": [
+            "whether_have_water"
+          ],
+          "switch_properties": [
+            "icing",
+            "child_lock",
+            "drink_remind",
+            "switch_button",
+            "buzzer_enable"
+          ],
+          "select_properties": [
+            "mode",
+            "rinse_status"
+          ]
+        },
+        "yunmi.plmachine.mg2": {
+          "protocol": "miio2miot"
+        }
+      }
+    },
+    "water-heater": {
+      "homekit": {
+        "primary_service": "Thermostat",
+        "characteristics_map": {
+          "water-heater.on": "TargetHeatingCoolingState (false -> OFF(0), true -> HEAT(1))",
+          "water-heater.temperature": "CurrentTemperature",
+          "water-heater.target-temperature": "TargetTemperature (35..75 C)",
+          "physical-controls-locked": "LockPhysicalControls",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "physical-controls-locked",
+          "sterilize-cycle",
+          "sterilize-time",
+          "sterilize-temp",
+          "vacation-start-date",
+          "vacation-end-date",
+          "water_pump_volt",
+          "anti_icing_status"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target-temperature": {
+            "min": 35,
+            "max": 75,
+            "step": 0.5,
+            "unit": "celsius",
+            "note": "Gas heaters typically 35..65 C; electric storage heaters 35..75 C or 80 C"
+          }
+        },
+        "siri_short_alias_zh": "热水器",
+        "siri_short_alias_en": "Water Heater"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.WATERHEATER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.TemperatureSetting",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "标准模式",
+          "节能模式",
+          "快速加热",
+          "电加热",
+          "零冷水",
+          "舒适浴"
+        ],
+        "mode_synonyms_en": [
+          "Standard",
+          "Eco",
+          "Quick Heat",
+          "Electric Heating",
+          "Recirculation",
+          "Comfort"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "water_pump_volt",
+          "anti_icing_status",
+          "temperature_tips",
+          "input_water_temp"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "water_heater",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "physical-controls-locked": "config",
+          "sterilize-cycle": "config",
+          "sterilize-temp": "config",
+          "vacation-on": "config",
+          "water_pump_volt": "diagnostic",
+          "anti_icing_status": "diagnostic"
+        },
+        "translation_key": "water_heater",
+        "matter_device_type_hex": "0x050F",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "热水器",
+          "电热水器",
+          "燃气热水器",
+          "零冷水热水器"
+        ],
+        "aliases_en": [
+          "water heater",
+          "boiler",
+          "hot water heater"
+        ],
+        "quick_intents": [
+          "打开热水器",
+          "关闭热水器",
+          "热水器温度调到42度",
+          "开启零冷水预热",
+          "查询热水器当前水温"
+        ],
+        "confirm_required_actions": [
+          "on",
+          "target-temperature"
+        ]
+      },
+      "model_overrides": {
+        "viomi.waterheater.e1": {
+          "protocol": "miio2miot",
+          "unreadable_properties": true,
+          "notes": "Bulk get_properties fails on this model; disable multi-prop polling."
+        },
+        "viomi.waterheater.m1": {
+          "spec_patch": {
+            "add": "siid=2, piid=6 (on bool)"
+          },
+          "switch_properties": [
+            "on",
+            "hot_water_recirculation",
+            "heat_preservation",
+            "jog_function",
+            "pressure_boost.status",
+            "cloud_preheater"
+          ]
+        },
+        "zimi.waterheater.h03": {
+          "spec_patch": {
+            "add": "siid=2, piid=6 (on bool)"
+          }
+        },
+        "xiaomi.waterheater.ymm6": {
+          "chunk_coordinators": [
+            {
+              "interval": 11,
+              "props": [
+                "on",
+                "status",
+                "mode",
+                "target_temperature",
+                "temperature"
+              ]
+            },
+            {
+              "interval": 21,
+              "props": [
+                "hot_water_recirculation",
+                "*_preheat",
+                "boost*"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "water-purifier": {
+      "homekit": {
+        "primary_service": "Valve",
+        "characteristics_map": {
+          "status": "Active & InUse (1=Puri/2=Flush -> InUse=1)",
+          "filter.filter-life-level": "FilterLifeLevel (aux FilterMaintenance subservice, %)",
+          "filter.reset-filter-life": "ResetFilterIndication",
+          "fault": "StatusFault (0 -> NO_FAULT, !=0 -> GENERAL_FAULT)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "keyvalue",
+          "tdsoutwarnvalue",
+          "totalworktime",
+          "currentusetime"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "filter-life-level": {
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "percentage"
+          },
+          "tds-out": {
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "unit": "ppm"
+          }
+        },
+        "siri_short_alias_zh": "净水器",
+        "siri_short_alias_en": "Water Purifier"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.WATERPURIFIER",
+        "traits": [
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "制水",
+          "冲洗",
+          "待机"
+        ],
+        "mode_synonyms_en": [
+          "Purify",
+          "Flush",
+          "Idle"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "keyvalue",
+          "tdsoutwarnvalue",
+          "totalworktime"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "enum",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "tds-in": "diagnostic",
+          "tds-out": "diagnostic",
+          "tdsoutwarnvalue": "config",
+          "totalworktime": "diagnostic",
+          "keyvalue": "diagnostic"
+        },
+        "translation_key": "water_purifier",
+        "matter_device_type_hex": "0x0042",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "净水器",
+          "净水机",
+          "小米净水器",
+          "厨下净水器"
+        ],
+        "aliases_en": [
+          "water purifier",
+          "water filter",
+          "RO purifier"
+        ],
+        "quick_intents": [
+          "查询净水器出水TDS",
+          "查询净水器滤芯寿命",
+          "开始冲洗净水器",
+          "查询累计纯水量"
+        ],
+        "confirm_required_actions": [
+          "reset-filter-life"
+        ]
+      },
+      "model_overrides": {
+        "xiaomi.waterpuri.s1200g": {
+          "spec_patch": {
+            "p:3.2/3.3/5.2/5.3": {
+              "unit": "days"
+            },
+            "p:3.4/3.5/5.4/5.5": {
+              "unit": "L"
+            }
+          }
+        },
+        "roswan.waterpuri.lte01": {
+          "spec_patch": {
+            "p:4.1/4.2": {
+              "unit": "ppm"
+            }
+          }
+        },
+        "yunmi.waterpuri.s20": {
+          "spec_patch": {
+            "p:4.1/4.2": {
+              "unit": "ppm"
+            }
+          },
+          "switch_properties": [
+            "child_lock"
+          ]
+        },
+        "smith.waterpuri.cxr800": {
+          "chunk_properties": 1,
+          "state_property": "chanitex_wp_gs.rsysstate",
+          "notes": "Requires single-property chunking (chunk_properties=1) for reliable polling."
+        },
+        "yunmi.waterpuri.lx*": {
+          "protocol": "miio2miot",
+          "notes": "Legacy miio-translated Xiaomi water purifiers (lx5/lx6/lx7/lx11)."
+        }
+      }
+    }
+  }
+}

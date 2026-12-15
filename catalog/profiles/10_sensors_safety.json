@@ -1,0 +1,1199 @@
+{
+  "shard_id": "10_sensors_safety",
+  "device_types": {
+    "gas-sensor": {
+      "homekit": {
+        "primary_service": "CarbonMonoxideSensor",
+        "characteristics_map": {
+          "gas-sensor.status": {
+            "characteristic": "CarbonMonoxideDetected",
+            "map": {
+              "0": 0,
+              "1": 1
+            },
+            "note": "HAP has no CombustibleGas service; HA HomeKit maps BinarySensorDeviceClass.GAS to CarbonMonoxideSensor (0=Normal->0, 1=Gas Leakage Alarm->1)"
+          },
+          "gas-sensor.gas-concentration": {
+            "characteristic": "CarbonMonoxideLevel",
+            "unit": "ppm_or_lel_percent"
+          },
+          "gas-sensor.fault": {
+            "characteristic": "StatusFault",
+            "map": {
+              "0": 0,
+              "other": 1
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "self-check",
+          "gas_sensor_control",
+          "mute",
+          "sensitivity",
+          "updown",
+          "read_log_data",
+          "preheat",
+          "fault"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "alarm_status_threshold": 1
+        },
+        "siri_short_alias_zh": "燃气报警器",
+        "siri_short_alias_en": "Gas Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "正常",
+          "燃气报警",
+          "自检"
+        ],
+        "mode_synonyms_en": [
+          "normal",
+          "gas leak alarm",
+          "self check"
+        ],
+        "hidden_diagnostic_props": [
+          "self-check",
+          "gas_sensor_control",
+          "updown",
+          "read_log_data",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "gas",
+        "state_class": null,
+        "entity_category_overrides": {
+          "self-check.start-check": "diagnostic",
+          "gas-sensor.mute": "config",
+          "gas-sensor.sensitivity": "config",
+          "gas-sensor.updown": "diagnostic",
+          "gas-sensor.read_log_data": "diagnostic"
+        },
+        "translation_key": "gas_sensor",
+        "matter_device_type_hex": "0x0076",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "read_log_data"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "燃气报警器",
+          "天然气报警器",
+          "天然气卫士",
+          "煤气报警器",
+          "可燃气体探测器"
+        ],
+        "aliases_en": [
+          "gas sensor",
+          "natural gas detector",
+          "gas leak alarm"
+        ],
+        "quick_intents": [
+          "查询燃气状态",
+          "有没有漏气",
+          "天然气浓度",
+          "燃气报警器自检"
+        ],
+        "confirm_required_actions": [
+          "start-check",
+          "mute"
+        ]
+      },
+      "model_overrides": {
+        "lumi.sensor_gas.mcn02": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 30,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": false
+            }
+          },
+          "notes": "Xiaomi Natural Gas Guard (小米天然气卫士); chunk_properties=1, exclude gas_sensor_control service"
+        },
+        "yuemee.sensor_gas.56712": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 21,
+              "unreadable_props": [
+                "read_log_data"
+              ],
+              "ble_mesh_fast_path": false
+            }
+          },
+          "notes": "Chunked coordinators: status=21s, updown=120s, read_log_data=300s"
+        }
+      }
+    },
+    "ir-remote-control": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "control.ir-spec": {
+            "characteristic": "ConfiguredName",
+            "note": "Raw IR payload string; not natively represented in HAP"
+          },
+          "control.ir-control": {
+            "characteristic": "On",
+            "note": "Stateless IR transmit trigger"
+          }
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "control.ir-spec",
+          "setup.device-one",
+          "setup.device-two",
+          "setup.device-three",
+          "setup.device-four",
+          "setup.device-five",
+          "elem-id.update"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "红外遥控",
+        "siri_short_alias_en": "IR Remote"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.REMOTECONTROL",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.InputSelector",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "发送红外",
+          "遥控设备一",
+          "遥控设备二"
+        ],
+        "mode_synonyms_en": [
+          "send ir",
+          "device one",
+          "device two"
+        ],
+        "hidden_diagnostic_props": [
+          "ir-spec",
+          "elem-id",
+          "sync",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "button",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "control.ir-spec": "config",
+          "setup.device-one": "config",
+          "setup.device-two": "config",
+          "setup.device-three": "config",
+          "setup.device-four": "config",
+          "setup.device-five": "config"
+        },
+        "translation_key": "ir_remote_control",
+        "matter_device_type_hex": "0x002A",
+        "poll_hint": {
+          "recommended_interval_s": 300,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "红外遥控",
+          "万能遥控器",
+          "红外发射器"
+        ],
+        "aliases_en": [
+          "ir remote",
+          "infrared remote control",
+          "ir blaster"
+        ],
+        "quick_intents": [
+          "发射红外指令",
+          "切换红外设备"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "magnet-sensor": {
+      "homekit": {
+        "primary_service": "ContactSensor",
+        "characteristics_map": {
+          "magnet-sensor.contact-state": {
+            "characteristic": "ContactSensorState",
+            "map": {
+              "true": 0,
+              "false": 1
+            },
+            "note": "MIoT bool contact-state=true(closed)->HAP 0(CONTACT_DETECTED), false(open)->HAP 1(CONTACT_NOT_DETECTED)"
+          },
+          "battery.battery-level": {
+            "characteristic": "BatteryLevel",
+            "range": [
+              0,
+              100
+            ],
+            "unit": "%"
+          },
+          "battery.low-battery": {
+            "characteristic": "StatusLowBattery",
+            "map": {
+              "0": 0,
+              "1": 1
+            }
+          },
+          "magnet-sensor.device-forcibly-removed": {
+            "characteristic": "StatusTampered",
+            "map": {
+              "event": 1
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "device-forcibly-removed",
+          "illumination",
+          "no-close-timeout"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "contact_state_inverted": true
+        },
+        "siri_short_alias_zh": "门窗传感器",
+        "siri_short_alias_en": "Contact Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "已关闭",
+          "已打开",
+          "门窗开合"
+        ],
+        "mode_synonyms_en": [
+          "closed",
+          "open",
+          "contact"
+        ],
+        "hidden_diagnostic_props": [
+          "device-forcibly-removed",
+          "battery-level",
+          "voltage",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "door",
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery.battery-level": "diagnostic",
+          "battery.voltage": "diagnostic",
+          "magnet-sensor.device-forcibly-removed": "diagnostic"
+        },
+        "translation_key": "magnet_sensor",
+        "matter_device_type_hex": "0x0015",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "门窗传感器",
+          "门磁",
+          "门窗开关",
+          "门窗开合传感器"
+        ],
+        "aliases_en": [
+          "door sensor",
+          "window sensor",
+          "contact sensor",
+          "magnet sensor"
+        ],
+        "quick_intents": [
+          "门关了吗",
+          "窗户开了吗",
+          "查询门窗状态"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "linp.magnet.m1": {
+          "homekit": {
+            "step_rules": {
+              "contact_state_value_transform": "not_equal_1",
+              "note": "spec_patch p:2.1004: 0=open, 1=closed"
+            }
+          },
+          "notes": "Linptech Door/Window Sensor (领普门窗传感器); p:2.1004 uses enum 0=open/1=closed"
+        },
+        "isa.magnet.dw2hl": {
+          "notes": "Xiaomi Door/Window Sensor 2 (BLE beacon); also reports ambient light status"
+        }
+      }
+    },
+    "motion-sensor": {
+      "homekit": {
+        "primary_service": "MotionSensor",
+        "characteristics_map": {
+          "motion-sensor.motion-state": {
+            "characteristic": "MotionDetected",
+            "map": {
+              "bool": "direct",
+              "uint8": "value > 0"
+            },
+            "note": "bool true->MotionDetected=true; uint8 status/motion-state>0->true"
+          },
+          "motion-sensor.illumination": {
+            "characteristic": "CurrentAmbientLightLevel",
+            "unit": "lux",
+            "min": 0.0001,
+            "max": 100000
+          },
+          "battery.battery-level": {
+            "characteristic": "BatteryLevel",
+            "range": [
+              0,
+              100
+            ],
+            "unit": "%"
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "no-motion-duration",
+          "mode",
+          "offline_timeout",
+          "motion_timeout",
+          "online_level",
+          "offline_level",
+          "ble_in_threshold",
+          "ble_out_threshold",
+          "gesture_enabled",
+          "gesture_switch",
+          "light_strong",
+          "trigger_at"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "lux_min_clamp": 0.0001
+        },
+        "siri_short_alias_zh": "人体传感器",
+        "siri_short_alias_en": "Motion Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "有人移动",
+          "无人移动",
+          "感应中"
+        ],
+        "mode_synonyms_en": [
+          "motion detected",
+          "no motion",
+          "idle"
+        ],
+        "hidden_diagnostic_props": [
+          "no-motion-duration",
+          "battery-level",
+          "voltage",
+          "trigger_at",
+          "offline_timeout",
+          "ble_in_threshold",
+          "ble_out_threshold",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "motion",
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery.battery-level": "diagnostic",
+          "battery.voltage": "diagnostic",
+          "motion-sensor.mode": "config",
+          "motion-sensor.no-motion-duration": "diagnostic"
+        },
+        "translation_key": "motion_sensor",
+        "matter_device_type_hex": "0x0107",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "人体传感器",
+          "人体移动传感器",
+          "红外传感器",
+          "动静感应器"
+        ],
+        "aliases_en": [
+          "motion sensor",
+          "pir sensor",
+          "movement sensor"
+        ],
+        "quick_intents": [
+          "家里有人移动吗",
+          "房间有人经过吗",
+          "当前光照度"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "ainice.motion.bt": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 5,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": false
+            }
+          },
+          "notes": "AInice BT+PIR motion sensor; 5s polling, uint8 motion-state 0..72 encoding BLE tag + motion + gesture"
+        },
+        "cgllc.motion.cgpr1": {
+          "notes": "Qingping Motion & Ambient Light Sensor; exposes illumination (lux) and no_motion_duration"
+        },
+        "lumi.motion.bmgl01": {
+          "notes": "Xiaomi Motion Sensor 2 (BLE); spec_patch adds mode interval options (0s, 2m, 5m) and light_strong attribute"
+        },
+        "lumi.motion.acn001": {
+          "ha_matter": {
+            "entity_category_overrides": {
+              "battery.voltage": "diagnostic"
+            }
+          },
+          "notes": "Aqara Motion Sensor E1; spec_patch sets battery voltage unit to mV"
+        }
+      }
+    },
+    "occupancy-sensor": {
+      "homekit": {
+        "primary_service": "OccupancySensor",
+        "characteristics_map": {
+          "occupancy-sensor.occupancy-status": {
+            "characteristic": "OccupancyDetected",
+            "map": {
+              "0": 0,
+              "1": 1
+            },
+            "note": "0=No One->0(OCCUPANCY_NOT_DETECTED), 1=Has One->1(OCCUPANCY_DETECTED)"
+          },
+          "occupancy-sensor.illumination": {
+            "characteristic": "CurrentAmbientLightLevel",
+            "unit": "lux",
+            "min": 0.0001,
+            "max": 10000
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "no-one-determine-time",
+          "has-someone-duration",
+          "no-one-duration",
+          "checkdst",
+          "setrang",
+          "sensitive",
+          "sensitivem",
+          "indicatorlight",
+          "dismovechk",
+          "dsammw",
+          "dsacheckdst",
+          "inonetime",
+          "statrfseta",
+          "statrfsetb",
+          "statrfsetc",
+          "moverfseta",
+          "moverfsetb",
+          "moverfsetc",
+          "roomsetting",
+          "distance",
+          "bio_sensitive",
+          "shadow_tracking",
+          "led_enable"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "lux_min_clamp": 0.0001
+        },
+        "siri_short_alias_zh": "人体存在传感器",
+        "siri_short_alias_en": "Occupancy Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "Expose multi-zone occupancy (e.g. zones A-E on ainice.sensor_occupy.3b) as separate sub-sensors with zone label",
+        "mode_synonyms_zh": [
+          "有人",
+          "无人",
+          "静态存在"
+        ],
+        "mode_synonyms_en": [
+          "occupied",
+          "unoccupied",
+          "presence detected"
+        ],
+        "hidden_diagnostic_props": [
+          "has-someone-duration",
+          "no-one-duration",
+          "no-one-determine-time",
+          "checkdst",
+          "setrang",
+          "sensitive",
+          "statrfseta",
+          "statrfsetb",
+          "statrfsetc",
+          "moverfseta",
+          "moverfsetb",
+          "moverfsetc",
+          "roomsetting",
+          "zone_param",
+          "target_param",
+          "map_read",
+          "map_write",
+          "distance",
+          "bio_sensitive"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "occupancy",
+        "state_class": null,
+        "entity_category_overrides": {
+          "occupancy-sensor.no-one-determine-time": "config",
+          "occupancy-sensor.has-someone-duration": "diagnostic",
+          "occupancy-sensor.no-one-duration": "diagnostic",
+          "setting.sensitive": "config",
+          "setting.setrang": "config",
+          "setting.indicatorlight": "config",
+          "setting.checkdst": "diagnostic",
+          "mmwsetting.sensitive": "config"
+        },
+        "translation_key": "occupancy_sensor",
+        "matter_device_type_hex": "0x0107",
+        "poll_hint": {
+          "recommended_interval_s": 5,
+          "unreadable_props": [
+            "roomsetting"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "人体存在传感器",
+          "存在传感器",
+          "毫米波雷达传感器",
+          "人在传感器"
+        ],
+        "aliases_en": [
+          "occupancy sensor",
+          "presence sensor",
+          "mmwave sensor"
+        ],
+        "quick_intents": [
+          "房间有人吗",
+          "客厅是不是有人",
+          "当前光照度多少"
+        ],
+        "confirm_required_actions": [
+          "mmwfactory",
+          "reboot",
+          "reset_target",
+          "reset_occupy_state"
+        ]
+      },
+      "model_overrides": {
+        "ainice.sensor_occupy.3b": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 3,
+              "unreadable_props": [
+                "zone_param",
+                "target_param",
+                "duration_param",
+                "time_param",
+                "map_read",
+                "map_write",
+                "radar_duration"
+              ],
+              "ble_mesh_fast_path": false
+            }
+          },
+          "notes": "AInice 3-body multi-zone occupancy sensor (zones A-E + total_occupied); exclude raw radar calibration/map properties"
+        },
+        "izq.sensor_occupy.24": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 15,
+              "unreadable_props": [],
+              "ble_mesh_fast_path": true
+            }
+          },
+          "notes": "ZiQing IZQ Presence Sensor Lite (BLE Mesh); spec_patch sets detect_range unit to cm"
+        },
+        "linp.sensor_occupy.hb01": {
+          "notes": "Linptech Presence Sensor (BLE Mesh); spec_patch sets p:3.3 range unit to m"
+        }
+      }
+    },
+    "remote-control": {
+      "homekit": {
+        "primary_service": "StatelessProgrammableSwitch",
+        "characteristics_map": {
+          "switch-sensor-for-ble.click": {
+            "characteristic": "ProgrammableSwitchEvent",
+            "value": 0,
+            "note": "SINGLE_PRESS=0"
+          },
+          "switch-sensor-for-ble.double-click": {
+            "characteristic": "ProgrammableSwitchEvent",
+            "value": 1,
+            "note": "DOUBLE_PRESS=1"
+          },
+          "switch-sensor-for-ble.long-press": {
+            "characteristic": "ProgrammableSwitchEvent",
+            "value": 2,
+            "note": "LONG_PRESS=2"
+          },
+          "battery.battery-level": {
+            "characteristic": "BatteryLevel",
+            "range": [
+              0,
+              100
+            ],
+            "unit": "%"
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "low-battery",
+          "indicator-light",
+          "vibration-feedback"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "multi_button_service_label_index": "1..N per switch-sensor service"
+        },
+        "siri_short_alias_zh": "无线开关",
+        "siri_short_alias_en": "Wireless Switch"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SCENE",
+        "traits": [
+          "action.devices.traits.Scene",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "Append key label (按键1/按键2/左键/右键) for multi-button wireless remotes",
+        "mode_synonyms_zh": [
+          "单击",
+          "双击",
+          "长按"
+        ],
+        "mode_synonyms_en": [
+          "single press",
+          "double press",
+          "long press"
+        ],
+        "hidden_diagnostic_props": [
+          "battery-level",
+          "low-battery",
+          "voltage",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "event",
+        "device_class": "button",
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery.battery-level": "diagnostic",
+          "battery.low-battery": "diagnostic"
+        },
+        "translation_key": "remote_control",
+        "matter_device_type_hex": "0x000F",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "无线开关",
+          "情景开关",
+          "智能按钮",
+          "无线遥控器",
+          "魔方旋钮"
+        ],
+        "aliases_en": [
+          "wireless switch",
+          "remote control",
+          "scene button",
+          "smart button"
+        ],
+        "quick_intents": [
+          "无线开关电量",
+          "模拟按下开关"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "090615.remote.akswr2": {
+          "gemini_home": {
+            "multi_gang_disambiguation": "2-key wireless switch: suffix 左键/右键 or 按键1/按键2"
+          },
+          "notes": "PTX Mesh 2-key wireless switch"
+        },
+        "090615.remote.akswr3": {
+          "gemini_home": {
+            "multi_gang_disambiguation": "3-key wireless switch: suffix 左键/中键/右键 or 按键1-3"
+          },
+          "notes": "PTX Mesh 3-key wireless switch"
+        },
+        "090615.remote.x1swd": {
+          "gemini_home": {
+            "multi_gang_disambiguation": "4-key wireless switch with display: suffix 按键1-4"
+          },
+          "notes": "PTX F1 4-key wireless switch"
+        }
+      }
+    },
+    "smoke-sensor": {
+      "homekit": {
+        "primary_service": "SmokeSensor",
+        "characteristics_map": {
+          "smoke-sensor.status": {
+            "characteristic": "SmokeDetected",
+            "map": {
+              "0": 0,
+              "1": 0,
+              "2": 1
+            },
+            "note": "bkxh-s1 uses 1=Normal Monitoring->0, 2=In Fire Alarm->1; lumi models typically use 0=Normal->0, 1=Smoke Detected->1"
+          },
+          "smoke-sensor.fault": {
+            "characteristic": "StatusFault",
+            "map": {
+              "3": 1,
+              "4": 1,
+              "5": 1,
+              "other": 0
+            },
+            "note": "Map sensor life expiration/fault/chamber dust warning to StatusFault=1"
+          },
+          "single-use-battery.battery-state": {
+            "characteristic": "StatusLowBattery",
+            "map": {
+              "0": 0,
+              "1": 1
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "mute",
+          "event-type",
+          "notification",
+          "smoke-concentration",
+          "self-check"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "alarm_status_values_by_spec": {
+            "bkxh_s1": [
+              2
+            ],
+            "lumi_generic": [
+              1
+            ]
+          }
+        },
+        "siri_short_alias_zh": "烟雾报警器",
+        "siri_short_alias_en": "Smoke Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SMOKE_DETECTOR",
+        "traits": [
+          "action.devices.traits.SensorState",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "正常监测",
+          "火灾报警",
+          "烟雾告警",
+          "静音"
+        ],
+        "mode_synonyms_en": [
+          "normal",
+          "smoke detected",
+          "fire alarm",
+          "muted"
+        ],
+        "hidden_diagnostic_props": [
+          "event-type",
+          "battery-state",
+          "battery-level",
+          "mute",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "smoke",
+        "state_class": null,
+        "entity_category_overrides": {
+          "smoke-sensor.mute": "config",
+          "smoke-sensor.event-type": "diagnostic",
+          "single-use-battery.battery-state": "diagnostic",
+          "battery.battery-level": "diagnostic"
+        },
+        "translation_key": "smoke_sensor",
+        "matter_device_type_hex": "0x0076",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "烟雾报警器",
+          "烟感卫士",
+          "烟雾传感器",
+          "火灾报警器"
+        ],
+        "aliases_en": [
+          "smoke sensor",
+          "smoke detector",
+          "smoke alarm"
+        ],
+        "quick_intents": [
+          "家里有没有烟雾",
+          "烟感报警器状态",
+          "烟雾报警器电量"
+        ],
+        "confirm_required_actions": [
+          "mute",
+          "start-check"
+        ]
+      },
+      "model_overrides": {
+        "bkxh.sensor_smoke.s1": {
+          "homekit": {
+            "step_rules": {
+              "normal_values": [
+                1
+              ],
+              "alarm_values": [
+                2
+              ],
+              "fault_values": [
+                3,
+                4,
+                5
+              ]
+            }
+          },
+          "notes": "bkxh s1 status uses 1=Normal Monitoring, 2=In Fire Alarm, 3-5=Life/Fault/Dust"
+        },
+        "lumi.sensor_smoke.mcn02": {
+          "notes": "Honeywell Smoke Alarm (小米烟感卫士 BLE); push via BLE gateway"
+        }
+      }
+    },
+    "submersion-sensor": {
+      "homekit": {
+        "primary_service": "LeakSensor",
+        "characteristics_map": {
+          "submersion-sensor.submersion-state": {
+            "characteristic": "LeakDetected",
+            "map": {
+              "false": 0,
+              "true": 1
+            },
+            "note": "false->LEAK_NOT_DETECTED(0), true->LEAK_DETECTED(1)"
+          },
+          "battery.battery-level": {
+            "characteristic": "BatteryLevel",
+            "range": [
+              0,
+              100
+            ],
+            "unit": "%"
+          },
+          "battery.low-battery": {
+            "characteristic": "StatusLowBattery",
+            "map": {
+              "0": 0,
+              "1": 1
+            }
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "low-battery",
+          "buzzer",
+          "mute"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "水浸传感器",
+        "siri_short_alias_en": "Water Leak Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "无漏水",
+          "漏水报警",
+          "浸水"
+        ],
+        "mode_synonyms_en": [
+          "no leak",
+          "water leak",
+          "flood detected"
+        ],
+        "hidden_diagnostic_props": [
+          "battery-level",
+          "low-battery",
+          "voltage",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "moisture",
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery.battery-level": "diagnostic",
+          "battery.voltage": "diagnostic"
+        },
+        "translation_key": "submersion_sensor",
+        "matter_device_type_hex": "0x0043",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "水浸传感器",
+          "水浸卫士",
+          "漏水报警器",
+          "漏水传感器"
+        ],
+        "aliases_en": [
+          "water leak sensor",
+          "flood sensor",
+          "submersion sensor"
+        ],
+        "quick_intents": [
+          "厨房有没有漏水",
+          "水浸卫士状态",
+          "水浸传感器电量"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "linp.flood.rs1bb": {
+          "notes": "Linptech Submersion & Rain Sensor (领普水浸及雨水传感器); BLE beacon"
+        },
+        "xiaomi.flood.oh83w": {
+          "notes": "Xiaomi Water Leak Detector 2 (小米水浸卫士2); BLE battery sensor"
+        }
+      }
+    },
+    "vibration-sensor": {
+      "homekit": {
+        "primary_service": "MotionSensor",
+        "characteristics_map": {
+          "vibration-sensor.vibration": {
+            "characteristic": "MotionDetected",
+            "map": {
+              "event_or_state": true
+            },
+            "note": "Trigger MotionDetected pulse on vibration/tilt/drop/multistate-event"
+          },
+          "battery.battery-level": {
+            "characteristic": "StatusLowBattery",
+            "map": {
+              "1": 0,
+              "2": 1
+            },
+            "note": "lumi.vibration.agl01 battery-level uses enum 1=Normal, 2=Low (not percentage)"
+          }
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "thrid-click-sensitiv",
+          "anti-interference",
+          "alarm-sensitivity",
+          "work-mode",
+          "bed-move-signal",
+          "avoid-incodeletion",
+          "heartbeat",
+          "voltage"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "pulse_reset_seconds": 5
+        },
+        "siri_short_alias_zh": "动静传感器",
+        "siri_short_alias_en": "Vibration Sensor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState",
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "震动",
+          "倾斜",
+          "跌落",
+          "静止"
+        ],
+        "mode_synonyms_en": [
+          "vibrating",
+          "tilted",
+          "dropped",
+          "still"
+        ],
+        "hidden_diagnostic_props": [
+          "voltage",
+          "thrid-click-sensitiv",
+          "anti-interference",
+          "alarm-sensitivity",
+          "work-mode",
+          "bed-move-signal",
+          "avoid-incodeletion",
+          "heartbeat",
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "binary_sensor",
+        "device_class": "vibration",
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery.battery-level": "diagnostic",
+          "battery.voltage": "diagnostic",
+          "set.thrid-click-sensitiv": "config",
+          "set.anti-interference": "config",
+          "set.alarm-sensitivity": "config",
+          "set.work-mode": "config",
+          "public-add.avoid-incodeletion": "config",
+          "public-add.heartbeat": "diagnostic"
+        },
+        "translation_key": "vibration_sensor",
+        "matter_device_type_hex": "0x0015",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [
+            "body",
+            "bed-move-signal",
+            "multistateinput",
+            "move-monitor",
+            "avoid-incodeletion",
+            "heartbeat"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "动静贴",
+          "震动传感器",
+          "震动感应器",
+          "倾倒传感器"
+        ],
+        "aliases_en": [
+          "vibration sensor",
+          "shock sensor",
+          "tilt sensor"
+        ],
+        "quick_intents": [
+          "动静贴有没有震动",
+          "门窗动静贴状态",
+          "动静贴电量"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "lumi.vibration.agl01": {
+          "ha_matter": {
+            "poll_hint": {
+              "recommended_interval_s": 3600,
+              "unreadable_props": [
+                "body",
+                "bed-move-signal",
+                "multistateinput",
+                "move-monitor",
+                "avoid-incodeletion",
+                "heartbeat"
+              ],
+              "ble_mesh_fast_path": false
+            }
+          },
+          "notes": "Aqara Vibration Sensor (agl01); battery-level is enum 1=Normal/2=Low (not %), services 5/6/8 props lack read access"
+        },
+        "lumi.vibration.aq1": {
+          "notes": "Aqara Vibration Sensor (aq1); Zigbee vibration, tilt, and free-fall events"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "shard_id": "05_curtain_closure",
+  "device_types": {
+    "airer": {
+      "device_type": "airer",
+      "shard": "05_curtain_closure",
+      "model_count": 253,
+      "top_vendors": [
+        "aupu",
+        "babai",
+        "bangbo",
+        "beihao",
+        "bull",
+        "cchip",
+        "cgzn",
+        "chuangmi",
+        "czjx",
+        "czqh",
+        "dooya",
+        "e11035",
+        "ezhome",
+        "feibit",
+        "giot"
+      ],
+      "sample_models": [
+        "aupu.airer.d350m",
+        "aupu.airer.l8m",
+        "babai.airer.hc01b",
+        "babai.airer.lyj01",
+        "bangbo.airer.c3xhqm",
+        "bangbo.airer.x3xhqm",
+        "bangbo.airer.x5xhqm",
+        "bangbo.airer.y6",
+        "beihao.airer.airer3",
+        "beihao.airer.bd"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:airer:0000A00D:aupu-d350m:1:0000D02A",
+        "urn:miot-spec-v2:device:airer:0000A00D:aupu-l8m:1:0000D02A",
+        "urn:miot-spec-v2:device:airer:0000A00D:babai-hc01b:1"
+      ],
+      "sample_customizes": {}
+    },
+    "clothes-dryer": {
+      "device_type": "clothes-dryer",
+      "shard": "05_curtain_closure",
+      "model_count": 13,
+      "top_vendors": [
+        "coc",
+        "giot",
+        "htwl",
+        "huachu",
+        "muxnw",
+        "nkkj",
+        "qushui",
+        "tms",
+        "uvfive",
+        "ym001"
+      ],
+      "sample_models": [
+        "coc.dryer.fdpsm",
+        "giot.dryer.v1icd",
+        "htwl.dryer.v1",
+        "huachu.dryer.xqd100",
+        "muxnw.dryer.m69",
+        "muxnw.dryer.m73",
+        "nkkj.dryer.p1",
+        "nkkj.dryer.p2",
+        "qushui.dryer.8gxg1",
+        "tms.dryer.sbhxj"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:clothes-dryer:0000A06D:coc-fdpsm:1",
+        "urn:miot-spec-v2:device:clothes-dryer:0000A06D:giot-v1icd:1",
+        "urn:miot-spec-v2:device:clothes-dryer:0000A06D:htwl-v1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "curtain": {
+      "device_type": "curtain",
+      "shard": "05_curtain_closure",
+      "model_count": 959,
+      "top_vendors": [
+        "090615",
+        "3002",
+        "503923",
+        "666",
+        "693948",
+        "8278xb",
+        "881878",
+        "888888",
+        "actek",
+        "adp",
+        "adx",
+        "aiduo",
+        "aiicn",
+        "aikeji",
+        "ailol"
+      ],
+      "sample_models": [
+        "090615.curtain.1mcu01",
+        "090615.curtain.a6",
+        "090615.curtain.bofud1",
+        "090615.curtain.byg247",
+        "090615.curtain.crli82",
+        "090615.curtain.crus6",
+        "090615.curtain.curm6",
+        "090615.curtain.curx1",
+        "090615.curtain.dj001",
+        "090615.curtain.gr82m1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:curtain:0000A00C:090615-1mcu01:1",
+        "urn:miot-spec-v2:device:curtain:0000A00C:090615-a6:1",
+        "urn:miot-spec-v2:device:curtain:0000A00C:090615-bofud1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "door": {
+      "device_type": "door",
+      "shard": "05_curtain_closure",
+      "model_count": 26,
+      "top_vendors": [
+        "chuangmi",
+        "miot",
+        "yunlu"
+      ],
+      "sample_models": [
+        "chuangmi.door.515a01",
+        "chuangmi.door.518a01",
+        "chuangmi.door.hmi515",
+        "miot.door.04213",
+        "miot.door.1031sp",
+        "miot.door.1114be",
+        "miot.door.1114cf",
+        "miot.door.1114wi",
+        "miot.door.12",
+        "miot.door.2sd"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:door:0000A041:chuangmi-515a01:4",
+        "urn:miot-spec-v2:device:door:0000A041:chuangmi-518a01:2",
+        "urn:miot-spec-v2:device:door:0000A041:chuangmi-hmi515:1"
+      ],
+      "sample_customizes": {}
+    },
+    "window-opener": {
+      "device_type": "window-opener",
+      "shard": "05_curtain_closure",
+      "model_count": 53,
+      "top_vendors": [
+        "babai",
+        "cchome",
+        "coolki",
+        "dooya",
+        "evecca",
+        "fhl",
+        "gee1",
+        "getuo1",
+        "giot",
+        "hopo",
+        "juzi",
+        "kkzn",
+        "ktkj",
+        "linp",
+        "liyan"
+      ],
+      "sample_models": [
+        "babai.wopener.82",
+        "babai.wopener.83",
+        "cchome.wopener.tcq001",
+        "coolki.wopener.uid67",
+        "dooya.wopener.8807h0",
+        "evecca.wopener.bwn4py",
+        "evecca.wopener.bwp03",
+        "evecca.wopener.bwp4py",
+        "evecca.wopener.bwx4py",
+        "evecca.wopener.na03ma"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:window-opener:0000A043:babai-82:1",
+        "urn:miot-spec-v2:device:window-opener:0000A043:babai-83:1",
+        "urn:miot-spec-v2:device:window-opener:0000A043:cchome-tcq001:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

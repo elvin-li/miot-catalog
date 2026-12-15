@@ -1,0 +1,596 @@
+{
+  "shard_id": "14_misc_other_b",
+  "device_types": {
+    "driving-recorder": {
+      "device_type": "driving-recorder",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "midr"
+      ],
+      "sample_models": [
+        "midr.cardvr.x200s"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:driving-recorder:0000A076:midr-x200s:1"
+      ],
+      "sample_customizes": {}
+    },
+    "dumbbell": {
+      "device_type": "dumbbell",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.db.yl001",
+        "xiaomi.db.yl002"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:dumbbell:0000A0DA:xiaomi-yl001:1",
+        "urn:miot-spec-v2:device:dumbbell:0000A0DA:xiaomi-yl002:1"
+      ],
+      "sample_customizes": {}
+    },
+    "electric-blanket": {
+      "device_type": "electric-blanket",
+      "shard": "14_misc_other",
+      "model_count": 92,
+      "top_vendors": [
+        "air",
+        "bcase",
+        "caih",
+        "cdn",
+        "chens",
+        "chzn06",
+        "dzdq",
+        "ermi",
+        "fssmk",
+        "gdxdkj",
+        "hbzd88",
+        "hddz",
+        "hjhr",
+        "huadn",
+        "huhu"
+      ],
+      "sample_models": [
+        "air.blanket.tq24",
+        "bcase.blanket.snt02",
+        "caih.blanket.1866",
+        "caih.blanket.z1a",
+        "caih.blanket.z1b",
+        "caih.blanket.z2b",
+        "cdn.blanket.rfh",
+        "chens.blanket.001lr",
+        "chzn06.blanket.gg001",
+        "dzdq.blanket.denc01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:electric-blanket:0000A069:air-tq24:1",
+        "urn:miot-spec-v2:device:electric-blanket:0000A069:bcase-snt02:1:0000C83A",
+        "urn:miot-spec-v2:device:electric-blanket:0000A069:caih-1866:2"
+      ],
+      "sample_customizes": {}
+    },
+    "electric-power": {
+      "device_type": "electric-power",
+      "shard": "14_misc_other",
+      "model_count": 7,
+      "top_vendors": [
+        "candy",
+        "njcuk",
+        "xiaomi",
+        "zimi"
+      ],
+      "sample_models": [
+        "candy.enstor.cp02s",
+        "njcuk.enstor.a11",
+        "njcuk.enstor.ap01",
+        "xiaomi.enstor.2187b",
+        "xiaomi.enstor.pb2187",
+        "zimi.enstor.cndy01",
+        "zimi.enstor.cndy02"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:electric-power:0000A0BA:candy-cp02s:2",
+        "urn:miot-spec-v2:device:electric-power:0000A0BA:njcuk-a11:1:0000C823",
+        "urn:miot-spec-v2:device:electric-power:0000A0BA:njcuk-ap01:3"
+      ],
+      "sample_customizes": {}
+    },
+    "electronic-valve": {
+      "device_type": "electronic-valve",
+      "shard": "14_misc_other",
+      "model_count": 26,
+      "top_vendors": [
+        "chint1",
+        "fiser",
+        "giot",
+        "iotpfk",
+        "jsa",
+        "linju",
+        "lxzn",
+        "menred",
+        "mibo",
+        "msuen",
+        "sanmei",
+        "shuoda",
+        "shuse",
+        "tmwl",
+        "uimeen"
+      ],
+      "sample_models": [
+        "chint1.valve.1p",
+        "chint1.valve.lcd",
+        "fiser.valve.bhq2p",
+        "giot.valve.valve1",
+        "iotpfk.valve.003",
+        "jsa.valve.jsa",
+        "linju.valve.sw0a03",
+        "lxzn.valve.02",
+        "menred.valve.v8hsm",
+        "mibo.valve.001"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:electronic-valve:0000A0A7:chint1-1p:1",
+        "urn:miot-spec-v2:device:electronic-valve:0000A0A7:chint1-lcd:1",
+        "urn:miot-spec-v2:device:electronic-valve:0000A0A7:fiser-bhq2p:1"
+      ],
+      "sample_customizes": {
+        "tmwl.valve.iotb2": {
+          "number_properties": [
+            "target_water_level",
+            "over_current_off",
+            "overload_alarm",
+            "overload_device_off",
+            "leakage_alarm",
+            "mcu_over_temp_alarm",
+            "term_over_temp_alarm",
+            "term_over_temp_off",
+            "leakage_device_off"
+          ],
+          "sensor_attributes": [
+            "current_power",
+            "current_voltage",
+            "current_current",
+            "leakage_current",
+            "*_temperature"
+          ],
+          "switch_properties": [
+            "valve_switch"
+          ]
+        }
+      }
+    },
+    "engraving-machine": {
+      "device_type": "engraving-machine",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "fengmi"
+      ],
+      "sample_models": [
+        "fengmi.engrave.demo01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:engraving-machine:0000A0B1:fengmi-demo01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "fish-tank": {
+      "device_type": "fish-tank",
+      "shard": "14_misc_other",
+      "model_count": 15,
+      "top_vendors": [
+        "209754",
+        "hfjh",
+        "hsg",
+        "qwliot",
+        "vson",
+        "wfxx",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "209754.fishbowl.atc",
+        "209754.fishbowl.tank01",
+        "hfjh.fishbowl.600",
+        "hfjh.fishbowl.c500",
+        "hfjh.fishbowl.h100x",
+        "hfjh.fishbowl.m100",
+        "hfjh.fishbowl.m1max",
+        "hfjh.fishbowl.v1",
+        "hfjh.fishbowl.v2",
+        "hsg.fishbowl.hxs01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:fish-tank:0000A0A2:209754-atc:1",
+        "urn:miot-spec-v2:device:fish-tank:0000A0A2:209754-tank01:1",
+        "urn:miot-spec-v2:device:fish-tank:0000A0A2:hfjh-600:2"
+      ],
+      "sample_customizes": {
+        "hfjh.fishbowl.m100": {
+          "number_properties": [
+            "repeat_cycle",
+            "light_status_bright",
+            "temperature_warn_min",
+            "temperature_warn_max"
+          ],
+          "select_properties": [
+            "pump_flux",
+            "light_status_mode",
+            "light_status_flow",
+            "pump_status_flux",
+            "flow_speed_level"
+          ],
+          "sensor_properties": [
+            "temperature",
+            "water_pump_status",
+            "filter_life_level",
+            "alarm.alarm"
+          ],
+          "switch_properties": [
+            "water_pump",
+            "feed_protect_on",
+            "no_disturb",
+            "light_status_on",
+            "pump_status_on",
+            "temperature_warn_on"
+          ]
+        },
+        "hfjh.fishbowl.v2": {
+          "append_converters": [
+            {
+              "class": "MiotLightConv",
+              "converters": [
+                {
+                  "class": "MiotBrightnessConv",
+                  "props": [
+                    "ledboard_brightness"
+                  ]
+                },
+                {
+                  "class": "MiotRgbColorConv",
+                  "props": [
+                    "ledboard_color"
+                  ]
+                }
+              ],
+              "services": [
+                "fish_tank"
+              ]
+            }
+          ],
+          "brightness_property": "ledboard_brightness",
+          "color_property": "ledboard_color",
+          "mode_property": "ledboard_model",
+          "number_properties": [
+            "ledboard_brightness",
+            "ledboard_sun",
+            "ledboard_color",
+            "ledboard_stream",
+            "ledboard_speed",
+            "pump_flux",
+            "feed_num"
+          ],
+          "power_property": "fish_tank.on",
+          "select_actions": [
+            "set_feed_single"
+          ],
+          "select_properties": [
+            "ledboard_model"
+          ],
+          "switch_properties": [
+            "water_pump",
+            "ledboard_time_switch",
+            "feed_time_switch",
+            "key_switch"
+          ]
+        },
+        "xiaomi.fishbowl.m200": {
+          "number_properties": [
+            "light_edit_color",
+            "light_edit_bright"
+          ],
+          "select_properties": [
+            "pump_flux"
+          ],
+          "sensor_properties": [
+            "water_pump_status",
+            "temperature",
+            "light_water_use_time",
+            "today_feeded_num"
+          ],
+          "switch_properties": [
+            "on",
+            "water_pump",
+            "light_edit_on",
+            "off_flipcover_switch",
+            "feed_protect_switch",
+            "no_disturb"
+          ]
+        }
+      }
+    },
+    "fitting": {
+      "device_type": "fitting",
+      "shard": "14_misc_other",
+      "model_count": 11,
+      "top_vendors": [
+        "adp",
+        "miot",
+        "miwls",
+        "njcuk",
+        "z9527",
+        "zhiee"
+      ],
+      "sample_models": [
+        "adp.fitting.adgw",
+        "miot.fitting.123",
+        "miot.fitting.findap",
+        "miwls.fitting.p99cn",
+        "miwls.fitting.p99ucn",
+        "njcuk.fitting.1204e",
+        "njcuk.fitting.ad1204",
+        "njcuk.fitting.c2c615",
+        "njcuk.fitting.cc615n",
+        "z9527.fitting.dxf"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:fitting:0000A0D1:adp-adgw:2",
+        "urn:miot-spec-v2:device:fitting:0000A0D1:miot-123:1",
+        "urn:miot-spec-v2:device:fitting:0000A0D1:miot-findap:1"
+      ],
+      "sample_customizes": {}
+    },
+    "foot-bath": {
+      "device_type": "foot-bath",
+      "shard": "14_misc_other",
+      "model_count": 14,
+      "top_vendors": [
+        "at123",
+        "hith",
+        "xiaomi",
+        "yier",
+        "zdeer"
+      ],
+      "sample_models": [
+        "at123.foot_bath.6sb",
+        "at123.foot_bath.zyp003",
+        "hith.foot_bath.m1z1",
+        "hith.foot_bath.mjz1",
+        "hith.foot_bath.q2",
+        "xiaomi.foot_bath.mizs1",
+        "xiaomi.foot_bath.mizs3",
+        "xiaomi.foot_bath.qn2pro",
+        "xiaomi.foot_bath.qnzy1",
+        "xiaomi.foot_bath.zyq2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:foot-bath:0000A08D:at123-6sb:1",
+        "urn:miot-spec-v2:device:foot-bath:0000A08D:at123-zyp003:1",
+        "urn:miot-spec-v2:device:foot-bath:0000A08D:hith-m1z1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "fridge": {
+      "device_type": "fridge",
+      "shard": "14_misc_other",
+      "model_count": 328,
+      "top_vendors": [
+        "bshcn",
+        "juhl",
+        "lge",
+        "mibx2",
+        "mibx5",
+        "midjd",
+        "midjd6",
+        "midjd7",
+        "midjd8",
+        "midjd9",
+        "minij",
+        "miot",
+        "schmzn",
+        "viomi",
+        "xckj"
+      ],
+      "sample_models": [
+        "bshcn.fridge.1ade0c",
+        "bshcn.fridge.1hd30c",
+        "bshcn.fridge.2053vc",
+        "bshcn.fridge.21ade0",
+        "bshcn.fridge.2aa50c",
+        "bshcn.fridge.2aa99c",
+        "bshcn.fridge.2ea20c",
+        "bshcn.fridge.2ea97c",
+        "bshcn.fridge.2va20c",
+        "bshcn.fridge.2va97c"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:fridge:0000A00F:bshcn-1ade0c:1",
+        "urn:miot-spec-v2:device:fridge:0000A00F:bshcn-1hd30c:1",
+        "urn:miot-spec-v2:device:fridge:0000A00F:bshcn-2053vc:1"
+      ],
+      "sample_customizes": {}
+    },
+    "fruit-vegetable-purifier": {
+      "device_type": "fruit-vegetable-purifier",
+      "shard": "14_misc_other",
+      "model_count": 4,
+      "top_vendors": [
+        "msj"
+      ],
+      "sample_models": [
+        "msj.f_washer.m1",
+        "msj.f_washer.m1pro",
+        "msj.f_washer.m2",
+        "msj.f_washer.v3"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:fruit-vegetable-purifier:0000A09C:msj-m1:1",
+        "urn:miot-spec-v2:device:fruit-vegetable-purifier:0000A09C:msj-m1pro:1",
+        "urn:miot-spec-v2:device:fruit-vegetable-purifier:0000A09C:msj-m2:1"
+      ],
+      "sample_customizes": {
+        "msj.f_washer.m2": {
+          "button_actions": [
+            "start_wash",
+            "pause",
+            "drain",
+            "pause_drain"
+          ],
+          "chunk_properties": 1
+        }
+      }
+    },
+    "garbage-can": {
+      "device_type": "garbage-can",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "miot"
+      ],
+      "sample_models": [
+        "miot.bin.c2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:garbage-can:0000A03E:miot-c2:1"
+      ],
+      "sample_customizes": {}
+    },
+    "garbage-disposal": {
+      "device_type": "garbage-disposal",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "becbas"
+      ],
+      "sample_models": [
+        "becbas.disposer.e60",
+        "becbas.disposer.f3pro"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:garbage-disposal:0000A0B4:becbas-e60:1",
+        "urn:miot-spec-v2:device:garbage-disposal:0000A0B4:becbas-f3pro:1"
+      ],
+      "sample_customizes": {}
+    },
+    "germicidal-lamp": {
+      "device_type": "germicidal-lamp",
+      "shard": "14_misc_other",
+      "model_count": 6,
+      "top_vendors": [
+        "afour",
+        "hddz",
+        "sansi",
+        "uvfive",
+        "ziwooo"
+      ],
+      "sample_models": [
+        "afour.s_lamp.001",
+        "hddz.s_lamp.uvl38w",
+        "sansi.s_lamp.uv0a01",
+        "sansi.s_lamp.uv0a02",
+        "uvfive.s_lamp.slmap2",
+        "ziwooo.s_lamp.uvc"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:germicidal-lamp:0000A09E:afour-001:1",
+        "urn:miot-spec-v2:device:germicidal-lamp:0000A09E:hddz-uvl38w:1",
+        "urn:miot-spec-v2:device:germicidal-lamp:0000A09E:sansi-uv0a01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "gesture": {
+      "device_type": "gesture",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "careco"
+      ],
+      "sample_models": [
+        "careco.gesture.o651"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:gesture:0000A0E1:careco-o651:2:0000C840"
+      ],
+      "sample_customizes": {}
+    },
+    "hair-drier": {
+      "device_type": "hair-drier",
+      "shard": "14_misc_other",
+      "model_count": 3,
+      "top_vendors": [
+        "feiyu",
+        "hnjc",
+        "wenxi"
+      ],
+      "sample_models": [
+        "feiyu.hair.am02",
+        "hnjc.hair.s01",
+        "wenxi.hair.5000w"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:hair-drier:0000A0C5:feiyu-am02:1",
+        "urn:miot-spec-v2:device:hair-drier:0000A0C5:hnjc-s01:1",
+        "urn:miot-spec-v2:device:hair-drier:0000A0C5:wenxi-5000w:1"
+      ],
+      "sample_customizes": {}
+    },
+    "head-up-display": {
+      "device_type": "head-up-display",
+      "shard": "14_misc_other",
+      "model_count": 3,
+      "top_vendors": [
+        "ileja",
+        "uze"
+      ],
+      "sample_models": [
+        "ileja.hud.ccm",
+        "ileja.hud.ccms",
+        "uze.hud.jl101"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:head-up-display:0000A09F:ileja-ccm:1",
+        "urn:miot-spec-v2:device:head-up-display:0000A09F:ileja-ccms:1",
+        "urn:miot-spec-v2:device:head-up-display:0000A09F:uze-jl101:1"
+      ],
+      "sample_customizes": {}
+    },
+    "health-pot": {
+      "device_type": "health-pot",
+      "shard": "14_misc_other",
+      "model_count": 10,
+      "top_vendors": [
+        "chunmi",
+        "rixin",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "chunmi.health_pot.a1",
+        "chunmi.health_pot.cmpa1",
+        "chunmi.health_pot.zwza1",
+        "rixin.health_pot.bmgm01",
+        "viomi.health_pot.c2",
+        "viomi.health_pot.v1",
+        "xiaomi.health_pot.p1",
+        "xiaomi.health_pot.p1pro",
+        "xiaomi.health_pot.p1v2",
+        "xiaomi.health_pot.p1v3"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:health-pot:0000A051:chunmi-a1:3",
+        "urn:miot-spec-v2:device:health-pot:0000A051:chunmi-cmpa1:1",
+        "urn:miot-spec-v2:device:health-pot:0000A051:chunmi-zwza1:1"
+      ],
+      "sample_customizes": {
+        "xiaomi.health_pot.p1": {
+          "select_actions": [
+            "start_cook"
+          ]
+        }
+      }
+    }
+  }
+}

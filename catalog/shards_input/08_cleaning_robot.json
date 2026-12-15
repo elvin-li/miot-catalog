@@ -1,0 +1,232 @@
+{
+  "shard_id": "08_cleaning_robot",
+  "device_types": {
+    "dishwasher": {
+      "device_type": "dishwasher",
+      "shard": "08_cleaning_robot",
+      "model_count": 171,
+      "top_vendors": [
+        "bshcn",
+        "hzft",
+        "miele",
+        "miot",
+        "msj",
+        "qmdq88",
+        "viomi",
+        "wanhe",
+        "xckj",
+        "xiaomi",
+        "zjyg"
+      ],
+      "sample_models": [
+        "bshcn.dishwasher.23eb33",
+        "bshcn.dishwasher.25zb24",
+        "bshcn.dishwasher.3eb24k",
+        "bshcn.dishwasher.43eb33",
+        "bshcn.dishwasher.43hb25",
+        "bshcn.dishwasher.4ekb88",
+        "bshcn.dishwasher.5zx26m",
+        "bshcn.dishwasher.63hx00",
+        "bshcn.dishwasher.65zx00",
+        "bshcn.dishwasher.6mx16c"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:dishwasher:0000A034:bshcn-23eb33:1",
+        "urn:miot-spec-v2:device:dishwasher:0000A034:bshcn-25zb24:1",
+        "urn:miot-spec-v2:device:dishwasher:0000A034:bshcn-3eb24k:1"
+      ],
+      "sample_customizes": {}
+    },
+    "dryer": {
+      "device_type": "dryer",
+      "shard": "08_cleaning_robot",
+      "model_count": 83,
+      "top_vendors": [
+        "bshcn",
+        "jxdh",
+        "lge",
+        "lumi",
+        "mibx5",
+        "miele",
+        "pgkj",
+        "sfy",
+        "viomi"
+      ],
+      "sample_models": [
+        "bshcn.dry.2j7x10",
+        "bshcn.dry.52000w",
+        "bshcn.dry.52010w",
+        "bshcn.dry.52080w",
+        "bshcn.dry.52j7x8",
+        "bshcn.dry.52u00w",
+        "bshcn.dry.52u10w",
+        "bshcn.dry.52u20w",
+        "bshcn.dry.52u60w",
+        "bshcn.dry.52u80w"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:dryer:0000A0A3:bshcn-2j7x10:1",
+        "urn:miot-spec-v2:device:dryer:0000A0A3:bshcn-52000w:1",
+        "urn:miot-spec-v2:device:dryer:0000A0A3:bshcn-52010w:1"
+      ],
+      "sample_customizes": {}
+    },
+    "hand-dryer": {
+      "device_type": "hand-dryer",
+      "shard": "08_cleaning_robot",
+      "model_count": 1,
+      "top_vendors": [
+        "miot"
+      ],
+      "sample_models": [
+        "miot.handdry.hd3"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:hand-dryer:0000A0BC:miot-hd3:1"
+      ],
+      "sample_customizes": {}
+    },
+    "mopping-machine": {
+      "device_type": "mopping-machine",
+      "shard": "08_cleaning_robot",
+      "model_count": 11,
+      "top_vendors": [
+        "kxf321",
+        "miot",
+        "roidmi",
+        "szkj",
+        "viomi",
+        "xiaomi",
+        "z9527"
+      ],
+      "sample_models": [
+        "kxf321.mop.mo001",
+        "kxf321.mop.mo002",
+        "miot.mop.testv3",
+        "roidmi.mop.xdj01",
+        "roidmi.mop.xdj03",
+        "szkj.mop.mjhvc1",
+        "szkj.mop.x1",
+        "viomi.mop.v2",
+        "xiaomi.mop.wx4m",
+        "xiaomi.mop.wx5m"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:mopping-machine:0000A064:kxf321-mo001:1",
+        "urn:miot-spec-v2:device:mopping-machine:0000A064:kxf321-mo002:1",
+        "urn:miot-spec-v2:device:mopping-machine:0000A064:miot-testv3:1"
+      ],
+      "sample_customizes": {}
+    },
+    "vacuum": {
+      "device_type": "vacuum",
+      "shard": "08_cleaning_robot",
+      "model_count": 367,
+      "top_vendors": [
+        "360sdj",
+        "beem",
+        "cgzn",
+        "chuangmi",
+        "deerma",
+        "dji",
+        "doit",
+        "dreame",
+        "eco",
+        "gdyimu",
+        "ghome",
+        "girt",
+        "hanyi",
+        "homend",
+        "ijai"
+      ],
+      "sample_models": [
+        "360sdj.vacuum.s",
+        "beem.vacuum.irspc",
+        "cgzn.vacuum.vacuum",
+        "chuangmi.vacuum.707b02",
+        "chuangmi.vacuum.719a02",
+        "chuangmi.vacuum.hmi707",
+        "deerma.vacuum.a2403",
+        "deerma.vacuum.a2404",
+        "deerma.vacuum.a2505",
+        "deerma.vacuum.a2506"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:vacuum:0000A006:360sdj-s:1",
+        "urn:miot-spec-v2:device:vacuum:0000A006:beem-irspc:1",
+        "urn:miot-spec-v2:device:vacuum:0000A006:cgzn-vacuum:1"
+      ],
+      "sample_customizes": {
+        "dreame.vacuum.p2008": {
+          "miot_type": "urn:miot-spec-v2:device:vacuum:0000A006:dreame-p2008:2"
+        }
+      }
+    },
+    "vacuum-cleaner": {
+      "device_type": "vacuum-cleaner",
+      "shard": "08_cleaning_robot",
+      "model_count": 9,
+      "top_vendors": [
+        "haikuo",
+        "miot",
+        "roidmi",
+        "whykid",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "haikuo.cleaner.m7",
+        "miot.cleaner.123456",
+        "roidmi.cleaner.f8pro",
+        "roidmi.cleaner.v2",
+        "whykid.cleaner.wk002",
+        "xiaomi.cleaner.4max",
+        "xiaomi.cleaner.4pro",
+        "xiaomi.cleaner.g40m",
+        "xiaomi.cleaner.wx3"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:vacuum-cleaner:0000A06B:haikuo-m7:1",
+        "urn:miot-spec-v2:device:vacuum-cleaner:0000A06B:miot-123456:1",
+        "urn:miot-spec-v2:device:vacuum-cleaner:0000A06B:roidmi-f8pro:1"
+      ],
+      "sample_customizes": {}
+    },
+    "washer": {
+      "device_type": "washer",
+      "shard": "08_cleaning_robot",
+      "model_count": 271,
+      "top_vendors": [
+        "bshcn",
+        "lge",
+        "mibx2",
+        "mibx5",
+        "midjd4",
+        "midjd8",
+        "miele",
+        "minij",
+        "miot",
+        "moyu",
+        "viomi",
+        "whp"
+      ],
+      "sample_models": [
+        "bshcn.washer.0au00w",
+        "bshcn.washer.2j5000",
+        "bshcn.washer.2j5080",
+        "bshcn.washer.2j7i00",
+        "bshcn.washer.2j7i10",
+        "bshcn.washer.2j7i80",
+        "bshcn.washer.4d3a10",
+        "bshcn.washer.4j7i10",
+        "bshcn.washer.52000w",
+        "bshcn.washer.52010w"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:washer:0000A01F:bshcn-0au00w:1",
+        "urn:miot-spec-v2:device:washer:0000A01F:bshcn-2j5000:1",
+        "urn:miot-spec-v2:device:washer:0000A01F:bshcn-2j5080:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

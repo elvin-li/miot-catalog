@@ -1,0 +1,1740 @@
+{
+  "air-condition-outlet": {
+    "type": "urn:miot-spec-v2:device:air-condition-outlet:0000A045:cuco-ap2a:1",
+    "description": "Air Condition Outlet",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "air-condition-outlet",
+        "desc": "Air Condition Outlet",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "air-conditioner",
+        "desc": "Air Conditioner",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Cool",
+                "comment": "制冷"
+              },
+              {
+                "value": 1,
+                "description": "Heat",
+                "comment": "制热"
+              },
+              {
+                "value": 2,
+                "description": "Auto",
+                "comment": "自动"
+              },
+              {
+                "value": 3,
+                "description": "Fan",
+                "comment": "送风"
+              },
+              {
+                "value": 4,
+                "description": "Dry",
+                "comment": "除湿"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 3,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 4,
+            "name": "target-temperature",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              16,
+              30,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Temperature"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "fan-control",
+        "desc": "Fan Control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "fan-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "自动"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低风"
+              },
+              {
+                "value": 2,
+                "description": "Medium",
+                "comment": "中风"
+              },
+              {
+                "value": 3,
+                "description": "High",
+                "comment": "高风"
+              }
+            ],
+            "desc": "Fan Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "start-fast-cool",
+        "desc": "start-fast-cool",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "keep-time",
+            "format": "uint16",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              59,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "sleep-mode",
+        "desc": "sleep-mode",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "model-info",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "indicator-light",
+        "desc": "indicator-light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "start-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1439,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "end-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1439,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 11,
+        "name": "alert",
+        "desc": "alert",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 12,
+        "name": "air-expend-info",
+        "desc": "air-expend-info",
+        "properties": [
+          {
+            "iid": 2,
+            "name": "control-id",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2147483647,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "led-status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "brand-id",
+            "format": "uint32",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1000000,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "cozy-mode",
+            "in": [],
+            "out": [],
+            "desc": "cozy-mode"
+          },
+          {
+            "iid": 2,
+            "name": "temp-add",
+            "in": [],
+            "out": [],
+            "desc": "temp-add"
+          },
+          {
+            "iid": 3,
+            "name": "temp-less",
+            "in": [],
+            "out": [],
+            "desc": "temp-less"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 13,
+        "name": "local-match-code",
+        "desc": "local-match-code",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "local-online",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Online",
+                "comment": "Online"
+              },
+              {
+                "value": 1,
+                "description": "Local",
+                "comment": "Local"
+              }
+            ],
+            "desc": "local-online"
+          },
+          {
+            "iid": 2,
+            "name": "controllerid",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "controllerid"
+          },
+          {
+            "iid": 3,
+            "name": "switch",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "model",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Cool",
+                "comment": "Cool"
+              },
+              {
+                "value": 1,
+                "description": "Heat",
+                "comment": "Heat"
+              },
+              {
+                "value": 2,
+                "description": "Auto",
+                "comment": "Auto"
+              },
+              {
+                "value": 3,
+                "description": "Fan",
+                "comment": "Fan"
+              },
+              {
+                "value": 4,
+                "description": "Dry",
+                "comment": "Dry"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "temperatrue",
+            "format": "uint8",
+            "access": [],
+            "unit": "celsius",
+            "value_range": [
+              16,
+              32,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "local-match-switch",
+            "in": [
+              2,
+              3
+            ],
+            "out": [],
+            "desc": "local-match-switch"
+          },
+          {
+            "iid": 2,
+            "name": "local-match-model",
+            "in": [],
+            "out": [],
+            "desc": "local-match-model"
+          },
+          {
+            "iid": 3,
+            "name": "local-match-temp",
+            "in": [
+              2,
+              5
+            ],
+            "out": [],
+            "desc": "local-match-temp"
+          },
+          {
+            "iid": 4,
+            "name": "auto-match",
+            "in": [],
+            "out": [],
+            "desc": "auto-match"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 14,
+        "name": "volume",
+        "desc": "volume",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "days",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "None",
+                "comment": "None"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "Low"
+              },
+              {
+                "value": 2,
+                "description": "Medium",
+                "comment": "Medium"
+              },
+              {
+                "value": 3,
+                "description": "High",
+                "comment": "High"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "card-switch": {
+    "type": "urn:miot-spec-v2:device:card-switch:0000A0AA:bymiot-sensor:2",
+    "description": "Card Switch",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "card-switch",
+        "desc": "Card Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "card-insertion-state",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Card Insertion State"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "card-insert",
+            "desc": "Card Insert"
+          },
+          {
+            "iid": 2,
+            "name": "card-remove",
+            "desc": "Card Remove"
+          }
+        ]
+      },
+      {
+        "iid": 3,
+        "name": "card-id",
+        "desc": "card-id",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "id",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "id"
+          },
+          {
+            "iid": 2,
+            "name": "identity",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "identity"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "config",
+        "desc": "config",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "work-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Read Card",
+                "comment": "Read Card"
+              },
+              {
+                "value": 1,
+                "description": "Read Hotel",
+                "comment": "Read Hotel"
+              },
+              {
+                "value": 2,
+                "description": "Read Room",
+                "comment": "Read Room"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "hotel-id",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "hotel-id"
+          },
+          {
+            "iid": 3,
+            "name": "room-id",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "room-id"
+          },
+          {
+            "iid": 4,
+            "name": "hotel-key",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "outlet": {
+    "type": "urn:miot-spec-v2:device:outlet:0000A002:090615-cmp86:1:0000C80A",
+    "description": "Outlet With Power Consumption",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "switch",
+        "desc": "",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "power-consumption",
+        "desc": "",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "power-consumption",
+            "format": "uint32",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Power Consumption"
+          },
+          {
+            "iid": 2,
+            "name": "electric-power",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "watt",
+            "value_range": [
+              0,
+              2500,
+              1
+            ],
+            "value_list": null,
+            "desc": "Electric Power"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "setting",
+        "desc": "setting",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "indicator",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "indicator"
+          },
+          {
+            "iid": 2,
+            "name": "statememory",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "statememory"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "relay": {
+    "type": "urn:miot-spec-v2:device:relay:0000A03D:bymiot-wlv1:1",
+    "description": "Relay",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "default-power-on-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "上电关闭"
+              },
+              {
+                "value": 1,
+                "description": "On",
+                "comment": "上电打开"
+              }
+            ],
+            "desc": "Default Power On State"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Stand",
+                "comment": "独立"
+              },
+              {
+                "value": 1,
+                "description": "Interlock",
+                "comment": "互锁"
+              },
+              {
+                "value": 2,
+                "description": "Pulse",
+                "comment": "脉冲"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "default-power-on-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "上电关闭"
+              },
+              {
+                "value": 1,
+                "description": "On",
+                "comment": "上电打开"
+              }
+            ],
+            "desc": "Default Power On State"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Stand",
+                "comment": "独立"
+              },
+              {
+                "value": 1,
+                "description": "Interlock",
+                "comment": "互锁"
+              },
+              {
+                "value": 2,
+                "description": "Pulse",
+                "comment": "脉冲"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "default-power-on-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "上电关闭"
+              },
+              {
+                "value": 1,
+                "description": "On",
+                "comment": "上电打开"
+              }
+            ],
+            "desc": "Default Power On State"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Stand",
+                "comment": "独立"
+              },
+              {
+                "value": 1,
+                "description": "Interlock",
+                "comment": "互锁"
+              },
+              {
+                "value": 2,
+                "description": "Pulse",
+                "comment": "脉冲"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "default-power-on-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "上电关闭"
+              },
+              {
+                "value": 1,
+                "description": "On",
+                "comment": "上电打开"
+              }
+            ],
+            "desc": "Default Power On State"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Stand",
+                "comment": "独立"
+              },
+              {
+                "value": 1,
+                "description": "Interlock",
+                "comment": "互锁"
+              },
+              {
+                "value": 2,
+                "description": "Pulse",
+                "comment": "脉冲"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "switch-sensor",
+        "desc": "Switch Sensor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "click",
+            "desc": "Click"
+          },
+          {
+            "iid": 2,
+            "name": "double-click",
+            "desc": "Double Click"
+          },
+          {
+            "iid": 3,
+            "name": "long-press",
+            "desc": "Long Press"
+          }
+        ]
+      },
+      {
+        "iid": 7,
+        "name": "elem-id",
+        "desc": "elem-id",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "update",
+            "desc": "update"
+          }
+        ]
+      }
+    ]
+  },
+  "switch": {
+    "type": "urn:miot-spec-v2:device:switch:0000A003:090615-09dh1:1:0000C808",
+    "description": "One Key Switch",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Wired And Wireless",
+                "comment": "有线和无线开关"
+              },
+              {
+                "value": 1,
+                "description": "Wireless",
+                "comment": "无线开关"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 3,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "switch-sensor",
+        "desc": "Switch Sensor",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "click",
+            "desc": "Click"
+          }
+        ]
+      },
+      {
+        "iid": 9,
+        "name": "indicator-light",
+        "desc": "Indicator Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

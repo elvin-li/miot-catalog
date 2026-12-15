@@ -1,0 +1,716 @@
+{
+  "shard_id": "13_health_pet_home",
+  "device_types": {
+    "bed": {
+      "device_type": "bed",
+      "shard": "13_health_pet_home",
+      "model_count": 128,
+      "top_vendors": [
+        "25mj",
+        "7499",
+        "abcmk",
+        "aimeng",
+        "aise",
+        "aonier",
+        "bailer",
+        "bkrobo",
+        "blbm",
+        "bnrn",
+        "bunny",
+        "bymb11",
+        "deruci",
+        "dmlink",
+        "dsuper"
+      ],
+      "sample_models": [
+        "25mj.bed.bed001",
+        "7499.bed.m2pro",
+        "abcmk.bed.abcmok",
+        "aimeng.bed.d",
+        "aimeng.bed.e1",
+        "aimeng.bed.e1b",
+        "aise.bed.cds29e",
+        "aonier.bed.001",
+        "bailer.bed.bed01",
+        "bkrobo.bed.t1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:bed:0000A06A:25mj-bed001:1",
+        "urn:miot-spec-v2:device:bed:0000A06A:7499-m2pro:1",
+        "urn:miot-spec-v2:device:bed:0000A06A:abcmk-abcmok:1"
+      ],
+      "sample_customizes": {}
+    },
+    "bedstand": {
+      "device_type": "bedstand",
+      "shard": "13_health_pet_home",
+      "model_count": 1,
+      "top_vendors": [
+        "qushui"
+      ],
+      "sample_models": [
+        "qushui.bedstand.box"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:bedstand:0000A0D9:qushui-box:1"
+      ],
+      "sample_customizes": {}
+    },
+    "bike": {
+      "device_type": "bike",
+      "shard": "13_health_pet_home",
+      "model_count": 1,
+      "top_vendors": [
+        "qicyc"
+      ],
+      "sample_models": [
+        "qicyc.bike.tdp02z"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:bike:0000A073:qicyc-tdp02z:1"
+      ],
+      "sample_customizes": {}
+    },
+    "cat-litter-box": {
+      "device_type": "cat-litter-box",
+      "shard": "13_health_pet_home",
+      "model_count": 6,
+      "top_vendors": [
+        "catlin",
+        "huoman",
+        "miot",
+        "mmgg",
+        "petjc"
+      ],
+      "sample_models": [
+        "catlin.litter_box.c08",
+        "huoman.litter_box.co1",
+        "huoman.litter_box.cs106",
+        "miot.litter_box.a3q",
+        "mmgg.litter_box.lbc1",
+        "petjc.litter_box.pro"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:cat-litter-box:0000A066:catlin-c08:1",
+        "urn:miot-spec-v2:device:cat-litter-box:0000A066:huoman-co1:2",
+        "urn:miot-spec-v2:device:cat-litter-box:0000A066:huoman-cs106:1"
+      ],
+      "sample_customizes": {
+        "mmgg.litter_box.lbc1": {
+          "binary_sensor_properties": [
+            "warehouse_uninstall",
+            "cover_open",
+            "roller_uninstall",
+            "device_dump",
+            "cat_enter_state",
+            "cat_near_state",
+            "enter_time_too_long"
+          ],
+          "button_actions": [
+            "start_clean",
+            "weight_calibrate",
+            "start_smooth_litter",
+            "start_dump_litter",
+            "cancer_clean",
+            "reset_deodorant_life"
+          ],
+          "number_properties": [
+            "auto_clean_interval"
+          ],
+          "select_properties": [
+            "cat_litter_type"
+          ],
+          "sensor_properties": [
+            "usage_count",
+            "trash_can_status",
+            "cat_weight",
+            "toilet_time",
+            "cat_id",
+            "cleaning_times",
+            "cat_litter_left_stat",
+            "cat_litter_left_level",
+            "warehouse_overweight",
+            "cat_toilet_flag",
+            "deodorant_left_time",
+            "roller_overload_flag"
+          ],
+          "switch_properties": [
+            "auto_cleanup",
+            "stool_mode",
+            "auto_screen_off",
+            "no_disturb"
+          ]
+        }
+      }
+    },
+    "chair": {
+      "device_type": "chair",
+      "shard": "13_health_pet_home",
+      "model_count": 1,
+      "top_vendors": [
+        "bkrobo"
+      ],
+      "sample_models": [
+        "bkrobo.chair.bc03"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:chair:0000A0AD:bkrobo-bc03:1"
+      ],
+      "sample_customizes": {}
+    },
+    "flowerpot": {
+      "device_type": "flowerpot",
+      "shard": "13_health_pet_home",
+      "model_count": 9,
+      "top_vendors": [
+        "miot",
+        "pio",
+        "ymt",
+        "ywzs"
+      ],
+      "sample_models": [
+        "miot.flowerpot.aztest",
+        "miot.flowerpot.lr2200",
+        "miot.flowerpot.lr3300",
+        "pio.flowerpot.ivy01",
+        "ymt.flowerpot.sp",
+        "ymt.flowerpot.test01",
+        "ymt.flowerpot.v1",
+        "ymt.flowerpot.v3",
+        "ywzs.flowerpot.ywzs01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:flowerpot:0000A047:miot-aztest:2",
+        "urn:miot-spec-v2:device:flowerpot:0000A047:miot-lr2200:1",
+        "urn:miot-spec-v2:device:flowerpot:0000A047:miot-lr3300:1"
+      ],
+      "sample_customizes": {}
+    },
+    "kitchen-scale": {
+      "device_type": "kitchen-scale",
+      "shard": "13_health_pet_home",
+      "model_count": 5,
+      "top_vendors": [
+        "rrui",
+        "yoda"
+      ],
+      "sample_models": [
+        "rrui.k_scale.517",
+        "rrui.k_scale.517b",
+        "yoda.k_scale.cy80",
+        "yoda.k_scale.e2",
+        "yoda.k_scale.x3"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:kitchen-scale:0000A052:rrui-517:1",
+        "urn:miot-spec-v2:device:kitchen-scale:0000A052:rrui-517b:1",
+        "urn:miot-spec-v2:device:kitchen-scale:0000A052:yoda-cy80:1"
+      ],
+      "sample_customizes": {}
+    },
+    "massager": {
+      "device_type": "massager",
+      "shard": "13_health_pet_home",
+      "model_count": 116,
+      "top_vendors": [
+        "amtdq",
+        "beoka",
+        "blst",
+        "cym",
+        "dgqh",
+        "dtr",
+        "ecozy",
+        "gswl",
+        "hengbd",
+        "hwato",
+        "hy001",
+        "iot",
+        "janshi",
+        "jare",
+        "jback"
+      ],
+      "sample_models": [
+        "amtdq.magic_touch.a01",
+        "beoka.magic_touch.mcute",
+        "blst.magic_touch.f2pro",
+        "cym.magic_touch.a12",
+        "dgqh.magic_touch.myj02",
+        "dtr.magic_touch.p6c",
+        "ecozy.magic_touch.b029",
+        "gswl.magic_touch.x1ngd",
+        "hengbd.magic_touch.kj01",
+        "hwato.magic_touch.htamq"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:massager:0000A083:amtdq-a01:1",
+        "urn:miot-spec-v2:device:massager:0000A083:beoka-mcute:1",
+        "urn:miot-spec-v2:device:massager:0000A083:blst-f2pro:1"
+      ],
+      "sample_customizes": {}
+    },
+    "mattress": {
+      "device_type": "mattress",
+      "shard": "13_health_pet_home",
+      "model_count": 16,
+      "top_vendors": [
+        "beb",
+        "bw1994",
+        "fr1698",
+        "mpe",
+        "musi",
+        "qushui",
+        "sfy",
+        "xlm"
+      ],
+      "sample_models": [
+        "beb.mattress.byb01",
+        "bw1994.mattress.cnx25",
+        "fr1698.mattress.atbb50",
+        "fr1698.mattress.atm180",
+        "mpe.mattress.xmgjb",
+        "musi.mattress.mw1",
+        "musi.mattress.mw2",
+        "qushui.mattress.mt",
+        "qushui.mattress.mt2",
+        "qushui.mattress.mtx"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:mattress:0000A088:beb-byb01:1",
+        "urn:miot-spec-v2:device:mattress:0000A088:bw1994-cnx25:1",
+        "urn:miot-spec-v2:device:mattress:0000A088:fr1698-atbb50:1"
+      ],
+      "sample_customizes": {}
+    },
+    "pet-feeder": {
+      "device_type": "pet-feeder",
+      "shard": "13_health_pet_home",
+      "model_count": 25,
+      "top_vendors": [
+        "binuo",
+        "booer",
+        "huoman",
+        "madv",
+        "mmgg",
+        "petkit",
+        "skyrc",
+        "tuya",
+        "xiaomi",
+        "xiaovv",
+        "xqdzsw",
+        "yunzyo"
+      ],
+      "sample_models": [
+        "binuo.feeder.y1",
+        "booer.feeder.001",
+        "huoman.feeder.pf20i",
+        "madv.feeder.fjpet1",
+        "madv.feeder.fjpet2",
+        "mmgg.feeder.fi1",
+        "mmgg.feeder.inland",
+        "mmgg.feeder.petfeeder",
+        "mmgg.feeder.snack",
+        "mmgg.feeder.spec"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:pet-feeder:0000A06C:binuo-y1:1",
+        "urn:miot-spec-v2:device:pet-feeder:0000A06C:booer-001:2",
+        "urn:miot-spec-v2:device:pet-feeder:0000A06C:huoman-pf20i:1"
+      ],
+      "sample_customizes": {
+        "mmgg.feeder.fi1": {
+          "binary_sensor_properties": [
+            "outletstatus",
+            "doorstatus"
+          ],
+          "button_actions": [
+            "pet_food_out",
+            "resetclean",
+            "reset_desiccant_life"
+          ],
+          "chunk_properties": 1,
+          "exclude_miot_properties": [
+            "outfood_id",
+            "contrycode",
+            "feddplan_string",
+            "factory_result",
+            "phon_time_zonefeedplan_hour",
+            "feedplan_min",
+            "feedplan_unit",
+            "feedplan_stat",
+            "feedplan_id",
+            "getfeedplan_num"
+          ],
+          "number_properties": [
+            "key_stat",
+            "indicator_light.on"
+          ],
+          "sensor_properties": [
+            "fault",
+            "pet_food_left_level",
+            "outfood_num",
+            "cleantime",
+            "desiccant_left_time"
+          ]
+        },
+        "mmgg.feeder.inland": {
+          "binary_sensor_properties": [
+            "outletstatus",
+            "doorstatus"
+          ],
+          "button_actions": [
+            "pet_food_out",
+            "resetclean",
+            "reset_desiccant_life"
+          ],
+          "chunk_properties": 1,
+          "exclude_miot_properties": [
+            "fault",
+            "outfood_id",
+            "contrycode",
+            "feddplan_string",
+            "factory_result",
+            "phon_time_zone",
+            "feedplan_hour",
+            "feedplan_min",
+            "feedplan_unit",
+            "feedplan_stat",
+            "feedplan_id",
+            "getfeedplan_num"
+          ],
+          "sensor_properties": [
+            "pet_food_left_level",
+            "outfood_num",
+            "foodstatus",
+            "desiccant_left_time",
+            "cleantime"
+          ],
+          "switch_properties": [
+            "key_stat",
+            "indicator_light.on"
+          ]
+        },
+        "mmgg.feeder.petfeeder": {
+          "button_actions": [
+            "pet_food_out",
+            "reset_desiccant_life"
+          ],
+          "sensor_properties": [
+            "pet_food_left_level",
+            "feed_today",
+            "desiccant_left_time",
+            "cleantime"
+          ],
+          "switch_properties": [
+            "feedstatus"
+          ]
+        },
+        "xiaomi.feeder.iv2001": {
+          "binary_sensor_properties": [
+            "battery_level"
+          ],
+          "button_actions": [
+            "pet_food_out",
+            "reset_desiccant_life",
+            "weigh_manual_calibrate"
+          ],
+          "number_properties": [
+            "target_feeding_measure",
+            "food_intake_rate"
+          ],
+          "select_properties": [
+            "set_screen_display"
+          ],
+          "sensor_properties": [
+            "pet_food_left_level",
+            "status",
+            "eaten_food_measure",
+            "desiccant_left_level",
+            "desiccant_left_time"
+          ],
+          "switch_properties": [
+            "add_meal_state",
+            "food_intake_state",
+            "schedule_state",
+            "compensate_switch",
+            "prevent_accumulation"
+          ]
+        },
+        "xiaomi.feeder.pi2001": {
+          "button_actions": [
+            "pet_food_out",
+            "reset_desiccant_life",
+            "weigh_manual_calibrate"
+          ],
+          "chunk_properties": 1,
+          "number_properties": [
+            "target_feeding_measure"
+          ],
+          "sensor_properties": [
+            "pet_food_left_level",
+            "fault",
+            "eaten_food_measure",
+            "desiccant_left_level",
+            "desiccant_left_time"
+          ],
+          "switch_properties": [
+            "compensate_switch",
+            "prevent_accumulation"
+          ]
+        }
+      }
+    },
+    "pillow": {
+      "device_type": "pillow",
+      "shard": "13_health_pet_home",
+      "model_count": 6,
+      "top_vendors": [
+        "17216",
+        "hetmod",
+        "qushui",
+        "sxds"
+      ],
+      "sample_models": [
+        "17216.pillow.pl007",
+        "17216.pillow.pl008",
+        "hetmod.pillow.snore",
+        "qushui.pillow.mj02",
+        "qushui.pillow.p2",
+        "sxds.pillow.pillow02"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:pillow:0000A0A0:17216-pl007:1",
+        "urn:miot-spec-v2:device:pillow:0000A0A0:17216-pl008:1",
+        "urn:miot-spec-v2:device:pillow:0000A0A0:hetmod-snore:1"
+      ],
+      "sample_customizes": {}
+    },
+    "plant-monitor": {
+      "device_type": "plant-monitor",
+      "shard": "13_health_pet_home",
+      "model_count": 5,
+      "top_vendors": [
+        "hhcc",
+        "miot"
+      ],
+      "sample_models": [
+        "hhcc.bleflowerpot.v2",
+        "hhcc.plantmonitor.v1",
+        "miot.plantmonitor.3",
+        "miot.plantmonitor.f1",
+        "miot.plantmonitor.f2"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:plant-monitor:0000A030:hhcc-pot-v2:1",
+        "urn:miot-spec-v2:device:plant-monitor:0000A030:hhcc-v1:1",
+        "urn:miot-spec-v2:device:plant-monitor:0000A030:miot-3:1"
+      ],
+      "sample_customizes": {}
+    },
+    "scale": {
+      "device_type": "scale",
+      "shard": "13_health_pet_home",
+      "model_count": 152,
+      "top_vendors": [
+        "bairen",
+        "baobo",
+        "baoju",
+        "boro",
+        "chaoka",
+        "deli",
+        "deshi8",
+        "frks",
+        "gyao",
+        "hd699",
+        "hnjc",
+        "hongli",
+        "hsgs",
+        "huay",
+        "hyl"
+      ],
+      "sample_models": [
+        "bairen.scales.hd01",
+        "bairen.scales.hd01a",
+        "bairen.scales.hd01b",
+        "bairen.scales.hd01s",
+        "bairen.scales.s300",
+        "bairen.scales.s500s",
+        "bairen.scales.s600",
+        "bairen.scales.xtep4",
+        "baobo.scales.001",
+        "baobo.scales.003"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:scale:0000A07D:bairen-hd01:1",
+        "urn:miot-spec-v2:device:scale:0000A07D:bairen-hd01a:1",
+        "urn:miot-spec-v2:device:scale:0000A07D:bairen-hd01b:1"
+      ],
+      "sample_customizes": {}
+    },
+    "shaver": {
+      "device_type": "shaver",
+      "shard": "13_health_pet_home",
+      "model_count": 10,
+      "top_vendors": [
+        "enchen",
+        "khznkj",
+        "lbhd",
+        "tstar",
+        "xumei",
+        "ym001",
+        "zjcr"
+      ],
+      "sample_models": [
+        "enchen.razor.bs8",
+        "enchen.razor.d8",
+        "enchen.razor.z4",
+        "khznkj.razor.ks8521",
+        "lbhd.razor.hs150",
+        "tstar.razor.ra2",
+        "xumei.razor.str212",
+        "ym001.razor.my22",
+        "zjcr.razor.rs158",
+        "zjcr.razor.rs7368"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:shaver:0000A0C4:enchen-bs8:1",
+        "urn:miot-spec-v2:device:shaver:0000A0C4:enchen-d8:1",
+        "urn:miot-spec-v2:device:shaver:0000A0C4:enchen-z4:1"
+      ],
+      "sample_customizes": {}
+    },
+    "sofa": {
+      "device_type": "sofa",
+      "shard": "13_health_pet_home",
+      "model_count": 40,
+      "top_vendors": [
+        "25mj",
+        "artis",
+        "babai",
+        "bcos",
+        "bldjj",
+        "cooly",
+        "dlsp",
+        "enjia1",
+        "gaodi",
+        "gujia",
+        "guoskj",
+        "homray",
+        "kavtr",
+        "lntx",
+        "med"
+      ],
+      "sample_models": [
+        "25mj.sofa.safarm",
+        "artis.sofa.001",
+        "artis.sofa.002",
+        "babai.sofa.kh01",
+        "bcos.sofa.bcsf02",
+        "bldjj.sofa.lk001",
+        "cooly.sofa.sf001",
+        "cooly.sofa.sf002",
+        "cooly.sofa.sf003",
+        "dlsp.sofa.sf001"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:sofa:0000A0A8:25mj-safarm:1",
+        "urn:miot-spec-v2:device:sofa:0000A0A8:artis-001:1",
+        "urn:miot-spec-v2:device:sofa:0000A0A8:artis-002:1"
+      ],
+      "sample_customizes": {}
+    },
+    "toothbrush": {
+      "device_type": "toothbrush",
+      "shard": "13_health_pet_home",
+      "model_count": 23,
+      "top_vendors": [
+        "eizi",
+        "hlznkj",
+        "jrj",
+        "k0918",
+        "nancii",
+        "soocare",
+        "xiao11",
+        "xiaomi",
+        "xjyd",
+        "xmlong"
+      ],
+      "sample_models": [
+        "eizi.toothbrush.sy01",
+        "hlznkj.toothbrush.se40a",
+        "jrj.toothbrush.j3m800",
+        "k0918.toothbrush.kid01",
+        "nancii.toothbrush.t600",
+        "soocare.toothbrush.1501",
+        "soocare.toothbrush.2501",
+        "soocare.toothbrush.m1s",
+        "soocare.toothbrush.mc1",
+        "soocare.toothbrush.t501"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:toothbrush:0000A07E:eizi-sy01:1",
+        "urn:miot-spec-v2:device:toothbrush:0000A07E:hlznkj-se40a:1",
+        "urn:miot-spec-v2:device:toothbrush:0000A07E:jrj-j3m800:1"
+      ],
+      "sample_customizes": {}
+    },
+    "treadmill": {
+      "device_type": "treadmill",
+      "shard": "13_health_pet_home",
+      "model_count": 12,
+      "top_vendors": [
+        "asp",
+        "ksmb",
+        "umay",
+        "xqiao"
+      ],
+      "sample_models": [
+        "asp.treadmill.a9",
+        "asp.treadmill.pbj",
+        "ksmb.treadmill.k12",
+        "ksmb.treadmill.m1",
+        "ksmb.treadmill.m1v1",
+        "ksmb.treadmill.m2",
+        "ksmb.treadmill.v1",
+        "ksmb.treadmill.v2",
+        "umay.treadmill.p",
+        "xqiao.treadmill.q2pro1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:treadmill:0000A035:asp-a9:1",
+        "urn:miot-spec-v2:device:treadmill:0000A035:asp-pbj:1",
+        "urn:miot-spec-v2:device:treadmill:0000A035:ksmb-k12:1"
+      ],
+      "sample_customizes": {}
+    },
+    "walking-pad": {
+      "device_type": "walking-pad",
+      "shard": "13_health_pet_home",
+      "model_count": 9,
+      "top_vendors": [
+        "hsm",
+        "ksmb",
+        "ljj",
+        "magene",
+        "runmi",
+        "sld001"
+      ],
+      "sample_models": [
+        "hsm.walkingpad.c2",
+        "ksmb.walkingpad.s1",
+        "ksmb.walkingpad.v1",
+        "ksmb.walkingpad.v3",
+        "ljj.walkingpad.m7",
+        "magene.walkingpad.g83",
+        "runmi.walkingpad.walk01",
+        "sld001.walkingpad.s2",
+        "sld001.walkingpad.s2pro"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:walking-pad:0000A02F:hsm-c2:1",
+        "urn:miot-spec-v2:device:walking-pad:0000A02F:ksmb-s1:1",
+        "urn:miot-spec-v2:device:walking-pad:0000A018:ksmb-v1:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

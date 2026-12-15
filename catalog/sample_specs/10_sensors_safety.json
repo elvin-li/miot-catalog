@@ -1,0 +1,2905 @@
+{
+  "gas-sensor": {
+    "type": "urn:miot-spec-v2:device:gas-sensor:0000A022:bkxh-s2:1",
+    "description": "Gas Sensor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "gas-sensor",
+        "desc": "Gas Sensor",
+        "properties": [
+          {
+            "iid": 1001,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "正常"
+              },
+              {
+                "value": 1,
+                "description": "In Gas Leakage Alarm",
+                "comment": "天然气泄露报警"
+              }
+            ],
+            "desc": "Status"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1016,
+            "name": "high-concentration-of-gas-detected",
+            "desc": "High Concentration Of Gas Detected"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "self-check",
+        "desc": "Self Check",
+        "properties": [],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-check",
+            "in": [],
+            "out": [],
+            "desc": "Start Check"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "ir-remote-control": {
+    "type": "urn:miot-spec-v2:device:ir-remote-control:0000A025:bymiot-wlv1:1",
+    "description": "IR Remote Control",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "control",
+        "desc": "control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "ir-spec",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "ir-spec"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "ir-control",
+            "in": [],
+            "out": [],
+            "desc": "ir-control"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "setup",
+        "desc": "setup",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "device-one",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-one"
+          },
+          {
+            "iid": 2,
+            "name": "device-two",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-two"
+          },
+          {
+            "iid": 3,
+            "name": "device-three",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-three"
+          },
+          {
+            "iid": 4,
+            "name": "device-four",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-four"
+          },
+          {
+            "iid": 5,
+            "name": "device-five",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-five"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "sync",
+        "desc": "sync",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "elem-id",
+        "desc": "elem-id",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "update",
+            "desc": "update"
+          }
+        ]
+      }
+    ]
+  },
+  "magnet-sensor": {
+    "type": "urn:miot-spec-v2:device:magnet-sensor:0000A016:bkxh-yf01:1",
+    "description": "Magnet Sensor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "magnet-sensor",
+        "desc": "Magnet Sensor",
+        "properties": [
+          {
+            "iid": 1012,
+            "name": "contact-state",
+            "format": "bool",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Contact State"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1015,
+            "name": "device-forcibly-removed",
+            "desc": "Device Forcibly Removed"
+          }
+        ]
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1001,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          }
+        ]
+      }
+    ]
+  },
+  "motion-sensor": {
+    "type": "urn:miot-spec-v2:device:motion-sensor:0000A014:ainice-bt:2",
+    "description": "Motion Sensor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "motion-sensor",
+        "desc": "Motion Sensor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "motion-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "ZeroFalse",
+                "comment": "无在线 无移动"
+              },
+              {
+                "value": 1,
+                "description": "ZeroTrue",
+                "comment": "无在线 有移动"
+              },
+              {
+                "value": 2,
+                "description": "ZeroGesture",
+                "comment": "无在线 手势"
+              },
+              {
+                "value": 10,
+                "description": "OneFalse",
+                "comment": "①在线 无移动"
+              },
+              {
+                "value": 11,
+                "description": "OneTrue",
+                "comment": "①在线 有移动"
+              },
+              {
+                "value": 12,
+                "description": "OneGesture",
+                "comment": "①在线 手势"
+              },
+              {
+                "value": 20,
+                "description": "TwoFalse",
+                "comment": "②在线 无移动"
+              },
+              {
+                "value": 21,
+                "description": "TwoTrue",
+                "comment": "②在线 有移动"
+              },
+              {
+                "value": 22,
+                "description": "TwoGesture",
+                "comment": "②在线 手势"
+              },
+              {
+                "value": 30,
+                "description": "ThreeFalse",
+                "comment": "③在线 无移动"
+              },
+              {
+                "value": 31,
+                "description": "ThreeTrue",
+                "comment": "③在线 有移动"
+              },
+              {
+                "value": 32,
+                "description": "ThreeGesture",
+                "comment": "③在线 手势"
+              },
+              {
+                "value": 40,
+                "description": "FourFalse",
+                "comment": "④在线 无移动"
+              },
+              {
+                "value": 41,
+                "description": "FourTrue",
+                "comment": "④在线 有移动"
+              },
+              {
+                "value": 42,
+                "description": "FourGesture",
+                "comment": "④在线 手势"
+              },
+              {
+                "value": 50,
+                "description": "FiveFalse",
+                "comment": "⑤在线 无移动"
+              },
+              {
+                "value": 51,
+                "description": "FiveTrue",
+                "comment": "⑤在线 有移动"
+              },
+              {
+                "value": 52,
+                "description": "FiveGesture",
+                "comment": "⑤在线 手势"
+              },
+              {
+                "value": 60,
+                "description": "SixFalse",
+                "comment": "⑥在线 无移动"
+              },
+              {
+                "value": 61,
+                "description": "SixTrue",
+                "comment": "⑥在线 有移动"
+              },
+              {
+                "value": 62,
+                "description": "SixGesture",
+                "comment": "⑥在线 手势"
+              },
+              {
+                "value": 70,
+                "description": "SevenFalse",
+                "comment": "⑦在线 无移动"
+              },
+              {
+                "value": 71,
+                "description": "SevenTrue",
+                "comment": "⑦在线 有移动"
+              },
+              {
+                "value": 72,
+                "description": "SevenGesture",
+                "comment": "⑦在线 手势"
+              }
+            ],
+            "desc": "Motion State"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 3,
+            "name": "status",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              100000,
+              999999,
+              1
+            ],
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 4,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 5,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "None",
+                "comment": "无"
+              },
+              {
+                "value": 1,
+                "description": "OnlineTrue",
+                "comment": "有蓝牙在线并检测到移动"
+              },
+              {
+                "value": 2,
+                "description": "OfflineTrue",
+                "comment": "无蓝牙在线并检测到移动"
+              },
+              {
+                "value": 3,
+                "description": "WaveGesture",
+                "comment": "挥动手势"
+              },
+              {
+                "value": 4,
+                "description": "MagicGesture",
+                "comment": "魔法手势"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 6,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 7,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 8,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              31,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 9,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              1,
+              31,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 10,
+            "name": "mode",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              7200,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 11,
+            "name": "mode",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              7200,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 12,
+            "name": "mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 13,
+            "name": "mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 14,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              127,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 15,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              127,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 16,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 17,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 18,
+            "name": "mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 19,
+            "name": "mode",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1440,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 20,
+            "name": "mode",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1440,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 21,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 23,
+            "name": "mode",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              7200,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 24,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 25,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 26,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 27,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 28,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 29,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 30,
+            "name": "status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Status"
+          },
+          {
+            "iid": 31,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 32,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 33,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 34,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 35,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 36,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 37,
+            "name": "mode",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mode"
+          },
+          {
+            "iid": 38,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4,
+              1
+            ],
+            "value_list": null,
+            "desc": "Mode"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 2,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 3,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 4,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 5,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 6,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 7,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 8,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 9,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 10,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          },
+          {
+            "iid": 11,
+            "name": "no-motion",
+            "desc": "No Motion For Some Time"
+          }
+        ]
+      }
+    ]
+  },
+  "occupancy-sensor": {
+    "type": "urn:miot-spec-v2:device:occupancy-sensor:0000A0BF:090615-mw:1:0000C824",
+    "description": "Occupancy Sensor DeviceInfo",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "occupancy-sensor",
+        "desc": "Occupancy Sensor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "occupancy-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No One",
+                "comment": "无人"
+              },
+              {
+                "value": 1,
+                "description": "Has One",
+                "comment": "有人"
+              }
+            ],
+            "desc": "Occupancy Status"
+          },
+          {
+            "iid": 2,
+            "name": "no-one-determine-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              3,
+              3600,
+              1
+            ],
+            "value_list": null,
+            "desc": "No One Determine Time"
+          },
+          {
+            "iid": 3,
+            "name": "has-someone-duration",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Has Someone Duration"
+          },
+          {
+            "iid": 4,
+            "name": "no-one-duration",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "No One Duration"
+          },
+          {
+            "iid": 5,
+            "name": "illumination",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "lux",
+            "value_range": [
+              0,
+              10000,
+              1
+            ],
+            "value_list": null,
+            "desc": "Illumination"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "setting",
+        "desc": "setting",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "checkdst",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1000,
+              1
+            ],
+            "value_list": null,
+            "desc": "checkdst"
+          },
+          {
+            "iid": 2,
+            "name": "setrang",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              75,
+              600,
+              75
+            ],
+            "value_list": null,
+            "desc": "setrang"
+          },
+          {
+            "iid": 3,
+            "name": "sensitive",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "m",
+            "value_range": [
+              1,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "sensitive"
+          },
+          {
+            "iid": 4,
+            "name": "dismovechk",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "dismovechk"
+          },
+          {
+            "iid": 5,
+            "name": "indicatorlight",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "indicatorlight"
+          },
+          {
+            "iid": 6,
+            "name": "dsammw",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "dsammw"
+          },
+          {
+            "iid": 7,
+            "name": "dsacheckdst",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "dsacheckdst"
+          },
+          {
+            "iid": 8,
+            "name": "inonetime",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              60000,
+              100
+            ],
+            "value_list": null,
+            "desc": "inonetime"
+          },
+          {
+            "iid": 9,
+            "name": "remoteadra",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "remoteadra"
+          },
+          {
+            "iid": 10,
+            "name": "remoteadrb",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "remoteadrc",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "remoteadrd",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "remoteadre",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 14,
+            "name": "remoteadrf",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 15,
+            "name": "remotetype",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "remotetype"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "enremote",
+            "in": [
+              15
+            ],
+            "out": [],
+            "desc": "enremote"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "far-away",
+            "desc": "far-away"
+          },
+          {
+            "iid": 2,
+            "name": "be-close",
+            "desc": "be-close"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "mmwsetting",
+        "desc": "mmwsetting",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "statrfseta",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "statrfsetb",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "statrfsetb"
+          },
+          {
+            "iid": 3,
+            "name": "statrfsetc",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "statrfsetc"
+          },
+          {
+            "iid": 4,
+            "name": "moverfseta",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "moverfsetb",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "moverfsetb"
+          },
+          {
+            "iid": 6,
+            "name": "moverfsetc",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "moverfsetc"
+          },
+          {
+            "iid": 7,
+            "name": "sensitive",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "High",
+                "comment": "高"
+              },
+              {
+                "value": 2,
+                "description": "Mid",
+                "comment": "中"
+              },
+              {
+                "value": 3,
+                "description": "Low",
+                "comment": "低"
+              },
+              {
+                "value": 4,
+                "description": "Default",
+                "comment": "默认 "
+              }
+            ],
+            "desc": "sensitive"
+          },
+          {
+            "iid": 8,
+            "name": "sensitivem",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 8,
+                "description": "Factory",
+                "comment": "Factory"
+              },
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "Normal"
+              }
+            ],
+            "desc": "sensitivem"
+          },
+          {
+            "iid": 9,
+            "name": "roomsetting",
+            "format": "uint16",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "roomsetting"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "mmwfactory",
+            "in": [],
+            "out": [],
+            "desc": "mmwfactory"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "remote-control": {
+    "type": "urn:miot-spec-v2:device:remote-control:0000A021:090615-akswr1:1",
+    "description": "Remote Control",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "switch-sensor-for-ble",
+        "desc": "Switch Sensor For BLE",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1012,
+            "name": "click",
+            "desc": "Click"
+          },
+          {
+            "iid": 1014,
+            "name": "long-press",
+            "desc": "Long Press"
+          }
+        ]
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1001,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          }
+        ]
+      }
+    ]
+  },
+  "smoke-sensor": {
+    "type": "urn:miot-spec-v2:device:smoke-sensor:0000A023:bkxh-s1:1:0000D020",
+    "description": "bkxh sensor_smoke s1",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "smoke-sensor",
+        "desc": "Smoke Sensor",
+        "properties": [
+          {
+            "iid": 1004,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Normal Monitoring",
+                "comment": "正常监测中"
+              },
+              {
+                "value": 2,
+                "description": "In Fire Alarm",
+                "comment": "监测到火灾报警"
+              },
+              {
+                "value": 3,
+                "description": "Sensor Life Expiration",
+                "comment": "传感器寿命到期"
+              },
+              {
+                "value": 4,
+                "description": "In Fault",
+                "comment": "设备故障"
+              },
+              {
+                "value": 5,
+                "description": "Smoke Chamber Dust Warning",
+                "comment": "烟室积灰告警"
+              },
+              {
+                "value": 6,
+                "description": "High Temperature Alarm No Smoke",
+                "comment": "高温告警（无烟雾）"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 1059,
+            "name": "mute",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mute"
+          },
+          {
+            "iid": 2,
+            "name": "event-type",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Smoke Alarm",
+                "comment": "烟雾告警"
+              },
+              {
+                "value": 1,
+                "description": "Smoke And High Temperature Alarm",
+                "comment": "烟雾且高温告警"
+              },
+              {
+                "value": 2,
+                "description": "Smoke And Differential Temperature Alarm",
+                "comment": "烟雾且差温告警"
+              },
+              {
+                "value": 3,
+                "description": "Smoke Alarm Cleared",
+                "comment": "烟雾告警解除"
+              },
+              {
+                "value": 4,
+                "description": "No Smoke And High Temperature Alarm",
+                "comment": "无烟雾且高温告警"
+              },
+              {
+                "value": 5,
+                "description": "Fault Occurred",
+                "comment": "设备故障"
+              },
+              {
+                "value": 6,
+                "description": "Fault Cleared",
+                "comment": "设备故障解除"
+              },
+              {
+                "value": 7,
+                "description": "Smoke Chamber Dust Alarm",
+                "comment": "烟室积灰告警"
+              },
+              {
+                "value": 8,
+                "description": "Smoke Chamber Dust Alarm Cleared",
+                "comment": "烟室积灰告警解除"
+              },
+              {
+                "value": 9,
+                "description": "Temperature Refresh Event During Smoke Alarm",
+                "comment": "烟雾告警时温度刷新事件"
+              },
+              {
+                "value": 10,
+                "description": "Regular Reporting And Monitoring Are Normal",
+                "comment": "定时上报监测正常"
+              },
+              {
+                "value": 11,
+                "description": "Release Of High Temperature Alarm",
+                "comment": "高温告警解除"
+              },
+              {
+                "value": 12,
+                "description": "Detect Normal Events During Network Access",
+                "comment": "入网时监测正常事件"
+              },
+              {
+                "value": 13,
+                "description": "Tamper Displacement Alarm",
+                "comment": "强拆 / 移动告警"
+              },
+              {
+                "value": 14,
+                "description": "Tamper Displacement Alarm Clear",
+                "comment": "强拆 / 移动告警解除"
+              }
+            ],
+            "desc": "Event Type"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1017,
+            "name": "high-concentration-of-smoke-detected",
+            "desc": "High Concentration Of Smoke Detected"
+          },
+          {
+            "iid": 1106,
+            "name": "notification",
+            "desc": "Notification"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "single-use-battery",
+        "desc": "Single Use Battery",
+        "properties": [
+          {
+            "iid": 1132,
+            "name": "battery-state",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Fully",
+                "comment": "Fully"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "Low"
+              }
+            ],
+            "desc": "Battery State"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "submersion-sensor": {
+    "type": "urn:miot-spec-v2:device:submersion-sensor:0000A024:bkxh-yf02:1:0000D017",
+    "description": "bkxh flood yf02",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "submersion-sensor",
+        "desc": "Submersion Sensor",
+        "properties": [
+          {
+            "iid": 1006,
+            "name": "submersion-state",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Submersion State"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1001,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          }
+        ]
+      }
+    ]
+  },
+  "vibration-sensor": {
+    "type": "urn:miot-spec-v2:device:vibration-sensor:0000A09B:lumi-agl01:1",
+    "description": "Vibration Sensor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "vibration-sensor",
+        "desc": "Vibration Sensor",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Normal",
+                "comment": "正常"
+              },
+              {
+                "value": 2,
+                "description": "Low",
+                "comment": "低电量"
+              }
+            ],
+            "desc": "Battery Level"
+          },
+          {
+            "iid": 2,
+            "name": "voltage",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Voltage"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "set",
+        "desc": "set",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "thrid-click-sensitiv",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "高灵敏度",
+                "comment": "高灵敏度"
+              },
+              {
+                "value": 2,
+                "description": "中灵敏度",
+                "comment": "中灵敏度"
+              },
+              {
+                "value": 3,
+                "description": "低灵敏度",
+                "comment": "低灵敏度"
+              }
+            ],
+            "desc": "thrid-click-sensitiv"
+          },
+          {
+            "iid": 2,
+            "name": "anti-interference",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "抗干扰能力强",
+                "comment": "抗干扰能力强"
+              },
+              {
+                "value": 2,
+                "description": "抗干扰能力中",
+                "comment": "抗干扰能力中"
+              },
+              {
+                "value": 3,
+                "description": "抗干扰能力弱",
+                "comment": "抗干扰能力弱"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "alarm-sensitivity",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "1s间隔",
+                "comment": "1s间隔"
+              },
+              {
+                "value": 2,
+                "description": "5s间隔",
+                "comment": "5s间隔"
+              },
+              {
+                "value": 3,
+                "description": "10s间隔",
+                "comment": "10s间隔"
+              }
+            ],
+            "desc": "alarm-sensitivity"
+          },
+          {
+            "iid": 4,
+            "name": "work-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "三击",
+                "comment": "三击"
+              },
+              {
+                "value": 2,
+                "description": "拿走监测",
+                "comment": "拿走监测"
+              },
+              {
+                "value": 4,
+                "description": "睡眠模式",
+                "comment": "睡眠模式"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "work",
+        "desc": "work",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "body",
+            "format": "uint8",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "无人",
+                "comment": "无人"
+              },
+              {
+                "value": 2,
+                "description": "有人",
+                "comment": "有人"
+              }
+            ],
+            "desc": "body"
+          },
+          {
+            "iid": 2,
+            "name": "bed-move-signal",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "bed-move-signal"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "multistateinput",
+        "desc": "multistateinput",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "multistateinput",
+            "format": "uint16",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Even Three Tits",
+                "comment": "Even Three Tits"
+              },
+              {
+                "value": 2,
+                "description": "Two Long One Dhort Three Strikes",
+                "comment": "Two Long One Dhort Three Strikes"
+              },
+              {
+                "value": 3,
+                "description": "Two Short And One Long And Three Strikes",
+                "comment": "Two Short And One Long And Three Strikes"
+              },
+              {
+                "value": 4,
+                "description": "Four Hits",
+                "comment": "Four Hits"
+              },
+              {
+                "value": 5,
+                "description": "Five Hits",
+                "comment": "Five Hits"
+              }
+            ],
+            "desc": "multistateinput"
+          },
+          {
+            "iid": 2,
+            "name": "move-monitor",
+            "format": "uint8",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Take Away Without Direction",
+                "comment": "Take Away Without Direction"
+              }
+            ],
+            "desc": "move-monitor"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "multistate-event",
+            "desc": "multistate-event"
+          },
+          {
+            "iid": 2,
+            "name": "remote-event",
+            "desc": "remote-event"
+          }
+        ]
+      },
+      {
+        "iid": 7,
+        "name": "analoginputbaisc",
+        "desc": "analoginputbaisc",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "public-add",
+        "desc": "public-add",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "avoid-incodeletion",
+            "format": "uint8",
+            "access": [
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "设备防误删",
+                "comment": "设备防误删"
+              }
+            ],
+            "desc": "avoid-incodeletion"
+          },
+          {
+            "iid": 2,
+            "name": "heartbeat",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "heartbeat"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

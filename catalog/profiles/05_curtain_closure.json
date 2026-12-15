@@ -1,0 +1,820 @@
+{
+  "shard_id": "05_curtain_closure",
+  "device_types": {
+    "airer": {
+      "homekit": {
+        "primary_service": "WindowCovering",
+        "characteristics_map": {
+          "airer.current-position": "CurrentPosition (0..100 %, fallback from status: 0->50, 1->100, 2->0 when position absent)",
+          "airer.target-position": "TargetPosition (0..100 %)",
+          "airer.status": "PositionState (0=Stop->2 Stopped, 1=Rising->1 Increasing, 2=Down->0 Decreasing)",
+          "airer.motor-control": "HoldPosition (0=Pause->true) / TargetPosition (1=Up->100, 2=Down->0)",
+          "light.on": "Lightbulb.On (linked subservice)",
+          "light.brightness": "Lightbulb.Brightness (0..100 %, when present)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "dryer",
+          "drying-level",
+          "drying-time",
+          "left-time",
+          "uv",
+          "swing-mode",
+          "mode",
+          "upper-limit",
+          "lower-limit",
+          "motor-reverse",
+          "nightlight-switch",
+          "physical-controls-locked"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "position_range": [0, 100],
+          "step": 1,
+          "invert_position": false,
+          "discrete_status_fallback": {
+            "0": 50,
+            "1": 100,
+            "2": 0
+          },
+          "motor_control_map": {
+            "pause": 0,
+            "up": 1,
+            "down": 2
+          }
+        },
+        "siri_short_alias_zh": "晾衣架",
+        "siri_short_alias_en": "Clothes Airer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.BLINDS",
+        "traits": [
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "dual-rod models (e.g. hyd.airer.lyjpro, mrbond.airer.m33a) expose main lift + secondary rod toggle/position",
+        "mode_synonyms_zh": [
+          "上升",
+          "下降",
+          "暂停",
+          "照明",
+          "烘干",
+          "风干",
+          "消毒",
+          "杀菌"
+        ],
+        "mode_synonyms_en": [
+          "up",
+          "down",
+          "pause",
+          "light",
+          "dry",
+          "air dry",
+          "sterilize",
+          "uv"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "left-time",
+          "upper-limit",
+          "lower-limit",
+          "motor-reverse"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "cover",
+        "device_class": "blind",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "left-time": "diagnostic",
+          "upper-limit": "config",
+          "lower-limit": "config",
+          "motor-reverse": "config",
+          "drying-time": "config",
+          "nightlight-switch": "config",
+          "physical-controls-locked": "config"
+        },
+        "translation_key": "smart_airer",
+        "matter_device_type_hex": "0x0202",
+        "poll_hint": {
+          "recommended_interval_s": 20,
+          "unreadable_props": [
+            "airer.motor-control"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "晾衣架",
+          "智能晾衣架",
+          "晾衣机",
+          "电动晾衣架"
+        ],
+        "aliases_en": [
+          "clothes airer",
+          "smart airer",
+          "drying rack"
+        ],
+        "quick_intents": [
+          "升起晾衣架",
+          "降下晾衣架",
+          "暂停晾衣架",
+          "打开晾衣架灯",
+          "关闭晾衣架灯",
+          "开启晾衣架烘干",
+          "打开晾衣架杀菌"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "hyd.airer.*": {
+          "cover_position_mapping": {
+            "0": 50,
+            "1": 100,
+            "2": 0
+          },
+          "exclude_miot_properties": [
+            "motor-control"
+          ],
+          "number_properties": [
+            "drying-time"
+          ],
+          "select_properties": [
+            "mode",
+            "dryer"
+          ],
+          "switch_properties": [
+            "uv"
+          ]
+        },
+        "hyd.airer.lyjpro": {
+          "dual_rod_positions": [
+            "current-position-a",
+            "current-position-b"
+          ],
+          "invert_prop_2_11": true,
+          "disable_target_position": true,
+          "chunk_properties": 1,
+          "added_moon_light_prop": "p:3.2"
+        },
+        "hyd.airer.pro": {
+          "target_position_prop": "set-position",
+          "number_properties": [
+            "brightness",
+            "upper-limit",
+            "lower-limit"
+          ],
+          "switch_properties": [
+            "mode",
+            "nightlight-switch"
+          ]
+        },
+        "hyd.airer.znlyj5": {
+          "patch_prop_2_3_range": [0, 1, 1],
+          "cover_position_mapping": {
+            "0": 50,
+            "1": 100,
+            "2": 0
+          }
+        },
+        "lumi.airer.acn01": {
+          "miio2miot": true,
+          "motor_reverse": false,
+          "target2current_position": true,
+          "select_properties": [
+            "dry-mode"
+          ]
+        },
+        "mrbond.airer.m1s": {
+          "miio2miot_alias": "mrbond.airer.m1pro",
+          "parallel_updates": 1
+        },
+        "mrbond.airer.m31a": {
+          "disable_target_position": true,
+          "number_properties": [
+            "target-position"
+          ],
+          "cover_prop": "prop.2.10"
+        },
+        "mrbond.airer.m33a": {
+          "dual_rod_positions": [
+            "current-position-a",
+            "current-position-b"
+          ]
+        },
+        "viomi.airer.*": {
+          "cover_position_mapping": {
+            "0": 50,
+            "1": 100,
+            "2": 0
+          },
+          "number_properties": [
+            "drying-time"
+          ],
+          "select_properties": [
+            "dryer",
+            "swing-mode"
+          ]
+        }
+      }
+    },
+    "clothes-dryer": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "cleanfly-dryer.power": "Switch.On (string power coerced to bool)",
+          "cleanfly-dryer.mode": "Custom Mode / ActiveIdentifier (string enum)",
+          "cleanfly-dryer.left-time": "RemainingDuration (minutes -> seconds *60, 0..360 min step 30)",
+          "cleanfly-dryer.end-status": "StatusActive / InUse"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "error-code",
+          "end-status",
+          "left-time",
+          "physical-controls-locked"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "left_time_range_min": [0, 360],
+          "left_time_step_min": 30,
+          "power_string_coercion": true
+        },
+        "siri_short_alias_zh": "干衣机",
+        "siri_short_alias_en": "Clothes Dryer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DRYER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "烘干",
+          "热风",
+          "冷风",
+          "除菌",
+          "护理",
+          "定时"
+        ],
+        "mode_synonyms_en": [
+          "dry",
+          "hot air",
+          "cool air",
+          "sterilize",
+          "care",
+          "timer"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "error-code",
+          "end-status",
+          "power-status"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": "switch",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "error-code": "diagnostic",
+          "end-status": "diagnostic"
+        },
+        "translation_key": "clothes_dryer",
+        "matter_device_type_hex": "0x007C",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "干衣机",
+          "烘干机",
+          "烘衣机",
+          "衣物烘干机",
+          "便携干衣机"
+        ],
+        "aliases_en": [
+          "clothes dryer",
+          "dryer",
+          "garment dryer"
+        ],
+        "quick_intents": [
+          "打开干衣机",
+          "关闭干衣机",
+          "干衣机定时两小时",
+          "查看干衣机剩余时间"
+        ],
+        "confirm_required_actions": [
+          "power",
+          "on"
+        ]
+      },
+      "model_overrides": {
+        "coc.dryer.fdpsm": {
+          "custom_service": "cleanfly-dryer",
+          "power_is_string": true,
+          "left_time_step_minutes": 30,
+          "left_time_max_minutes": 360,
+          "safety_events": [
+            "error-send"
+          ]
+        }
+      }
+    },
+    "curtain": {
+      "homekit": {
+        "primary_service": "WindowCovering",
+        "characteristics_map": {
+          "curtain.current-position": "CurrentPosition (0..100 %, 0=Closed, 100=Open)",
+          "curtain.target-position": "TargetPosition (0..100 %, 0=Closed, 100=Open)",
+          "curtain.status": "PositionState (0=Stop->2 Stopped, 1=Opening->1 Increasing, 2=Closing->0 Decreasing; inferred from target vs current if absent)",
+          "curtain.motor-control": "HoldPosition (0=Pause->true) / TargetPosition (1=Open->100, 2=Close->0, 3=Toggle on linp-c4b)",
+          "battery.battery-level": "BatteryService.BatteryLevel (0..100 %, optional on battery models)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "mode",
+          "motor-reverse",
+          "wake-up-mode",
+          "enable-manual-draw-curtain",
+          "low-scan-mode",
+          "speed-level"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "position_range": [0, 100],
+          "step": 1,
+          "invert_position": false,
+          "motor_reverse_flag_prop": "motor-reverse",
+          "matter_lift_inversion": "10000 - position * 100"
+        },
+        "siri_short_alias_zh": "窗帘",
+        "siri_short_alias_en": "Curtain"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.CURTAIN",
+        "traits": [
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.StartStop"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "dual-track curtain models (e.g. curtain-2) disambiguate main drape vs sheer track",
+        "mode_synonyms_zh": [
+          "打开窗帘",
+          "关闭窗帘",
+          "暂停窗帘",
+          "拉开一半",
+          "合上"
+        ],
+        "mode_synonyms_en": [
+          "open curtain",
+          "close curtain",
+          "pause curtain",
+          "open halfway"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "motor-reverse",
+          "mode",
+          "low-scan-mode"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "cover",
+        "device_class": "curtain",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "motor-reverse": "config",
+          "mode": "config",
+          "wake-up-mode": "config",
+          "enable-manual-draw-curtain": "config",
+          "low-scan-mode": "config",
+          "speed-level": "config",
+          "battery-level": "diagnostic"
+        },
+        "translation_key": "curtain",
+        "matter_device_type_hex": "0x0202",
+        "poll_hint": {
+          "recommended_interval_s": 10,
+          "unreadable_props": [
+            "curtain.motor-control"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "窗帘",
+          "纱帘",
+          "布帘",
+          "客厅窗帘",
+          "卧室窗帘"
+        ],
+        "aliases_en": [
+          "curtain",
+          "curtains",
+          "drapes",
+          "sheer curtain"
+        ],
+        "quick_intents": [
+          "打开窗帘",
+          "关闭窗帘",
+          "暂停窗帘",
+          "窗帘打开百分之五十"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "090615.curtain.*": {
+          "auto_cloud": true,
+          "chunk_properties": 1,
+          "exclude_miot_properties": [
+            "motor-control"
+          ]
+        },
+        "090615.curtain.wsdml1": {
+          "dream_curtain_props": [
+            "default-open-position",
+            "default-close-position",
+            "wake-up-mode"
+          ]
+        },
+        "babai.curtain.cmb5": {
+          "interval_seconds": 180,
+          "exclude_miot_properties": [
+            "fault",
+            "speedselect"
+          ],
+          "select_properties": [
+            "mode",
+            "speed-level"
+          ]
+        },
+        "bjkcz.curtain.kczble": {
+          "patch_prop_2_2_name": "status-a"
+        },
+        "dooya.curtain.*": {
+          "auto_cloud": true,
+          "exclude_miot_properties": [
+            "fault"
+          ],
+          "switch_properties": [
+            "motor-reverse"
+          ]
+        },
+        "galime.curtain.*": {
+          "auto_position_reverse": true,
+          "select_properties": [
+            "speed-control"
+          ]
+        },
+        "linp.curtain.c4b": {
+          "ble_mesh": true,
+          "has_battery": true,
+          "motor_control_has_toggle_3": true
+        },
+        "lumi.curtain.hmcn01": {
+          "drop_nodes": [
+            "s:4",
+            "s:7",
+            "s:8",
+            "p:5.1"
+          ]
+        },
+        "yeelink.curtain.ctmt1": {
+          "chunk_coordinators": [],
+          "chunk_properties": 1
+        }
+      }
+    },
+    "door": {
+      "homekit": {
+        "primary_service": "LockMechanism",
+        "characteristics_map": {
+          "lock.lock-action": "LockCurrentState (event-driven: 1=Lock->1 Secured, 2=Unlock->0 Unsecured)",
+          "settings.door-status": "ContactSensor.ContactSensorState (0=Close->0 ContactDetected, 1=Open->1 ContactNotDetected)",
+          "video-doorbell.doorbell-ring": "Doorbell.ProgrammableSwitchEvent (0=SinglePress)",
+          "video-doorbell.someone-passed-by": "MotionSensor.MotionDetected"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "abnormal-condition",
+          "operation-method",
+          "operation-id",
+          "operation-position",
+          "ota-progress",
+          "ble-wifi-mac",
+          "wifi-connect",
+          "sync-settings",
+          "sync-settings-new",
+          "warning-unread",
+          "device-location",
+          "auto-upgrade"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "event_driven_lock_state": true,
+          "lock_action_map": {
+            "1": "LOCKED",
+            "2": "UNLOCKED"
+          },
+          "door_status_map": {
+            "0": "CLOSED",
+            "1": "OPEN"
+          }
+        },
+        "siri_short_alias_zh": "智能门",
+        "siri_short_alias_en": "Smart Door"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LOCK",
+        "traits": [
+          "action.devices.traits.LockUnlock",
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "pinNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "门锁状态",
+          "门状态",
+          "门铃",
+          "移动侦测",
+          "逗留提醒"
+        ],
+        "mode_synonyms_en": [
+          "lock status",
+          "door status",
+          "doorbell",
+          "motion detection",
+          "loitering alert"
+        ],
+        "hidden_diagnostic_props": [
+          "ota-progress",
+          "ble-wifi-mac",
+          "wifi-connect",
+          "warning-unread",
+          "operation-id",
+          "current-time",
+          "sync-settings-new"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "lock",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "abnormal-condition": "diagnostic",
+          "operation-method": "diagnostic",
+          "operation-id": "diagnostic",
+          "ota-progress": "diagnostic",
+          "ble-wifi-mac": "diagnostic",
+          "wifi-connect": "diagnostic",
+          "auto-upgrade": "config",
+          "alarm-interval": "config",
+          "detection-sensitivity": "config",
+          "pir-level": "config",
+          "stay-time": "config",
+          "day-night-mode": "config",
+          "inner-volume": "config",
+          "outer-volume": "config"
+        },
+        "translation_key": "smart_door",
+        "matter_device_type_hex": "0x000A",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "lock.abnormal-condition",
+            "lock.operation-method",
+            "lock.operation-id",
+            "lock.current-time",
+            "lock.operation-position",
+            "lock.lock-action",
+            "video-doorbell.current-time",
+            "settings.sync-settings-new"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能门",
+          "入户门",
+          "大门",
+          "防盗门",
+          "门锁"
+        ],
+        "aliases_en": [
+          "smart door",
+          "front door",
+          "door lock"
+        ],
+        "quick_intents": [
+          "查看大门有没有关",
+          "查看智能门状态",
+          "打开智能门移动侦测"
+        ],
+        "confirm_required_actions": [
+          "lock-action",
+          "unlock"
+        ]
+      },
+      "model_overrides": {
+        "chuangmi.door.515a01": {
+          "event_only_lock_props": true,
+          "has_video_doorbell": true,
+          "door_status_prop": "settings.door-status",
+          "unreadable_services": [
+            "lock"
+          ]
+        }
+      }
+    },
+    "window-opener": {
+      "homekit": {
+        "primary_service": "Window",
+        "characteristics_map": {
+          "window-opener.current-position": "CurrentPosition (0..100 %, 0=Closed, 100=Open)",
+          "window-opener.target-position": "TargetPosition (0..100 %, 0=Closed, 100=Open)",
+          "window-opener.motor-control": "HoldPosition (0=Pause->true) / TargetPosition (1=Open->100, 2=Close->0, 3=Toggle on linp-wd2lb)",
+          "window-opener.fault": "ObstructionDetected (bool, derived from fault or window-pinch/opening-obstructed events)",
+          "battery.battery-level": "BatteryService.BatteryLevel (0..100 %, optional on solar/battery models)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "mode",
+          "speed-level",
+          "window-power",
+          "normal-close-time",
+          "sensor-linkage",
+          "anti-pinch-hand",
+          "outo-lock",
+          "hand-move",
+          "normal-close-more",
+          "factory-reset",
+          "page-set",
+          "child-lock",
+          "max-trip"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "position_range": [0, 100],
+          "step": 1,
+          "invert_position": false,
+          "mode_reversal_value": 1,
+          "matter_lift_inversion": "10000 - position * 100"
+        },
+        "siri_short_alias_zh": "推窗器",
+        "siri_short_alias_en": "Window Opener"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.WINDOW",
+        "traits": [
+          "action.devices.traits.OpenClose",
+          "action.devices.traits.StartStop"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "开窗",
+          "关窗",
+          "暂停开窗",
+          "开窗一半",
+          "通风"
+        ],
+        "mode_synonyms_en": [
+          "open window",
+          "close window",
+          "pause window",
+          "open window halfway",
+          "ventilate"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "mode",
+          "window-power",
+          "normal-close-time",
+          "page-set",
+          "factory-reset",
+          "solar-energy-input",
+          "max-trip"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "cover",
+        "device_class": "window",
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "rain-feel": "diagnostic",
+          "battery-level": "diagnostic",
+          "solar-energy-input": "diagnostic",
+          "page-set": "diagnostic",
+          "mode": "config",
+          "speed-level": "config",
+          "window-power": "config",
+          "normal-close-time": "config",
+          "sensor-linkage": "config",
+          "anti-pinch-hand": "config",
+          "outo-lock": "config",
+          "hand-move": "config",
+          "normal-close-more": "config",
+          "child-lock": "config",
+          "max-trip": "config",
+          "anti-pinch-sensity": "config",
+          "auto-resume": "config",
+          "auto-resume-delay": "config",
+          "factory-reset": "config"
+        },
+        "translation_key": "window_opener",
+        "matter_device_type_hex": "0x0202",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [
+            "window-opener.motor-control",
+            "open-window-set.factory-reset"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "开窗器",
+          "推窗器",
+          "智能窗户",
+          "电动窗户",
+          "窗户"
+        ],
+        "aliases_en": [
+          "window opener",
+          "smart window",
+          "motorized window"
+        ],
+        "quick_intents": [
+          "打开窗户",
+          "关闭窗户",
+          "暂停窗户",
+          "窗户打开一半",
+          "下雨自动关窗状态"
+        ],
+        "confirm_required_actions": [
+          "motor-control",
+          "target-position"
+        ]
+      },
+      "model_overrides": {
+        "linp.wopener.wd1lb": {
+          "ble_mesh": true,
+          "has_rain_sensor": false,
+          "manual_events": [
+            "curtain-manually-closed",
+            "curtain-manually-opened"
+          ]
+        },
+        "linp.wopener.wd2lb": {
+          "ble_mesh": true,
+          "has_battery": true,
+          "has_solar_energy": true,
+          "motor_control_has_toggle_3": true,
+          "safety_events": [
+            "window-pinch",
+            "opening-obstructed"
+          ]
+        },
+        "yyunyi.wopener.yypy24": {
+          "miio2miot": true,
+          "chunk_properties": 1,
+          "number_properties": [
+            "speed-level",
+            "clamp-strength"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "switch_properties": [
+            "motor-reverse"
+          ],
+          "target2current_position": true
+        }
+      }
+    }
+  }
+}

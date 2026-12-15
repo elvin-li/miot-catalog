@@ -1,0 +1,211 @@
+{
+  "shard_id": "06_security_lock",
+  "device_types": {
+    "alertor": {
+      "device_type": "alertor",
+      "shard": "06_security_lock",
+      "model_count": 6,
+      "top_vendors": [
+        "dnake",
+        "easc",
+        "htcx",
+        "madv",
+        "miot"
+      ],
+      "sample_models": [
+        "dnake.alarm.def",
+        "easc.alarm.biv1",
+        "htcx.alarm.dt210",
+        "madv.alarm.winlock1",
+        "miot.alarm.hwfwq",
+        "miot.alarm.xxx"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:alertor:0000A040:dnake-def:1",
+        "urn:miot-spec-v2:device:alertor:0000A040:easc-biv1:1",
+        "urn:miot-spec-v2:device:alertor:0000A040:htcx-dt210:1"
+      ],
+      "sample_customizes": {
+        "htcx.alarm.dt210": {
+          "binary_sensor_properties": [
+            "over_voltage_alarm",
+            "under_voltage_alarm",
+            "over_current_alarm",
+            "leakage_alarm",
+            "live_line_ot_alarm",
+            "null_line_ot_alarm"
+          ],
+          "button_actions": [
+            "reset",
+            "clear_e_quantity"
+          ],
+          "number_properties": [
+            "overvolt_threshold",
+            "undervol_threshold",
+            "over_current_thresh",
+            "overcurrent_delay",
+            "residual_current_thr",
+            "temp_threshold",
+            "data_cycle"
+          ],
+          "sensor_properties": [
+            "active_power",
+            "electric_quantity",
+            "voltage",
+            "electricity",
+            "residual_current",
+            "live_line_temp",
+            "null_line_temp",
+            "line_frequency",
+            "phase_angle"
+          ],
+          "state_property": "comm_fault",
+          "switch_properties": [
+            "alarm_shielding",
+            "silent_mode",
+            "line_exchange"
+          ]
+        }
+      }
+    },
+    "clock": {
+      "device_type": "clock",
+      "shard": "06_security_lock",
+      "model_count": 5,
+      "top_vendors": [
+        "cgllc",
+        "hlwch",
+        "kpin",
+        "longwa",
+        "zimi"
+      ],
+      "sample_models": [
+        "cgllc.clock.cgc1",
+        "hlwch.clock.ddla1m",
+        "kpin.clock.l9",
+        "longwa.clock.air1",
+        "zimi.clock.myk01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:clock:0000A026:cgllc-cgc1:1",
+        "urn:miot-spec-v2:device:clock:0000A026:hlwch-ddla1m:1",
+        "urn:miot-spec-v2:device:clock:0000A026:kpin-l9:1:0000C82A"
+      ],
+      "sample_customizes": {}
+    },
+    "doorbell": {
+      "device_type": "doorbell",
+      "shard": "06_security_lock",
+      "model_count": 4,
+      "top_vendors": [
+        "linp",
+        "lkd001",
+        "madv"
+      ],
+      "sample_models": [
+        "linp.doorbell.g03",
+        "linp.doorbell.g04",
+        "lkd001.doorbell.amlkml",
+        "madv.doorbell.dltxq"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:doorbell:0000A03B:linp-g03:1",
+        "urn:miot-spec-v2:device:doorbell:0000A03B:linp-g04:1",
+        "urn:miot-spec-v2:device:doorbell:0000A03B:lkd001-amlkml:1"
+      ],
+      "sample_customizes": {
+        "linp.doorbell.g04": {
+          "number_properties": [
+            "volume"
+          ],
+          "select_actions": [
+            "play_music"
+          ],
+          "select_properties": [
+            "current_music",
+            "current_key"
+          ],
+          "sensor_properties": [
+            "pressed_key"
+          ],
+          "switch_properties": [
+            "on"
+          ]
+        }
+      }
+    },
+    "lock": {
+      "device_type": "lock",
+      "shard": "06_security_lock",
+      "model_count": 274,
+      "top_vendors": [
+        "bdf668",
+        "beck",
+        "bull",
+        "buyang",
+        "chuangmi",
+        "cnbi",
+        "dsm",
+        "haman",
+        "honyar",
+        "hooson",
+        "huohe",
+        "hutlon",
+        "iccssi",
+        "jdjz",
+        "jgwj"
+      ],
+      "sample_models": [
+        "bdf668.lock.mf24n",
+        "beck.lock.v10",
+        "bull.lock.z10",
+        "bull.lock.z33m",
+        "buyang.lock.u9",
+        "chuangmi.lock.506ac1",
+        "chuangmi.lock.530ac2",
+        "chuangmi.lock.hmi501",
+        "chuangmi.lock.hmi501b01",
+        "chuangmi.lock.hmi503a01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:lock:0000A038:bdf668-mf24n:1",
+        "urn:miot-spec-v2:device:lock:0000A038:beck-v10:1",
+        "urn:miot-spec-v2:device:lock:0000A038:bull-z10:1"
+      ],
+      "sample_customizes": {}
+    },
+    "safe-box": {
+      "device_type": "safe-box",
+      "shard": "06_security_lock",
+      "model_count": 31,
+      "top_vendors": [
+        "dayi",
+        "duoqin",
+        "lcrmcr",
+        "loock",
+        "lumi",
+        "t3ft",
+        "whdeli",
+        "yingji"
+      ],
+      "sample_models": [
+        "dayi.safe.dy",
+        "duoqin.safe.pbfv01",
+        "lcrmcr.safe.20mini",
+        "lcrmcr.safe.30mk",
+        "lcrmcr.safe.46mn",
+        "lcrmcr.safe.46yn",
+        "lcrmcr.safe.46yne",
+        "lcrmcr.safe.55kn2",
+        "lcrmcr.safe.an35sidz",
+        "lcrmcr.safe.an35sizw"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:safe-box:0000A042:dayi-dy:1",
+        "urn:miot-spec-v2:device:safe-box:0000A042:duoqin-pbfv01:1",
+        "urn:miot-spec-v2:device:safe-box:0000A042:lcrmcr-20mini:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

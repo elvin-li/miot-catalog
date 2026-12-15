@@ -1,0 +1,497 @@
+{
+  "shard_id": "04_air_treatment",
+  "device_types": {
+    "air-fresh": {
+      "device_type": "air-fresh",
+      "shard": "04_air_treatment",
+      "model_count": 97,
+      "top_vendors": [
+        "1245",
+        "aisair",
+        "bds",
+        "beoka",
+        "bjakq",
+        "bjdm",
+        "cdn",
+        "daikin",
+        "ddebei",
+        "deocea",
+        "disen",
+        "dmaker",
+        "dnake",
+        "dnk",
+        "duwi"
+      ],
+      "sample_models": [
+        "1245.airfresh.cj300",
+        "1245.airfresh.dx400",
+        "1245.airfresh.mini2",
+        "1245.airfresh.mini6",
+        "1245.airfresh.pro9",
+        "1245.airfresh.super2",
+        "1245.airfresh.super3",
+        "aisair.airfresh.asae1",
+        "bds.airfresh.bdsfj",
+        "beoka.airfresh.qlm5"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:air-fresh:0000A012:1245-cj300:1",
+        "urn:miot-spec-v2:device:air-fresh:0000A012:1245-dx400:1",
+        "urn:miot-spec-v2:device:air-fresh:0000A012:1245-mini2:1"
+      ],
+      "sample_customizes": {
+        "dmaker.airfresh.a1": {
+          "select_properties": [
+            "fan_level"
+          ],
+          "sensor_properties": [
+            "filter_life_level"
+          ],
+          "switch_properties": [
+            "heater",
+            "alarm"
+          ]
+        },
+        "dmaker.airfresh.t2017": {
+          "select_properties": [
+            "heat_level",
+            "fan_level"
+          ],
+          "sensor_properties": [
+            "filter_life_level"
+          ],
+          "switch_properties": [
+            "heater",
+            "screen.on",
+            "alarm"
+          ]
+        }
+      }
+    },
+    "air-monitor": {
+      "device_type": "air-monitor",
+      "shard": "04_air_treatment",
+      "model_count": 39,
+      "top_vendors": [
+        "beem",
+        "bj352",
+        "blink",
+        "cgllc",
+        "dnake",
+        "duka",
+        "fbs",
+        "gvhome",
+        "heiman",
+        "hsmart",
+        "iot",
+        "jyx",
+        "miaomiaoce",
+        "mibe",
+        "mirsz"
+      ],
+      "sample_models": [
+        "beem.airm.gsb",
+        "beem.airm.gsx",
+        "bj352.airmonitor.m30",
+        "blink.airmonitor.bs0001",
+        "cgllc.airm.cgd1st",
+        "cgllc.airm.cgdn1",
+        "cgllc.airm.cgs2",
+        "cgllc.airmonitor.b1",
+        "cgllc.airmonitor.s1",
+        "dnake.airm.aird"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:air-monitor:0000A008:beem-gsb:1",
+        "urn:miot-spec-v2:device:air-monitor:0000A008:beem-gsx:1",
+        "urn:miot-spec-v2:device:air-monitor:0000A008:bj352-m30:1"
+      ],
+      "sample_customizes": {
+        "cgllc.airm.cgd1st": {
+          "chunk_coordinators": [
+            {
+              "interval": 51,
+              "props": [
+                "pm2_5_density",
+                "pm10_density",
+                "co2_density"
+              ]
+            },
+            {
+              "interval": 61,
+              "props": [
+                "relative_humidity",
+                "temperature"
+              ]
+            },
+            {
+              "interval": 71,
+              "props": [
+                "battery_level",
+                "charging_state",
+                "voltage"
+              ]
+            },
+            {
+              "interval": 121,
+              "props": [
+                "monitoring_frequency",
+                "screen_off",
+                "device_off"
+              ]
+            },
+            {
+              "interval": 131,
+              "props": [
+                "screensaver_type",
+                "screensaver_time",
+                "auto_slideing_time"
+              ]
+            }
+          ],
+          "exclude_miot_properties": [
+            "start_time",
+            "end_time",
+            "tempature_unit",
+            "time_zone",
+            "page_sequence",
+            "*_led_th"
+          ],
+          "exclude_miot_services": [
+            "mac"
+          ],
+          "interval_seconds": 180,
+          "number_properties": [
+            "screensaver_time",
+            "auto_slideing_time"
+          ],
+          "select_properties": [
+            "monitoring_frequency",
+            "screen_off",
+            "device_off",
+            "screensaver_type"
+          ]
+        },
+        "cgllc.airm.cgdn1": {
+          "exclude_miot_services": [
+            "mac",
+            "settings"
+          ]
+        },
+        "cgllc.airm.cgs2": {
+          "sensor_properties": [
+            "noise_decibel"
+          ]
+        }
+      }
+    },
+    "air-purifier": {
+      "device_type": "air-purifier",
+      "shard": "04_air_treatment",
+      "model_count": 165,
+      "top_vendors": [
+        "1245",
+        "720",
+        "air",
+        "airdog",
+        "arnoo",
+        "baomi",
+        "bj352",
+        "bymiot",
+        "cgzn",
+        "coc",
+        "dmaker",
+        "eairpo",
+        "eco",
+        "era",
+        "ermi"
+      ],
+      "sample_models": [
+        "1245.airpurifier.dl01",
+        "720.airp.001",
+        "air.airp.fm3rob",
+        "airdog.airp.p50",
+        "airdog.airp.x1",
+        "airdog.airp.x5sm",
+        "airdog.airp.x7pm",
+        "airdog.airp.x7ppro",
+        "airdog.airpurifier.mn",
+        "airdog.airpurifier.x5"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:air-purifier:0000A007:1245-dl01:1",
+        "urn:miot-spec-v2:device:air-purifier:0000A007:720-001:1:0000D050",
+        "urn:miot-spec-v2:device:air-purifier:0000A007:air-fm3rob:1"
+      ],
+      "sample_customizes": {
+        "dmaker.airpurifier.f20": {
+          "sensor_properties": [
+            "moto_control"
+          ]
+        }
+      }
+    },
+    "ceiling-fan": {
+      "device_type": "ceiling-fan",
+      "shard": "04_air_treatment",
+      "model_count": 14,
+      "top_vendors": [
+        "babai",
+        "difeis",
+        "dilan",
+        "ftd",
+        "jxdh",
+        "opple",
+        "our",
+        "qjiang",
+        "yeelink"
+      ],
+      "sample_models": [
+        "babai.ven_fan.tycold",
+        "difeis.ven_fan.dql04h",
+        "dilan.ven_fan.v1",
+        "ftd.ven_fan.wfifbh",
+        "jxdh.ven_fan.dh004",
+        "opple.ven_fan.liba",
+        "opple.ven_fan.liba01",
+        "opple.ven_fan.liba02",
+        "our.ven_fan.dq01",
+        "qjiang.ven_fan.a1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:ceiling-fan:0000A059:babai-tycold:1",
+        "urn:miot-spec-v2:device:ceiling-fan:0000A059:difeis-dql04h:1",
+        "urn:miot-spec-v2:device:ceiling-fan:0000A059:dilan-v1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "dehumidifier": {
+      "device_type": "dehumidifier",
+      "shard": "04_air_treatment",
+      "model_count": 80,
+      "top_vendors": [
+        "aden",
+        "akt",
+        "cetus",
+        "daikin",
+        "dctrls",
+        "deye",
+        "dmaker",
+        "fzypyx",
+        "giz",
+        "invtop",
+        "ishima",
+        "jdjz",
+        "jinpin",
+        "kadeer",
+        "nbfdzn"
+      ],
+      "sample_models": [
+        "aden.derh.derh16",
+        "aden.derh.derh20",
+        "aden.derh.derh40",
+        "aden.derh.derh60",
+        "aden.derh.fight",
+        "aden.derh.knob16",
+        "aden.derh.nv40v2",
+        "aden.derh.tou16",
+        "aden.derh.vsd30",
+        "aden.derh.vsid30"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:dehumidifier:0000A02D:aden-derh16:1",
+        "urn:miot-spec-v2:device:dehumidifier:0000A02D:aden-derh20:1:0000D025",
+        "urn:miot-spec-v2:device:dehumidifier:0000A02D:aden-derh40:1:0000D025"
+      ],
+      "sample_customizes": {
+        "deye.derh.u20a3": {
+          "target_humidity_ratio": 9.0909
+        }
+      }
+    },
+    "diffuser": {
+      "device_type": "diffuser",
+      "shard": "04_air_treatment",
+      "model_count": 49,
+      "top_vendors": [
+        "adream",
+        "als1",
+        "bwj",
+        "era",
+        "glkj",
+        "gswl",
+        "iot",
+        "kegao",
+        "mantic",
+        "shc",
+        "sumkia",
+        "svamm1",
+        "szhhkj",
+        "szlhkj",
+        "szxzh"
+      ],
+      "sample_models": [
+        "adream.diffuser.v1",
+        "als1.diffuser.p37hx",
+        "als1.diffuser.xk35",
+        "als1.diffuser.xk36",
+        "bwj.diffuser.bw11",
+        "bwj.diffuser.h10",
+        "bwj.diffuser.k09",
+        "bwj.diffuser.s10",
+        "bwj.diffuser.s11",
+        "bwj.diffuser.s12"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:diffuser:0000A01E:adream-v1:1",
+        "urn:miot-spec-v2:device:diffuser:0000A01E:als1-p37hx:1",
+        "urn:miot-spec-v2:device:diffuser:0000A01E:als1-xk35:1"
+      ],
+      "sample_customizes": {
+        "era.diffuser.ws01": {
+          "chunk_properties": 1,
+          "number_properties": [
+            "worktime",
+            "sleeptime"
+          ],
+          "select_properties": [
+            "mode",
+            "fan_level",
+            "scene"
+          ]
+        }
+      }
+    },
+    "fan": {
+      "device_type": "fan",
+      "shard": "04_air_treatment",
+      "model_count": 258,
+      "top_vendors": [
+        "123888",
+        "air",
+        "als1",
+        "amdq",
+        "ayzn",
+        "beem",
+        "bemfa",
+        "best",
+        "blink",
+        "bm6688",
+        "bull",
+        "bymiot",
+        "cgzn",
+        "chunmi",
+        "coolki"
+      ],
+      "sample_models": [
+        "123888.fan.1121",
+        "air.fan.18123",
+        "air.fan.23110",
+        "air.fan.30140",
+        "air.fan.ad63",
+        "air.fan.ad70",
+        "air.fan.air4",
+        "air.fan.ca23ad9",
+        "als1.fan.j15pm",
+        "als1.fan.j15sl"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:fan:0000A005:123888-1121:1",
+        "urn:miot-spec-v2:device:fan:0000A005:air-18123:1",
+        "urn:miot-spec-v2:device:fan:0000A005:air-23110:1"
+      ],
+      "sample_customizes": {
+        "air.fan.ca23ad9": {
+          "unreadable_properties": true
+        }
+      }
+    },
+    "humidifier": {
+      "device_type": "humidifier",
+      "shard": "04_air_treatment",
+      "model_count": 102,
+      "top_vendors": [
+        "als1",
+        "arnoo",
+        "badian",
+        "bcase",
+        "bj352",
+        "bwj",
+        "dctrls",
+        "deerma",
+        "dmaker",
+        "edon",
+        "gneair",
+        "gros",
+        "ilvsd",
+        "jdjz",
+        "jhkdz"
+      ],
+      "sample_models": [
+        "als1.humidifier.js03",
+        "als1.humidifier.js03sl",
+        "als1.humidifier.js03yy",
+        "als1.humidifier.js04",
+        "als1.humidifier.js04sl",
+        "als1.humidifier.js04yy",
+        "als1.humidifier.js06u",
+        "als1.humidifier.js06ul",
+        "als1.humidifier.js08u",
+        "als1.humidifier.js08ul"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:humidifier:0000A00E:als1-js03:1",
+        "urn:miot-spec-v2:device:humidifier:0000A00E:als1-js03sl:1",
+        "urn:miot-spec-v2:device:humidifier:0000A00E:als1-js03yy:1"
+      ],
+      "sample_customizes": {
+        "deerma.humidifier.jsq": {
+          "chunk_properties": 1
+        },
+        "deerma.humidifier.jsq2w": {
+          "exclude_miot_services": []
+        },
+        "deerma.humidifier.jsq3": {
+          "exclude_miot_services": [
+            "custom"
+          ]
+        },
+        "deerma.humidifier.jsq4": {
+          "exclude_miot_services": []
+        },
+        "deerma.humidifier.jsq5": {
+          "chunk_properties": 4,
+          "exclude_miot_services": []
+        }
+      }
+    },
+    "sterilizer": {
+      "device_type": "sterilizer",
+      "shard": "04_air_treatment",
+      "model_count": 5,
+      "top_vendors": [
+        "era",
+        "uvfive",
+        "viomi",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "era.steriliser.gc01",
+        "uvfive.steriliser.maine",
+        "uvfive.steriliser.tiger",
+        "viomi.steriliser.v1",
+        "xiaomi.steriliser.uvs01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:sterilizer:0000A04F:era-gc01:1",
+        "urn:miot-spec-v2:device:sterilizer:0000A04F:uvfive-maine:1",
+        "urn:miot-spec-v2:device:sterilizer:0000A04F:uvfive-tiger:1"
+      ],
+      "sample_customizes": {
+        "uvfive.steriliser.maine": {
+          "chunk_properties": 1
+        }
+      }
+    }
+  }
+}

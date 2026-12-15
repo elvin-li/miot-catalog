@@ -1,0 +1,5758 @@
+{
+  "ble-speaker": {
+    "type": "urn:miot-spec-v2:device:ble-speaker:0000A0E4:xiaomi-oh3s:2",
+    "description": "Ble Speaker",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "speaker",
+        "desc": "speaker",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "volume"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "battery",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "charging-state",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "play-control",
+        "desc": "play-control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "playing-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Playing",
+                "comment": "Playing"
+              },
+              {
+                "value": 2,
+                "description": "Pause",
+                "comment": "Pause"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "playing-mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "BT-mode",
+                "comment": "BT-mode"
+              },
+              {
+                "value": 2,
+                "description": "LOCAL-mode",
+                "comment": "LOCAL-mode"
+              },
+              {
+                "value": 3,
+                "description": "USB-mode",
+                "comment": "USB-mode"
+              }
+            ],
+            "desc": "playing-mode"
+          },
+          {
+            "iid": 3,
+            "name": "cycle-mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "List-cycle",
+                "comment": "List-cycle"
+              },
+              {
+                "value": 2,
+                "description": "Random-cycle",
+                "comment": "Random-cycle"
+              },
+              {
+                "value": 3,
+                "description": "One-cycle",
+                "comment": "One-cycle"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "music-total-time",
+            "format": "string",
+            "access": [],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "music-cur-time",
+            "format": "string",
+            "access": [],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "local-mode-disabled",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "playing-mode-error",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "play",
+            "in": [],
+            "out": [],
+            "desc": "play"
+          },
+          {
+            "iid": 2,
+            "name": "pause",
+            "in": [],
+            "out": [],
+            "desc": "pause"
+          },
+          {
+            "iid": 3,
+            "name": "previous",
+            "in": [],
+            "out": [],
+            "desc": "previous"
+          },
+          {
+            "iid": 4,
+            "name": "next",
+            "in": [],
+            "out": [],
+            "desc": "next"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "light",
+        "desc": "light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "color",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              16777215,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 21,
+                "description": "Flow",
+                "comment": "Flow"
+              },
+              {
+                "value": 22,
+                "description": "Flare",
+                "comment": "Flare"
+              },
+              {
+                "value": 1,
+                "description": "Color",
+                "comment": "Color"
+              },
+              {
+                "value": 23,
+                "description": "Breath",
+                "comment": "Breath"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "setting",
+        "desc": "setting",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "auto-shutdown",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "auto-shutdown-time",
+            "format": "uint16",
+            "access": [],
+            "unit": "minutes",
+            "value_range": [
+              1,
+              300,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "prompt-broadcast",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "indicator-light",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "power-broadcast",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "sound-effect",
+        "desc": "sound-effect",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Balance",
+                "comment": "Balance"
+              },
+              {
+                "value": 2,
+                "description": "Indoor",
+                "comment": "Indoor"
+              },
+              {
+                "value": 3,
+                "description": "Outdoor",
+                "comment": "Outdoor"
+              },
+              {
+                "value": 4,
+                "description": "Custom",
+                "comment": "Custom"
+              },
+              {
+                "value": 0,
+                "description": "Null",
+                "comment": "Null"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "treble",
+            "format": "int8",
+            "access": [],
+            "unit": "dB",
+            "value_range": [
+              -6,
+              6,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "bass",
+            "format": "int8",
+            "access": [],
+            "unit": "dB",
+            "value_range": [
+              -6,
+              6,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "st-step",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              1,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "st-play-option",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "A Sound Effect",
+                "comment": "A Sound Effect"
+              },
+              {
+                "value": 2,
+                "description": "B Sound Effect",
+                "comment": "B Sound Effect"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "st-user-option",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "A Better",
+                "comment": "A Better"
+              },
+              {
+                "value": 2,
+                "description": "B Better",
+                "comment": "B Better"
+              },
+              {
+                "value": 3,
+                "description": "Both Well",
+                "comment": "Both Well"
+              },
+              {
+                "value": 4,
+                "description": "None Well",
+                "comment": "None Well"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "st-custom-mode-id",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              1,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "st-gain",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "st-ratio",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "mid",
+            "format": "int8",
+            "access": [],
+            "unit": "dB",
+            "value_range": [
+              -6,
+              6,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "st-device-cancel",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "NotCancel",
+                "comment": "NotCancel"
+              },
+              {
+                "value": 1,
+                "description": "StateChanged",
+                "comment": "StateChanged"
+              },
+              {
+                "value": 2,
+                "description": "Timeout",
+                "comment": "Timeout"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "st-adjust-effect",
+            "in": [
+              4,
+              5
+            ],
+            "out": [
+              7,
+              8,
+              9
+            ],
+            "desc": "st-adjust-effect"
+          },
+          {
+            "iid": 2,
+            "name": "st-select-effect",
+            "in": [
+              4,
+              6
+            ],
+            "out": [],
+            "desc": "st-select-effect"
+          },
+          {
+            "iid": 3,
+            "name": "st-set-custom-mode",
+            "in": [
+              7,
+              8
+            ],
+            "out": [],
+            "desc": "st-set-custom-mode"
+          },
+          {
+            "iid": 4,
+            "name": "st-audition",
+            "in": [
+              8
+            ],
+            "out": [],
+            "desc": "st-audition"
+          },
+          {
+            "iid": 5,
+            "name": "st-del-custom-mode",
+            "in": [
+              7,
+              8
+            ],
+            "out": [],
+            "desc": "st-del-custom-mode"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "combine-playback",
+        "desc": "combine-playback",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Stereo",
+                "comment": "Stereo"
+              },
+              {
+                "value": 2,
+                "description": "Part",
+                "comment": "Part"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "combine-equip",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "combine-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "None",
+                "comment": "None"
+              },
+              {
+                "value": 1,
+                "description": "TWSMaster",
+                "comment": "TWSMaster"
+              },
+              {
+                "value": 2,
+                "description": "TWSSlave",
+                "comment": "TWSSlave"
+              },
+              {
+                "value": 3,
+                "description": "BISMaster",
+                "comment": "BISMaster"
+              },
+              {
+                "value": 4,
+                "description": "BISSlave",
+                "comment": "BISSlave"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "combine-equip",
+            "in": [
+              3
+            ],
+            "out": [],
+            "desc": "combine-equip"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "custom",
+        "desc": "custom",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "default-device-name",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "exit-fw-upgrade-page",
+            "in": [],
+            "out": [],
+            "desc": "exit-fw-upgrade-page"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "bluetooth-speaker",
+        "desc": "bluetooth-speaker",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "connect-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "NotConnected",
+                "comment": "NotConnected"
+              },
+              {
+                "value": 2,
+                "description": "Connected",
+                "comment": "Connected"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 11,
+        "name": "wifi",
+        "desc": "wifi",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "wifi-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "NotConnected",
+                "comment": "NotConnected"
+              },
+              {
+                "value": 2,
+                "description": "Connecting",
+                "comment": "Connecting"
+              },
+              {
+                "value": 3,
+                "description": "Connected",
+                "comment": "Connected"
+              }
+            ],
+            "desc": "wifi-state"
+          },
+          {
+            "iid": 2,
+            "name": "wifi-ssid",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "wifi-password",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "error-code",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Success",
+                "comment": "Success"
+              },
+              {
+                "value": 1,
+                "description": "Failed-Password",
+                "comment": "Failed-Password"
+              },
+              {
+                "value": 2,
+                "description": "Failed-No-Wifi",
+                "comment": "Failed-No-Wifi"
+              },
+              {
+                "value": 3,
+                "description": "Failed-Timeout",
+                "comment": "Failed-Timeout"
+              },
+              {
+                "value": 4,
+                "description": "Failed-IP",
+                "comment": "Failed-IP"
+              },
+              {
+                "value": 5,
+                "description": "Failed-Protocol",
+                "comment": "Failed-Protocol"
+              }
+            ],
+            "desc": "error-code"
+          },
+          {
+            "iid": 5,
+            "name": "scan-wifi-member",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "keep-alive-interval",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "keep-alive-max-miss",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "keep-alive-max-miss"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "connect",
+            "in": [
+              2,
+              3
+            ],
+            "out": [],
+            "desc": "connect"
+          },
+          {
+            "iid": 2,
+            "name": "connect-only-ssid",
+            "in": [
+              2
+            ],
+            "out": [],
+            "desc": "connect-only-ssid"
+          },
+          {
+            "iid": 3,
+            "name": "wifi-scan-open",
+            "in": [
+              6,
+              7
+            ],
+            "out": [],
+            "desc": "wifi-scan-open"
+          },
+          {
+            "iid": 4,
+            "name": "wifi-scan-close",
+            "in": [],
+            "out": [],
+            "desc": "wifi-scan-close"
+          },
+          {
+            "iid": 5,
+            "name": "wifi-keep-alive",
+            "in": [],
+            "out": [],
+            "desc": "wifi-keep-alive"
+          },
+          {
+            "iid": 6,
+            "name": "keep-alive-close",
+            "in": [],
+            "out": [],
+            "desc": "keep-alive-close"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 12,
+        "name": "sd",
+        "desc": "sd",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "sd-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Normal",
+                "comment": "Normal"
+              },
+              {
+                "value": 2,
+                "description": "Abnormal",
+                "comment": "Abnormal"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "sd-storage-total",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "sd-storage-used",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "sd-storage-full",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "sd-format",
+            "in": [],
+            "out": [],
+            "desc": "sd-format"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 13,
+        "name": "playing-list",
+        "desc": "playing-list",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "music-id",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "music-ids",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "music-ids-offset",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "music-ids-count",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "music-info",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "music-info"
+          },
+          {
+            "iid": 6,
+            "name": "refresh-token",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "refresh-token"
+          },
+          {
+            "iid": 7,
+            "name": "user-id",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "cp-name",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "QQ",
+                "comment": "QQ"
+              },
+              {
+                "value": 2,
+                "description": "WY",
+                "comment": "WY"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "sync-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Synchronizing",
+                "comment": "Synchronizing"
+              },
+              {
+                "value": 2,
+                "description": "Idle",
+                "comment": "Idle"
+              },
+              {
+                "value": 3,
+                "description": "Finish",
+                "comment": "Finish"
+              },
+              {
+                "value": 4,
+                "description": "Error",
+                "comment": "Error"
+              }
+            ],
+            "desc": "sync-state"
+          },
+          {
+            "iid": 10,
+            "name": "sync-favorite-switch",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "music-downloaded-wy",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "music-downloaded-qq",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "sync-total",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 14,
+            "name": "sync-completed",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "sync-completed"
+          },
+          {
+            "iid": 15,
+            "name": "sync-error",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 16,
+            "name": "error-code",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Not-error",
+                "comment": "Not-error"
+              },
+              {
+                "value": 1,
+                "description": "Network-error",
+                "comment": "Network-error"
+              },
+              {
+                "value": 2,
+                "description": "Insufficient-storage",
+                "comment": "Insufficient-storage"
+              },
+              {
+                "value": 3,
+                "description": "Download-prohibited",
+                "comment": "Download-prohibited"
+              },
+              {
+                "value": 4,
+                "description": "Download-limit-exceeded",
+                "comment": "Download-limit-exceeded"
+              }
+            ],
+            "desc": "error-code"
+          },
+          {
+            "iid": 17,
+            "name": "music-data-key",
+            "format": "int64",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              999999999999999,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 18,
+            "name": "local-muisc-enable",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "delete-music-by-ids",
+            "in": [
+              2,
+              8
+            ],
+            "out": [],
+            "desc": "delete-music-by-ids"
+          },
+          {
+            "iid": 2,
+            "name": "set-sync-info",
+            "in": [
+              6,
+              7
+            ],
+            "out": [],
+            "desc": "set-sync-info"
+          },
+          {
+            "iid": 3,
+            "name": "sync-music",
+            "in": [
+              2,
+              8
+            ],
+            "out": [],
+            "desc": "sync-music"
+          },
+          {
+            "iid": 4,
+            "name": "get-music-ids",
+            "in": [
+              3,
+              4,
+              8
+            ],
+            "out": [
+              2
+            ],
+            "desc": "get-music-ids"
+          },
+          {
+            "iid": 5,
+            "name": "get-music-info",
+            "in": [
+              1,
+              8
+            ],
+            "out": [
+              5
+            ],
+            "desc": "get-music-info"
+          },
+          {
+            "iid": 6,
+            "name": "play-music-id",
+            "in": [
+              1,
+              8
+            ],
+            "out": [],
+            "desc": "play-music-id"
+          },
+          {
+            "iid": 7,
+            "name": "reset-sync-state",
+            "in": [],
+            "out": [],
+            "desc": "reset-sync-state"
+          },
+          {
+            "iid": 8,
+            "name": "get-sync-error-info",
+            "in": [
+              3,
+              4
+            ],
+            "out": [
+              2
+            ],
+            "desc": "get-sync-error-info"
+          },
+          {
+            "iid": 9,
+            "name": "sync-forced-end",
+            "in": [],
+            "out": [],
+            "desc": "sync-forced-end"
+          },
+          {
+            "iid": 10,
+            "name": "get-music-ids-nocp",
+            "in": [
+              3,
+              4
+            ],
+            "out": [
+              2
+            ],
+            "desc": "get-music-ids-nocp"
+          },
+          {
+            "iid": 11,
+            "name": "cp-unbind",
+            "in": [
+              8
+            ],
+            "out": [],
+            "desc": "cp-unbind"
+          },
+          {
+            "iid": 12,
+            "name": "cp-clear-data",
+            "in": [
+              8
+            ],
+            "out": [],
+            "desc": "cp-clear-data"
+          },
+          {
+            "iid": 13,
+            "name": "local-mode-reset",
+            "in": [],
+            "out": [],
+            "desc": "local-mode-reset"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 14,
+        "name": "cp-account-status",
+        "desc": "cp-account-status",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "qq-account-binding",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Not-binding",
+                "comment": "Not-binding"
+              },
+              {
+                "value": 1,
+                "description": "Not-VIP",
+                "comment": "Not-VIP"
+              },
+              {
+                "value": 2,
+                "description": "VIP",
+                "comment": "VIP"
+              }
+            ],
+            "desc": "qq-account-binding"
+          },
+          {
+            "iid": 2,
+            "name": "wy-account-binding",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Not-binding",
+                "comment": "Not-binding"
+              },
+              {
+                "value": 1,
+                "description": "Not-VIP",
+                "comment": "Not-VIP"
+              },
+              {
+                "value": 2,
+                "description": "VIP",
+                "comment": "VIP"
+              }
+            ],
+            "desc": "wy-account-binding"
+          },
+          {
+            "iid": 3,
+            "name": "qq-vip-expired-time",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "qq-vip-expired-time"
+          },
+          {
+            "iid": 4,
+            "name": "wy-vip-expired-time",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "wy-vip-expired-time"
+          },
+          {
+            "iid": 5,
+            "name": "get-qq-account-state",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "cp-account-status",
+            "in": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "out": [],
+            "desc": "cp-account-status"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 15,
+        "name": "demo-test",
+        "desc": "demo-test",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "binding-life-ctrl",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "vip-life-ctrl",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "gateway": {
+    "type": "urn:miot-spec-v2:device:gateway:0000A019:090615-ac10:1",
+    "description": "Gateway",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "gateway",
+        "desc": "Gateway",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "projector": {
+    "type": "urn:miot-spec-v2:device:projector:0000A02C:asu-apro:1",
+    "description": "Projector",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "speaker",
+        "desc": "Speaker",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              50,
+              1
+            ],
+            "value_list": null,
+            "desc": "Volume"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "ble-control",
+        "desc": "BLE Local Control",
+        "properties": [],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "turn-on",
+            "in": [],
+            "out": [],
+            "desc": "Turn On"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "play-control",
+        "desc": "Play Control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "playing-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Playing",
+                "comment": "播放"
+              },
+              {
+                "value": 0,
+                "description": "Paused",
+                "comment": "暂停"
+              }
+            ],
+            "desc": "Playing State"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 2,
+            "name": "play",
+            "in": [],
+            "out": [],
+            "desc": "Play"
+          },
+          {
+            "iid": 3,
+            "name": "pause",
+            "in": [],
+            "out": [],
+            "desc": "Pause"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "message-router",
+        "desc": "Message Router",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "request",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Request"
+          },
+          {
+            "iid": 2,
+            "name": "response",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Response"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "post",
+            "in": [
+              1
+            ],
+            "out": [
+              2
+            ],
+            "desc": "Post"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "projector",
+        "desc": "Projector",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "input-control",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "HDMI 1",
+                "comment": "HDMI 1"
+              },
+              {
+                "value": 2,
+                "description": "HDMI 2",
+                "comment": "HDMI 2"
+              },
+              {
+                "value": 3,
+                "description": "HDMI 3",
+                "comment": "HDMI 3"
+              },
+              {
+                "value": 4,
+                "description": "HDMI",
+                "comment": "HDMI"
+              }
+            ],
+            "desc": "TV Input Control"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "turn-off",
+            "in": [],
+            "out": [],
+            "desc": "Turn Off"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "keyevent",
+        "desc": "keyevent",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "keycode",
+            "format": "uint16",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1023,
+              1
+            ],
+            "value_list": null,
+            "desc": "keycode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 2,
+            "name": "onkey",
+            "in": [
+              1
+            ],
+            "out": [],
+            "desc": "onkey"
+          },
+          {
+            "iid": 3,
+            "name": "long-press-power",
+            "in": [],
+            "out": [],
+            "desc": "long-press-power"
+          },
+          {
+            "iid": 4,
+            "name": "vup",
+            "in": [],
+            "out": [],
+            "desc": "vup"
+          },
+          {
+            "iid": 5,
+            "name": "vdown",
+            "in": [],
+            "out": [],
+            "desc": "vdown"
+          },
+          {
+            "iid": 6,
+            "name": "pp",
+            "in": [],
+            "out": [],
+            "desc": "pp"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "repeater": {
+    "type": "urn:miot-spec-v2:device:repeater:0000A037:xiaomi-plc-v1:1",
+    "description": "Repeater",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "repeater",
+        "desc": "Repeater",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "connected-device-number",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Connected Device Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "router": {
+    "type": "urn:miot-spec-v2:device:router:0000A036:isa-mr01hl:1",
+    "description": "Router",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "router",
+        "desc": "Router",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "download-speed",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Download Speed"
+          },
+          {
+            "iid": 2,
+            "name": "upload-speed",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Upload Speed"
+          },
+          {
+            "iid": 3,
+            "name": "connected-device-number",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "Connected Device Number"
+          },
+          {
+            "iid": 4,
+            "name": "network-connection-type",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "DHCP",
+                "comment": "自动拨号（自动从运营商获取IP地址）"
+              },
+              {
+                "value": 1,
+                "description": "PPPOE",
+                "comment": "宽带账号（输入运营商提供的宽带账号、密码）"
+              },
+              {
+                "value": 2,
+                "description": "STATIC",
+                "comment": "静态IP（输入运营商提供的固定IP地址等参数）"
+              }
+            ],
+            "desc": "Network Connection Type"
+          },
+          {
+            "iid": 5,
+            "name": "ip-address",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "IP Address"
+          },
+          {
+            "iid": 6,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Idle",
+                "comment": "正常"
+              },
+              {
+                "value": 2,
+                "description": "Busy",
+                "comment": "繁忙"
+              },
+              {
+                "value": 0,
+                "description": "Invalid",
+                "comment": "默认"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 7,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "默认"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 8,
+            "name": "ppp-username",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "PPPOE Username"
+          },
+          {
+            "iid": 9,
+            "name": "ppp-encrypted-password",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "PPPOE Encrypted Password"
+          },
+          {
+            "iid": 10,
+            "name": "static-ip-address",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Static IP Address"
+          },
+          {
+            "iid": 11,
+            "name": "subnet-mask",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Subnet Mask"
+          },
+          {
+            "iid": 12,
+            "name": "gateway-ip-address",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Gateway IP Address"
+          },
+          {
+            "iid": 13,
+            "name": "dns-ip-address",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "DNS IP Address"
+          },
+          {
+            "iid": 14,
+            "name": "dns-auto-mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "DNS Auto Mode"
+          },
+          {
+            "iid": 15,
+            "name": "access-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "Access Mode"
+          },
+          {
+            "iid": 16,
+            "name": "rssi",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Received Signal Strength Indicator"
+          },
+          {
+            "iid": 17,
+            "name": "wifi-band-combine",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "WiFi Band Combine"
+          },
+          {
+            "iid": 18,
+            "name": "online-time",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Online Time"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "wifi",
+        "desc": "wifi",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "wifi-ssid",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "wifi-ssid"
+          },
+          {
+            "iid": 2,
+            "name": "wifi-encrypted-pwd",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "wifi-encrypted-pwd"
+          },
+          {
+            "iid": 3,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "on"
+          },
+          {
+            "iid": 4,
+            "name": "wifi-ssid-hidden",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "wifi-ssid-hidden"
+          },
+          {
+            "iid": 5,
+            "name": "encrypted-strength",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "encrypted-strength"
+          },
+          {
+            "iid": 6,
+            "name": "signal-strength",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "signal-strength"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "gust-wifi",
+        "desc": "gust-wifi",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "device",
+        "desc": "device",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "device-name",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-name"
+          },
+          {
+            "iid": 2,
+            "name": "device-icon",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-icon"
+          },
+          {
+            "iid": 3,
+            "name": "device-ip",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-ip"
+          },
+          {
+            "iid": 4,
+            "name": "device-mac",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-mac"
+          },
+          {
+            "iid": 5,
+            "name": "device-internet-type",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              10,
+              1
+            ],
+            "value_list": null,
+            "desc": "device-internet-type"
+          },
+          {
+            "iid": 6,
+            "name": "device-type",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-type"
+          },
+          {
+            "iid": 7,
+            "name": "device-band",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-band"
+          },
+          {
+            "iid": 8,
+            "name": "device-mode",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-mode"
+          },
+          {
+            "iid": 9,
+            "name": "device-router",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "device-router"
+          },
+          {
+            "iid": 10,
+            "name": "device-up-speed",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "device-up-speed"
+          },
+          {
+            "iid": 11,
+            "name": "device-down-speed",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "device-down-speed"
+          },
+          {
+            "iid": 12,
+            "name": "device-rssi",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "device-rssi"
+          },
+          {
+            "iid": 13,
+            "name": "dev-online-time",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-online-time"
+          },
+          {
+            "iid": 14,
+            "name": "dev-net-access",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-net-access"
+          },
+          {
+            "iid": 15,
+            "name": "dev-time-limit",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-time-limit"
+          },
+          {
+            "iid": 16,
+            "name": "dev-speed-limit",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-speed-limit"
+          },
+          {
+            "iid": 17,
+            "name": "dev-max-upload",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2147483647,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-max-upload"
+          },
+          {
+            "iid": 18,
+            "name": "dev-max-download",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2147483647,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-max-download"
+          },
+          {
+            "iid": 19,
+            "name": "dev-url-access",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-url-access"
+          },
+          {
+            "iid": 20,
+            "name": "dev-black-list",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-black-list"
+          },
+          {
+            "iid": 21,
+            "name": "dev-white-list",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-white-list"
+          },
+          {
+            "iid": 22,
+            "name": "dev-notice",
+            "format": "string",
+            "access": [
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-notice"
+          },
+          {
+            "iid": 23,
+            "name": "dev-access-time",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-access-time"
+          },
+          {
+            "iid": 24,
+            "name": "dev-offline-notice",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-offline-notice"
+          },
+          {
+            "iid": 25,
+            "name": "dev-offline-time",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-offline-time"
+          },
+          {
+            "iid": 26,
+            "name": "router-dev-num",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-dev-num"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "get-dev-info",
+            "in": [
+              4
+            ],
+            "out": [
+              11,
+              10,
+              1,
+              12,
+              13,
+              3,
+              4,
+              14,
+              23,
+              5
+            ],
+            "desc": "get-dev-info"
+          },
+          {
+            "iid": 2,
+            "name": "set-dev-name",
+            "in": [
+              4,
+              1
+            ],
+            "out": [],
+            "desc": "set-dev-name"
+          },
+          {
+            "iid": 3,
+            "name": "get-router-info",
+            "in": [
+              4
+            ],
+            "out": [
+              11,
+              10,
+              1,
+              12,
+              13,
+              3,
+              4,
+              5,
+              9,
+              26
+            ],
+            "desc": "get-router-info"
+          },
+          {
+            "iid": 4,
+            "name": "set-dev-net-limit",
+            "in": [
+              4,
+              14
+            ],
+            "out": [],
+            "desc": "set-dev-net-limit"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "custom-router",
+        "desc": "custom-router",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "router-name",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-name"
+          },
+          {
+            "iid": 2,
+            "name": "router-sn",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-sn"
+          },
+          {
+            "iid": 3,
+            "name": "router-wan-ip",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-wan-ip"
+          },
+          {
+            "iid": 4,
+            "name": "router-mesh-type",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-mesh-type"
+          },
+          {
+            "iid": 5,
+            "name": "router-internet-type",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-internet-type"
+          },
+          {
+            "iid": 6,
+            "name": "router-rssi",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-rssi"
+          },
+          {
+            "iid": 7,
+            "name": "router-led-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-led-status"
+          },
+          {
+            "iid": 8,
+            "name": "router-uptime",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-uptime"
+          },
+          {
+            "iid": 9,
+            "name": "router-online-time",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-online-time"
+          },
+          {
+            "iid": 10,
+            "name": "router-firmware-v",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-firmware-v"
+          },
+          {
+            "iid": 11,
+            "name": "router-reboot",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-reboot"
+          },
+          {
+            "iid": 12,
+            "name": "router-reboot-plan",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-reboot-plan"
+          },
+          {
+            "iid": 13,
+            "name": "router-auto-update",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "router-auto-update"
+          },
+          {
+            "iid": 14,
+            "name": "router-update-time",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-update-time"
+          },
+          {
+            "iid": 15,
+            "name": "add-child-rt-switch",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "add-child-rt-switch"
+          },
+          {
+            "iid": 16,
+            "name": "add-child-rt-result",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "add-child-rt-result"
+          },
+          {
+            "iid": 17,
+            "name": "router-mac",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-mac"
+          },
+          {
+            "iid": 18,
+            "name": "rt-manage-pwd",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "rt-manage-pwd"
+          },
+          {
+            "iid": 19,
+            "name": "rt-online-notice",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "rt-online-notice"
+          },
+          {
+            "iid": 20,
+            "name": "rt-offline-notice",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "rt-offline-notice"
+          },
+          {
+            "iid": 21,
+            "name": "customer-did",
+            "format": "string",
+            "access": [
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "customer-did"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "get-router-led-name",
+            "in": [
+              17
+            ],
+            "out": [
+              1,
+              7
+            ],
+            "desc": "get-router-led-name"
+          },
+          {
+            "iid": 2,
+            "name": "set-router-name",
+            "in": [
+              17,
+              1
+            ],
+            "out": [],
+            "desc": "set-router-name"
+          },
+          {
+            "iid": 3,
+            "name": "set-router-led",
+            "in": [
+              17,
+              7
+            ],
+            "out": [],
+            "desc": "set-router-led"
+          },
+          {
+            "iid": 4,
+            "name": "disconnect-router",
+            "in": [
+              17
+            ],
+            "out": [],
+            "desc": "disconnect-router"
+          },
+          {
+            "iid": 5,
+            "name": "reboot-router",
+            "in": [
+              17
+            ],
+            "out": [],
+            "desc": "reboot-router"
+          },
+          {
+            "iid": 6,
+            "name": "reset-router",
+            "in": [
+              17
+            ],
+            "out": [],
+            "desc": "reset-router"
+          },
+          {
+            "iid": 7,
+            "name": "set-add-router-state",
+            "in": [
+              15
+            ],
+            "out": [],
+            "desc": "set-add-router-state"
+          },
+          {
+            "iid": 8,
+            "name": "get-search-rt-result",
+            "in": [
+              17
+            ],
+            "out": [
+              17
+            ],
+            "desc": "get-search-rt-result"
+          },
+          {
+            "iid": 9,
+            "name": "add-router",
+            "in": [
+              17
+            ],
+            "out": [],
+            "desc": "add-router"
+          },
+          {
+            "iid": 10,
+            "name": "get-add-rt-result",
+            "in": [
+              17
+            ],
+            "out": [
+              16
+            ],
+            "desc": "get-add-rt-result"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "customer-wifi",
+        "desc": "customer-wifi",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fifth-g-ssid-hidden",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "fifth-g-ssid-hidden"
+          },
+          {
+            "iid": 2,
+            "name": "fifth-g-ssid",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "fifth-g-ssid"
+          },
+          {
+            "iid": 3,
+            "name": "fifth-g-encryption",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "fifth-g-encryption"
+          },
+          {
+            "iid": 4,
+            "name": "fifth-g-signal",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "fifth-g-signal"
+          },
+          {
+            "iid": 5,
+            "name": "fifth-g-pwd",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "fifth-g-pwd"
+          },
+          {
+            "iid": 6,
+            "name": "child-rt-net-status",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "child-rt-net-status"
+          },
+          {
+            "iid": 7,
+            "name": "online-dev-rssi",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "online-dev-rssi"
+          },
+          {
+            "iid": 8,
+            "name": "two-g-ssid",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "two-g-ssid"
+          },
+          {
+            "iid": 9,
+            "name": "two-g-pwd",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "two-g-pwd"
+          },
+          {
+            "iid": 10,
+            "name": "two-g-signal",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "two-g-signal"
+          },
+          {
+            "iid": 11,
+            "name": "two-g-encryption",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": "two-g-encryption"
+          },
+          {
+            "iid": 12,
+            "name": "ecdh-value",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "ecdh-value"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "set-wifi-for-two",
+            "in": [
+              8,
+              9,
+              10,
+              11
+            ],
+            "out": [],
+            "desc": "set-wifi-for-two"
+          },
+          {
+            "iid": 2,
+            "name": "set-wifi-for-ive",
+            "in": [
+              2,
+              5,
+              4,
+              3
+            ],
+            "out": [],
+            "desc": "set-wifi-for-ive"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "custom-guest-wifi",
+        "desc": "custom-guest-wifi",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "device-list",
+        "desc": "device-list",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "dev-list-up-speed",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-list-up-speed"
+          },
+          {
+            "iid": 2,
+            "name": "dev-list-downspeed",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-list-downspeed"
+          },
+          {
+            "iid": 3,
+            "name": "dev-list-mac",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-list-mac"
+          },
+          {
+            "iid": 4,
+            "name": "dev-list-rssi",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-list-rssi"
+          },
+          {
+            "iid": 5,
+            "name": "dev-list-page",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-list-page"
+          },
+          {
+            "iid": 6,
+            "name": "dev-total-upload",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-total-upload"
+          },
+          {
+            "iid": 7,
+            "name": "dev-total-download",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "dev-total-download"
+          },
+          {
+            "iid": 8,
+            "name": "dev-list-access-type",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-list-access-type"
+          },
+          {
+            "iid": 9,
+            "name": "dev-ten-min-flowstat",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dev-ten-min-flowstat"
+          },
+          {
+            "iid": 10,
+            "name": "signal-dev-mac",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "signal-dev-mac"
+          },
+          {
+            "iid": 11,
+            "name": "router-online-status",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "router-online-status"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "dev-list-get-upspeed",
+            "in": [
+              3
+            ],
+            "out": [
+              5,
+              1,
+              4,
+              6,
+              8
+            ],
+            "desc": "dev-list-get-upspeed"
+          },
+          {
+            "iid": 2,
+            "name": "dev-list-downspeed",
+            "in": [
+              3
+            ],
+            "out": [
+              5,
+              2,
+              4,
+              7,
+              8
+            ],
+            "desc": "dev-list-downspeed"
+          },
+          {
+            "iid": 3,
+            "name": "router-list-rssi",
+            "in": [
+              3
+            ],
+            "out": [
+              5,
+              4,
+              8
+            ],
+            "desc": "router-list-rssi"
+          },
+          {
+            "iid": 5,
+            "name": "get-rt-online-status",
+            "in": [
+              3
+            ],
+            "out": [
+              11
+            ],
+            "desc": "get-rt-online-status"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "customer-wlan",
+        "desc": "customer-wlan",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "wan-type",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "wan-type"
+          },
+          {
+            "iid": 2,
+            "name": "ip-addr",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "ip-addr"
+          },
+          {
+            "iid": 3,
+            "name": "netmask-addr",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "netmask-addr"
+          },
+          {
+            "iid": 4,
+            "name": "gateway-addr",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "gateway-addr"
+          },
+          {
+            "iid": 5,
+            "name": "pppoe-name",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "pppoe-name"
+          },
+          {
+            "iid": 6,
+            "name": "pppoe-pwd",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "pppoe-pwd"
+          },
+          {
+            "iid": 7,
+            "name": "dns-flag",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": [
+              0,
+              1,
+              1
+            ],
+            "value_list": null,
+            "desc": "dns-flag"
+          },
+          {
+            "iid": 8,
+            "name": "dns-one",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dns-one"
+          },
+          {
+            "iid": 9,
+            "name": "dns-two",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "none",
+            "value_range": null,
+            "value_list": null,
+            "desc": "dns-two"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "set-wan",
+            "in": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "out": [],
+            "desc": "set-wan"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "speaker": {
+    "type": "urn:miot-spec-v2:device:speaker:0000A015:090615-x6bj:1",
+    "description": "Speaker",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "speaker",
+        "desc": "Speaker",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Volume"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "play-control",
+        "desc": "Play Control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "playing-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Playing",
+                "comment": "正在播放"
+              },
+              {
+                "value": 2,
+                "description": "Pause",
+                "comment": "暂停"
+              }
+            ],
+            "desc": "Playing State"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 2,
+            "name": "play",
+            "in": [],
+            "out": [],
+            "desc": "Play"
+          },
+          {
+            "iid": 3,
+            "name": "pause",
+            "in": [],
+            "out": [],
+            "desc": "Pause"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "microphone",
+        "desc": "Microphone",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "mute",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mute"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Wired And Wireless",
+                "comment": "有线和无线开关"
+              },
+              {
+                "value": 1,
+                "description": "Wireless",
+                "comment": "无线开关"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "switch",
+        "desc": "Switch",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Wired And Wireless",
+                "comment": "有线和无线开关"
+              },
+              {
+                "value": 1,
+                "description": "Wireless",
+                "comment": "无线开关"
+              }
+            ],
+            "desc": "Mode"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "toggle",
+            "in": [],
+            "out": [],
+            "desc": "Toggle"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 11,
+        "name": "curtain",
+        "desc": "Curtain",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 2,
+            "name": "motor-control",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pause",
+                "comment": "暂停"
+              },
+              {
+                "value": 1,
+                "description": "Open",
+                "comment": "打开"
+              },
+              {
+                "value": 2,
+                "description": "Close",
+                "comment": "关闭"
+              }
+            ],
+            "desc": "Motor Control"
+          },
+          {
+            "iid": 6,
+            "name": "current-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Position"
+          },
+          {
+            "iid": 7,
+            "name": "target-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Position"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 12,
+        "name": "light",
+        "desc": "Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "brightness",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Brightness"
+          },
+          {
+            "iid": 3,
+            "name": "color-temperature",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "kelvin",
+            "value_range": [
+              2700,
+              6500,
+              100
+            ],
+            "value_list": null,
+            "desc": "Color Temperature"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 13,
+        "name": "light",
+        "desc": "Light",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "brightness",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Brightness"
+          },
+          {
+            "iid": 3,
+            "name": "color-temperature",
+            "format": "uint32",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "kelvin",
+            "value_range": [
+              2700,
+              6500,
+              100
+            ],
+            "value_list": null,
+            "desc": "Color Temperature"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 14,
+        "name": "air-conditioner",
+        "desc": "Air Conditioner",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Heat",
+                "comment": "制热"
+              },
+              {
+                "value": 2,
+                "description": "Cool",
+                "comment": "制冷"
+              },
+              {
+                "value": 3,
+                "description": "Fan",
+                "comment": "送风"
+              },
+              {
+                "value": 4,
+                "description": "Dry",
+                "comment": "除湿"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 3,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 4,
+            "name": "target-temperature",
+            "format": "float",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              16,
+              32,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Temperature"
+          },
+          {
+            "iid": 5,
+            "name": "soft-wind",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "自动风速"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低风"
+              },
+              {
+                "value": 2,
+                "description": "Middl",
+                "comment": "中风"
+              },
+              {
+                "value": 3,
+                "description": "Hight",
+                "comment": "高风"
+              }
+            ],
+            "desc": "Soft Wind"
+          },
+          {
+            "iid": 6,
+            "name": "status",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              -50,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "zone-state-one",
+        "desc": "zone-state-one",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "playing-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Playing",
+                "comment": "Playing"
+              },
+              {
+                "value": 2,
+                "description": "Stop",
+                "comment": "Stop"
+              }
+            ],
+            "desc": "playing-state"
+          },
+          {
+            "iid": 3,
+            "name": "play-loop-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Single Cycle",
+                "comment": "Single Cycle"
+              },
+              {
+                "value": 2,
+                "description": "List  Cycle",
+                "comment": "List  Cycle"
+              },
+              {
+                "value": 3,
+                "description": "Random  Cycle",
+                "comment": "Random  Cycle"
+              }
+            ],
+            "desc": "play-loop-mode"
+          },
+          {
+            "iid": 4,
+            "name": "seek-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "seek-time"
+          },
+          {
+            "iid": 7,
+            "name": "sound-effects",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Default",
+                "comment": "Default"
+              },
+              {
+                "value": 2,
+                "description": "Gudian",
+                "comment": "Gudian"
+              },
+              {
+                "value": 3,
+                "description": "Wuqu",
+                "comment": "Wuqu"
+              },
+              {
+                "value": 4,
+                "description": "Rouhe",
+                "comment": "Rouhe"
+              },
+              {
+                "value": 5,
+                "description": "Rensheng",
+                "comment": "Rensheng"
+              },
+              {
+                "value": 6,
+                "description": "Xiha",
+                "comment": "Xiha"
+              },
+              {
+                "value": 7,
+                "description": "Jueshi",
+                "comment": "Jueshi"
+              },
+              {
+                "value": 8,
+                "description": "Chaozdy",
+                "comment": "Chaozdy"
+              }
+            ],
+            "desc": "sound-effects"
+          },
+          {
+            "iid": 8,
+            "name": "playing-info",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "playing-info"
+          },
+          {
+            "iid": 9,
+            "name": "set-seek",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "set-seek"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "seek",
+            "in": [
+              4
+            ],
+            "out": [],
+            "desc": "seek"
+          },
+          {
+            "iid": 2,
+            "name": "play",
+            "in": [],
+            "out": [],
+            "desc": "play"
+          },
+          {
+            "iid": 3,
+            "name": "pause",
+            "in": [],
+            "out": [],
+            "desc": "pause"
+          },
+          {
+            "iid": 4,
+            "name": "stop",
+            "in": [],
+            "out": [],
+            "desc": "stop"
+          },
+          {
+            "iid": 5,
+            "name": "previous",
+            "in": [],
+            "out": [],
+            "desc": "previous"
+          },
+          {
+            "iid": 6,
+            "name": "next",
+            "in": [],
+            "out": [],
+            "desc": "next"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "music-playing",
+            "desc": "music-playing"
+          }
+        ]
+      },
+      {
+        "iid": 6,
+        "name": "device-state",
+        "desc": "device-state",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              15,
+              1
+            ],
+            "value_list": null,
+            "desc": "volume"
+          },
+          {
+            "iid": 6,
+            "name": "sceeen-state",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "sceeen-state"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "device-info",
+            "desc": "device-info"
+          },
+          {
+            "iid": 4,
+            "name": "volume",
+            "desc": "volume"
+          }
+        ]
+      },
+      {
+        "iid": 7,
+        "name": "device-control",
+        "desc": "device-control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "key-name",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-name"
+          },
+          {
+            "iid": 2,
+            "name": "key-one",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-one"
+          },
+          {
+            "iid": 3,
+            "name": "key-two",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-two"
+          },
+          {
+            "iid": 4,
+            "name": "key-three",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-three"
+          },
+          {
+            "iid": 5,
+            "name": "key-four",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-four"
+          },
+          {
+            "iid": 6,
+            "name": "key-five",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-five"
+          },
+          {
+            "iid": 7,
+            "name": "key-six",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-six"
+          },
+          {
+            "iid": 8,
+            "name": "key-seven",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-seven"
+          },
+          {
+            "iid": 9,
+            "name": "key-eight",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-eight"
+          },
+          {
+            "iid": 10,
+            "name": "key-nine",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-nine"
+          },
+          {
+            "iid": 11,
+            "name": "key-ten",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-ten"
+          },
+          {
+            "iid": 12,
+            "name": "key-eleven",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-eleven"
+          },
+          {
+            "iid": 13,
+            "name": "key-twelve",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-twelve"
+          },
+          {
+            "iid": 14,
+            "name": "key-thiteem",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-thiteem"
+          },
+          {
+            "iid": 15,
+            "name": "key-fourteem",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-fourteem"
+          },
+          {
+            "iid": 16,
+            "name": "key-fifteem",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-fifteem"
+          },
+          {
+            "iid": 17,
+            "name": "key-sixteem",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "key-sixteem"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "key-mane",
+            "desc": "key-mane"
+          }
+        ]
+      }
+    ]
+  },
+  "stb": {
+    "type": "urn:miot-spec-v2:device:stb:0000A011:123888-1101:1",
+    "description": "Set Top Box",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "message-router",
+        "desc": "Message Router",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "request",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Request"
+          },
+          {
+            "iid": 2,
+            "name": "response",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Response"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "post",
+            "in": [],
+            "out": [],
+            "desc": "Post"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "television": {
+    "type": "urn:miot-spec-v2:device:television:0000A010:123888-xhzn11:1",
+    "description": "Television",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "television",
+        "desc": "Television",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Idle"
+              },
+              {
+                "value": 2,
+                "description": "Busy"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 2,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 3,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "自动"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 4,
+            "name": "brightness",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              1,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Brightness"
+          },
+          {
+            "iid": 5,
+            "name": "input-control",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "HDMI 1",
+                "comment": "HDMI 1"
+              },
+              {
+                "value": 2,
+                "description": "HDMI 2",
+                "comment": "HDMI 2"
+              }
+            ],
+            "desc": "TV Input Control"
+          },
+          {
+            "iid": 6,
+            "name": "channel-control",
+            "format": "uint16",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Channel up",
+                "comment": "频道+"
+              },
+              {
+                "value": 2,
+                "description": "Channel down",
+                "comment": "频道-"
+              }
+            ],
+            "desc": "Channel Control"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "turn-off",
+            "in": [],
+            "out": [],
+            "desc": "Turn Off"
+          },
+          {
+            "iid": 2,
+            "name": "turn-on",
+            "in": [],
+            "out": [],
+            "desc": "Turn On"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "play-control",
+        "desc": "Play Control",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "playing-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Playing",
+                "comment": "播放中"
+              }
+            ],
+            "desc": "Playing State"
+          },
+          {
+            "iid": 2,
+            "name": "seek-time",
+            "format": "int16",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              -30000,
+              30000,
+              10
+            ],
+            "value_list": null,
+            "desc": "Seek Time"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "seek",
+            "in": [],
+            "out": [],
+            "desc": "Seek"
+          },
+          {
+            "iid": 2,
+            "name": "play",
+            "in": [],
+            "out": [],
+            "desc": "Play"
+          },
+          {
+            "iid": 3,
+            "name": "pause",
+            "in": [],
+            "out": [],
+            "desc": "Pause"
+          },
+          {
+            "iid": 4,
+            "name": "stop",
+            "in": [],
+            "out": [],
+            "desc": "Stop"
+          },
+          {
+            "iid": 5,
+            "name": "previous",
+            "in": [],
+            "out": [],
+            "desc": "Previous"
+          },
+          {
+            "iid": 6,
+            "name": "next",
+            "in": [],
+            "out": [],
+            "desc": "Next"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "speaker",
+        "desc": "Speaker",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Volume"
+          },
+          {
+            "iid": 2,
+            "name": "mute",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Mute"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "message-router",
+        "desc": "Message Router",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "request",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Request"
+          },
+          {
+            "iid": 2,
+            "name": "response",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Response"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "post",
+            "in": [],
+            "out": [],
+            "desc": "Post"
+          }
+        ],
+        "events": []
+      }
+    ]
+  }
+}

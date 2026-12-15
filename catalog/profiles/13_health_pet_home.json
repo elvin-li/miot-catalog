@@ -1,0 +1,1767 @@
+{
+  "shard_id": "13_health_pet_home",
+  "device_types": {
+    "bed": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "bed.mode": "On (preset active state) / ProgramMode",
+          "ambient-light.on": "Lightbulb.On",
+          "ambient-light.brightness": "Lightbulb.Brightness (1..100% -> 0..100)",
+          "ambient-light.color-temperature": "Lightbulb.ColorTemperature (2700..6500K -> Mired 1000000/K clamped [154, 370])",
+          "vendor.backcontrol": "StatelessProgrammableSwitch / WindowCovering.TargetPosition (angle/step)",
+          "vendor.legcontrol": "StatelessProgrammableSwitch / WindowCovering.TargetPosition (angle/step)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "allcontrol",
+          "ambient-light.mode"
+        ],
+        "mired_clamp": [140, 500],
+        "step_rules": {
+          "brightness_min": 1,
+          "brightness_max": 100,
+          "brightness_step": 1,
+          "kelvin_min": 2700,
+          "kelvin_max": 6500,
+          "kelvin_to_mired": "round(1000000 / K)"
+        },
+        "siri_short_alias_zh": "智能床",
+        "siri_short_alias_en": "Smart Bed"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.BED",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "separate ambient-light sub-endpoint from bed posture/mode controls",
+        "mode_synonyms_zh": [
+          "自动",
+          "观影",
+          "阅读",
+          "零重力",
+          "防打鼾",
+          "平躺",
+          "起床",
+          "瑜伽"
+        ],
+        "mode_synonyms_en": [
+          "auto",
+          "tv",
+          "reading",
+          "zero gravity",
+          "anti-snoring",
+          "lie flat",
+          "get up",
+          "yoga"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "serial-no"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "select",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "ambient-light.mode": "config"
+        },
+        "translation_key": "smart_bed",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能床",
+          "电动床",
+          "智能电动床"
+        ],
+        "aliases_en": [
+          "smart bed",
+          "electric bed",
+          "adjustable bed"
+        ],
+        "quick_intents": [
+          "把智能床调到零重力模式",
+          "把智能床放平",
+          "打开智能床阅读模式",
+          "打开床底夜灯",
+          "set bed to zero gravity",
+          "lie the bed flat"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "iot.bed.upone": {
+          "select_properties": ["mode", "min_control", "light_conrtol"],
+          "number_properties": ["light_bright"],
+          "notes": "Bluebox electric bed; light_conrtol typo in vendor spec"
+        },
+        "qushui.bed.001": {
+          "chunk_properties": 1,
+          "notes": "8H Milan smart electric bed requires single-property polling"
+        },
+        "rmt.bed.zhsbed": {
+          "select_properties": ["mode"],
+          "sensor_properties": ["fault"],
+          "target_position_props": ["backrest_angle", "leg_rest_angle"],
+          "notes": "Cheers smart bed exposes backrest_angle and leg_rest_angle"
+        }
+      }
+    },
+    "bedstand": {
+      "homekit": {
+        "primary_service": "Lightbulb",
+        "characteristics_map": {
+          "light.on": "On",
+          "light.brightness": "Brightness (0..100%)",
+          "light.color": "ColorTemperature (3000..6500K -> Mired 1000000/K clamped [154, 333])",
+          "chuangtougui.lock-action": "LockMechanism.LockCurrentState (read/notify only)",
+          "sperker.mute": "Speaker.Mute",
+          "child-lock.child-lock": "LockPhysicalControls"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "abnormal-condition",
+          "operation-method",
+          "operation-id",
+          "current-time",
+          "user-ids",
+          "user-type",
+          "error-code",
+          "credential-state",
+          "credential-scurrent",
+          "credential-step-all",
+          "credential",
+          "yonghu-one",
+          "yonghzu-two",
+          "yonghuzu-three",
+          "yonghuzu-four",
+          "yonghuzu-five",
+          "yonghuzu-six",
+          "virtual-cipher",
+          "tws",
+          "door-open-reminder-time"
+        ],
+        "mired_clamp": [140, 500],
+        "step_rules": {
+          "brightness_min": 0,
+          "brightness_max": 100,
+          "brightness_step": 1,
+          "kelvin_min": 3000,
+          "kelvin_max": 6500,
+          "kelvin_step": 100,
+          "kelvin_to_mired": "round(1000000 / K)"
+        },
+        "siri_short_alias_zh": "智能床头柜",
+        "siri_short_alias_en": "Bedstand"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.LIGHT",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "expose bedside night light as primary endpoint; keep biometric drawer lock telemetry read-only",
+        "mode_synonyms_zh": [
+          "开灯",
+          "关灯",
+          "静音",
+          "童锁"
+        ],
+        "mode_synonyms_en": [
+          "light on",
+          "light off",
+          "mute",
+          "child lock"
+        ],
+        "hidden_diagnostic_props": [
+          "abnormal-condition",
+          "operation-id",
+          "user-ids",
+          "error-code",
+          "credential-state",
+          "credential-scurrent",
+          "credential-step-all",
+          "yonghu-one",
+          "yonghzu-two",
+          "yonghuzu-three",
+          "yonghuzu-four",
+          "yonghuzu-five",
+          "yonghuzu-six"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "light",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "child-lock": "config",
+          "door-open-reminder-time": "config",
+          "door-operation-volume": "config",
+          "light-off-gradient": "config",
+          "virtual-cipher": "config",
+          "abnormal-condition": "diagnostic"
+        },
+        "translation_key": "smart_bedstand",
+        "matter_device_type_hex": "0x010C",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "abnormal-condition",
+            "operation-method",
+            "operation-id",
+            "current-time",
+            "user-ids",
+            "user-type",
+            "error-code",
+            "credential-state",
+            "credential-scurrent",
+            "credential-step-all",
+            "credential"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "床头柜",
+          "智能床头柜",
+          "床头柜灯"
+        ],
+        "aliases_en": [
+          "bedstand",
+          "nightstand",
+          "smart nightstand"
+        ],
+        "quick_intents": [
+          "打开床头柜的灯",
+          "调暗床头柜亮度",
+          "打开床头柜童锁",
+          "turn on nightstand light",
+          "dim the bedstand light"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "bike": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "ble-battery.ble-battery-level": "BatteryLevel (0..100%)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "serial-number",
+          "firmware-revision"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "battery_min": 0,
+          "battery_max": 100,
+          "battery_step": 1
+        },
+        "siri_short_alias_zh": "智能单车",
+        "siri_short_alias_en": "Smart Bike"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.EnergyStorage"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [],
+        "mode_synonyms_en": [],
+        "hidden_diagnostic_props": [
+          "firmware-revision",
+          "serial-number"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "battery",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "ble-battery-level": "diagnostic"
+        },
+        "translation_key": "smart_bike",
+        "matter_device_type_hex": "0x0013",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能单车",
+          "助力车",
+          "电动车"
+        ],
+        "aliases_en": [
+          "smart bike",
+          "e-bike",
+          "bicycle"
+        ],
+        "quick_intents": [
+          "查询智能单车电量",
+          "check smart bike battery"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "cat-litter-box": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "cat-toilet.start-clean": "On (momentary trigger for cleaning cycle)",
+          "cat-toilet.status": "Active / CurrentState (1=Idle, 2=Clean, 3=Empty, 4=Pave)",
+          "cat-toilet.fault": "StatusFault (0=No Faults, 31=Bin Full, 26=Cat Detected)",
+          "cat_enter_state": "OccupancySensor.OccupancyDetected",
+          "cover_open": "ContactSensor.ContactSensorState"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "model-type",
+          "warehouse_uninstall",
+          "roller_uninstall",
+          "deodorant_left_time",
+          "roller_overload_flag"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "猫砂盆",
+        "siri_short_alias_en": "Litter Box"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "自动清理",
+          "定时清理",
+          "手动清理",
+          "一键清理",
+          "抚平猫砂"
+        ],
+        "mode_synonyms_en": [
+          "auto",
+          "timer",
+          "manual",
+          "clean",
+          "smooth litter"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "warehouse_uninstall",
+          "roller_uninstall",
+          "roller_overload_flag",
+          "deodorant_left_time"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "button",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "deodorant_left_time": "diagnostic",
+          "usage_count": "diagnostic",
+          "cleaning_times": "diagnostic",
+          "auto_clean_interval": "config",
+          "cat_litter_type": "config",
+          "auto_screen_off": "config",
+          "no_disturb": "config"
+        },
+        "translation_key": "cat_litter_box",
+        "matter_device_type_hex": "0x000F",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "猫砂盆",
+          "智能猫砂盆",
+          "猫厕所"
+        ],
+        "aliases_en": [
+          "cat litter box",
+          "litter box",
+          "pet toilet"
+        ],
+        "quick_intents": [
+          "清理猫砂盆",
+          "开始铲屎",
+          "猫砂盆还有多少猫砂",
+          "打开自动清理",
+          "clean the litter box",
+          "start cat litter box"
+        ],
+        "confirm_required_actions": [
+          "start_dump_litter"
+        ]
+      },
+      "model_overrides": {
+        "mmgg.litter_box.lbc1": {
+          "binary_sensor_properties": [
+            "warehouse_uninstall",
+            "cover_open",
+            "roller_uninstall",
+            "device_dump",
+            "cat_enter_state",
+            "cat_near_state",
+            "enter_time_too_long"
+          ],
+          "button_actions": [
+            "start_clean",
+            "weight_calibrate",
+            "start_smooth_litter",
+            "start_dump_litter",
+            "cancer_clean",
+            "reset_deodorant_life"
+          ],
+          "number_properties": ["auto_clean_interval"],
+          "select_properties": ["cat_litter_type"],
+          "switch_properties": ["auto_cleanup", "stool_mode", "auto_screen_off", "no_disturb"],
+          "notes": "Xiaowan smart self-cleaning cat litter box; note upstream typo cancer_clean"
+        }
+      }
+    },
+    "chair": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "chair.on": "On",
+          "chair.seating-state": "OccupancySensor.OccupancyDetected",
+          "chair-customize.sit-state": "OccupancySensor.OccupancyDetected (0=Nobody, 1=Somebody, 2=Sedentary)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "wifi-state",
+          "serial-number",
+          "power-state",
+          "recharge",
+          "pressure-default",
+          "alarm-set"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "preferred_waist_min": 10,
+          "preferred_waist_max": 200,
+          "preferred_waist_step": 10
+        },
+        "siri_short_alias_zh": "智能座椅",
+        "siri_short_alias_en": "Smart Chair"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "自动",
+          "手动",
+          "保持",
+          "充气",
+          "放气"
+        ],
+        "mode_synonyms_en": [
+          "auto",
+          "manual",
+          "hold",
+          "inflate",
+          "deflate"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "wifi-state",
+          "serial-number",
+          "power-state",
+          "recharge"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "wifi-state": "diagnostic",
+          "power-state": "diagnostic",
+          "recharge": "diagnostic",
+          "alarm-set": "config",
+          "preferred-waist": "config"
+        },
+        "translation_key": "smart_chair",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能椅",
+          "人体工学椅",
+          "座椅"
+        ],
+        "aliases_en": [
+          "smart chair",
+          "ergonomic chair",
+          "chair"
+        ],
+        "quick_intents": [
+          "打开智能座椅",
+          "调节腰部支撑",
+          "关闭座椅电源",
+          "turn on smart chair",
+          "adjust lumbar support"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "flowerpot": {
+      "homekit": {
+        "primary_service": "Valve",
+        "characteristics_map": {
+          "flowerpot.watering": "Active / InUse (bool)",
+          "plant-monitor.temperature": "TemperatureSensor.CurrentTemperature (-30..100C)",
+          "plant-monitor.relative-humidity": "HumiditySensor.CurrentRelativeHumidity (0..100%)",
+          "plant-monitor.illumination": "LightSensor.CurrentAmbientLightLevel (0.0001..100000 lux)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "voltage",
+          "charging-state"
+        ],
+        "mired_clamp": [140, 500],
+        "step_rules": {
+          "valve_type": "IRRIGATION",
+          "lux_floor": 0.0001
+        },
+        "siri_short_alias_zh": "智能花盆",
+        "siri_short_alias_en": "Smart Flowerpot"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SPRINKLER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "expose watering valve as primary trait; map soil moisture, temperature, and light as sensor states",
+        "mode_synonyms_zh": [
+          "浇水",
+          "停止浇水"
+        ],
+        "mode_synonyms_en": [
+          "water",
+          "stop watering"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "voltage",
+          "charging-state"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "battery-level": "diagnostic",
+          "charging-state": "diagnostic",
+          "voltage": "diagnostic"
+        },
+        "translation_key": "smart_flowerpot",
+        "matter_device_type_hex": "0x0042",
+        "poll_hint": {
+          "recommended_interval_s": 120,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能花盆",
+          "花盆",
+          "自动浇花器"
+        ],
+        "aliases_en": [
+          "flowerpot",
+          "smart flowerpot",
+          "smart planter"
+        ],
+        "quick_intents": [
+          "给花盆浇水",
+          "停止浇水",
+          "查询花盆土壤湿度",
+          "water the flowerpot",
+          "check flowerpot moisture"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "miot.flowerpot.aztest": {
+          "notes": "QA test spec containing dummy zdy/air-conditioner services; ignore synthetic test services in production bridges"
+        }
+      }
+    },
+    "kitchen-scale": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "device-information.manufacturer": "AccessoryInformation.Manufacturer",
+          "device-information.model": "AccessoryInformation.Model"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "serial-no",
+          "firmware-revision"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "厨房秤",
+        "siri_short_alias_en": "Kitchen Scale"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "克",
+          "毫升",
+          "去皮"
+        ],
+        "mode_synonyms_en": [
+          "grams",
+          "milliliters",
+          "tare"
+        ],
+        "hidden_diagnostic_props": [
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "weight",
+        "state_class": "measurement",
+        "entity_category_overrides": {},
+        "translation_key": "kitchen_scale",
+        "matter_device_type_hex": "0x0013",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "厨房秤",
+          "电子秤",
+          "咖啡秤"
+        ],
+        "aliases_en": [
+          "kitchen scale",
+          "food scale",
+          "coffee scale"
+        ],
+        "quick_intents": [
+          "查看厨房秤重量",
+          "check kitchen scale weight"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "massager": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "massager.on": "On",
+          "massager.mode": "ProgramMode (1=Physical, 2=EMS, 3=Blend)",
+          "massager.heat-level": "TargetHeatingCoolingState / RotationSpeed",
+          "function.motor-level": "RotationSpeed (1..9 -> 11..100%)"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "volume-swtich",
+          "fault"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "motor_level_min": 1,
+          "motor_level_max": 9,
+          "motor_level_step": 1
+        },
+        "siri_short_alias_zh": "按摩仪",
+        "siri_short_alias_en": "Massager"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "物理按摩",
+          "脉冲按摩",
+          "综合按摩",
+          "热敷"
+        ],
+        "mode_synonyms_en": [
+          "physical massage",
+          "ems massage",
+          "blend massage",
+          "heat"
+        ],
+        "hidden_diagnostic_props": [
+          "volume-swtich"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "volume-swtich": "config"
+        },
+        "translation_key": "massager",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 120,
+          "unreadable_props": [
+            "on",
+            "mode",
+            "heat-level",
+            "motor-level",
+            "volume-swtich"
+          ],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "按摩仪",
+          "颈部按摩仪",
+          "筋膜枪",
+          "足浴按摩器"
+        ],
+        "aliases_en": [
+          "massager",
+          "neck massager",
+          "massage gun"
+        ],
+        "quick_intents": [
+          "打开按摩仪",
+          "开启按摩仪热敷",
+          "关闭按摩仪",
+          "turn on the massager",
+          "turn off the massager"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "mattress": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "syn.head-massage-switch": "On (head massage)",
+          "syn.leg-massage-switch": "On (leg massage)",
+          "syn.mode": "ProgramMode (1=Read, 2=Cinema, 3=Flat, 4=Anti-snoring, 5=Zero-gravity, 8=Yoga, 10=Sleep)",
+          "syn.head-control": "StatelessProgrammableSwitch (0=Down, 1=Up, 2=Stop)",
+          "syn.leg-control": "StatelessProgrammableSwitch (0=Down, 1=Up, 2=Stop)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "memory-situation",
+          "head-massage-time",
+          "leg-massage-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "massage_time_min": 20,
+          "massage_time_max": 60,
+          "massage_time_step": 10
+        },
+        "siri_short_alias_zh": "智能床垫",
+        "siri_short_alias_en": "Smart Mattress"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.BED",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "expose head-massage and leg-massage as separate toggles",
+        "mode_synonyms_zh": [
+          "阅读模式",
+          "观影模式",
+          "平躺模式",
+          "防打鼾模式",
+          "零重力模式",
+          "睡眠模式",
+          "瑜伽模式"
+        ],
+        "mode_synonyms_en": [
+          "read mode",
+          "cinema mode",
+          "flat mode",
+          "anti-snoring mode",
+          "zero-gravity mode",
+          "sleep mode",
+          "yoga mode"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "memory-situation"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "select",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "memory-situation": "config",
+          "head-massage-time": "config",
+          "leg-massage-time": "config"
+        },
+        "translation_key": "smart_mattress",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "memory-situation"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能床垫",
+          "电动床垫",
+          "床垫"
+        ],
+        "aliases_en": [
+          "smart mattress",
+          "mattress"
+        ],
+        "quick_intents": [
+          "把床垫调到零重力模式",
+          "打开床垫头部按摩",
+          "把床垫放平",
+          "set mattress to sleep mode",
+          "turn on mattress massage"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "pet-feeder": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "pet-feeder.on": "On",
+          "pet-feeder.pet-food-out": "On (momentary trigger for food dispense)",
+          "pet-feeder.pet-food-left-level": "LeakSensor / ContactSensor (3=Empty alert)",
+          "doorstatus": "ContactSensor.ContactSensorState"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "feeding-type",
+          "current-time",
+          "desiccant_left_time",
+          "cleantime",
+          "outfood_id",
+          "contrycode",
+          "factory_result"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_feeding_measure_min": 1,
+          "target_feeding_measure_max": 30,
+          "target_feeding_measure_step": 1
+        },
+        "siri_short_alias_zh": "宠物喂食器",
+        "siri_short_alias_en": "Pet Feeder"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.PETFEEDER",
+        "traits": [
+          "action.devices.traits.Dispense",
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "出粮",
+          "喂食",
+          "加餐",
+          "定时喂食"
+        ],
+        "mode_synonyms_en": [
+          "dispense",
+          "feed",
+          "extra meal",
+          "schedule"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "feeding-type",
+          "current-time",
+          "desiccant_left_time",
+          "cleantime"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "button",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "desiccant_left_time": "diagnostic",
+          "desiccant_left_level": "diagnostic",
+          "cleantime": "diagnostic",
+          "target-feeding-measure": "config",
+          "target_feeding_measure": "config",
+          "schedule_state": "config",
+          "compensate_switch": "config",
+          "prevent_accumulation": "config"
+        },
+        "translation_key": "pet_feeder",
+        "matter_device_type_hex": "0x000F",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [
+            "feeding-measure",
+            "feeding-type",
+            "current-time"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "宠物喂食器",
+          "喂食器",
+          "猫粮机",
+          "自动喂食器"
+        ],
+        "aliases_en": [
+          "pet feeder",
+          "cat feeder",
+          "dog feeder"
+        ],
+        "quick_intents": [
+          "给宠物喂一份粮",
+          "喂食器出粮",
+          "喂食器还有多少粮",
+          "dispense pet food",
+          "feed the cat"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "mmgg.feeder.fi1": {
+          "chunk_properties": 1,
+          "binary_sensor_properties": ["outletstatus", "doorstatus"],
+          "button_actions": ["pet_food_out", "resetclean", "reset_desiccant_life"],
+          "exclude_miot_properties": ["outfood_id", "contrycode", "feddplan_string", "factory_result"]
+        },
+        "mmgg.feeder.inland": {
+          "chunk_properties": 1,
+          "binary_sensor_properties": ["outletstatus", "doorstatus"],
+          "button_actions": ["pet_food_out", "resetclean", "reset_desiccant_life"],
+          "switch_properties": ["key_stat", "indicator_light.on"]
+        },
+        "mmgg.feeder.petfeeder": {
+          "button_actions": ["pet_food_out", "reset_desiccant_life"],
+          "switch_properties": ["feedstatus"],
+          "notes": "Legacy miio2miot model using getprops/outfood/stopfeed RPCs"
+        },
+        "xiaomi.feeder.iv2001": {
+          "button_actions": ["pet_food_out", "reset_desiccant_life", "weigh_manual_calibrate"],
+          "number_properties": ["target_feeding_measure", "food_intake_rate"],
+          "sensor_properties": ["pet_food_left_level", "status", "eaten_food_measure", "desiccant_left_level", "desiccant_left_time"],
+          "notes": "Xiaomi Smart Pet Feeder 2 with load-cell eaten_food_measure"
+        },
+        "xiaomi.feeder.pi2001": {
+          "chunk_properties": 1,
+          "button_actions": ["pet_food_out", "reset_desiccant_life", "weigh_manual_calibrate"],
+          "number_properties": ["target_feeding_measure"]
+        }
+      }
+    },
+    "pillow": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "pillow.on": "On",
+          "massager.on": "Switch.On (massage)",
+          "massager.massage-strength": "RotationSpeed (0..5 -> 0..100%)"
+        },
+        "bridge_budget_tier": "subservice",
+        "demoted_aux_props": [
+          "fault",
+          "working-time",
+          "memory",
+          "set-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "massage_strength_min": 0,
+          "massage_strength_max": 5,
+          "massage_strength_step": 1,
+          "set_time_step_min": 5
+        },
+        "siri_short_alias_zh": "智能枕头",
+        "siri_short_alias_en": "Smart Pillow"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "睡眠",
+          "唤醒",
+          "收藏",
+          "按摩",
+          "牵引"
+        ],
+        "mode_synonyms_en": [
+          "sleep",
+          "wakeup",
+          "favorite",
+          "massage",
+          "stretching"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "memory",
+          "working-time"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "working-time": "diagnostic",
+          "set-time": "config",
+          "memory": "config"
+        },
+        "translation_key": "smart_pillow",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能枕头",
+          "止鼾枕",
+          "按摩枕"
+        ],
+        "aliases_en": [
+          "smart pillow",
+          "anti-snore pillow",
+          "massage pillow"
+        ],
+        "quick_intents": [
+          "打开智能枕头",
+          "开启枕头按摩",
+          "打开枕头加热",
+          "turn on smart pillow",
+          "start pillow massage"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "plant-monitor": {
+      "homekit": {
+        "primary_service": "HumiditySensor",
+        "characteristics_map": {
+          "plant-monitor.relative-humidity": "CurrentRelativeHumidity (0..100% soil moisture)",
+          "plant-monitor.temperature": "TemperatureSensor.CurrentTemperature",
+          "plant-monitor.illumination": "LightSensor.CurrentAmbientLightLevel"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "soil-ec"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "humidity_min": 0,
+          "humidity_max": 100,
+          "humidity_step": 1
+        },
+        "siri_short_alias_zh": "花草监测仪",
+        "siri_short_alias_en": "Plant Monitor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "土壤湿度",
+          "肥力",
+          "光照"
+        ],
+        "mode_synonyms_en": [
+          "soil moisture",
+          "soil conductivity",
+          "illuminance"
+        ],
+        "hidden_diagnostic_props": []
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "moisture",
+        "state_class": "measurement",
+        "entity_category_overrides": {},
+        "translation_key": "plant_monitor",
+        "matter_device_type_hex": "0x0307",
+        "poll_hint": {
+          "recommended_interval_s": 600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "花花草草监测仪",
+          "植物监测仪",
+          "土壤传感器"
+        ],
+        "aliases_en": [
+          "plant monitor",
+          "flower care",
+          "soil sensor"
+        ],
+        "quick_intents": [
+          "查询花草监测仪湿度",
+          "植物需要浇水吗",
+          "check plant moisture"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "hhcc.plantmonitor.v1": {
+          "spec_patch": {
+            "p:2.1": "soil-moisture",
+            "p:2.2": "soil-ec (uS/cm)"
+          },
+          "notes": "Xiaomi Flower Care BLE monitor patched in spec_patches.json for soil-moisture and uS/cm EC unit"
+        }
+      }
+    },
+    "scale": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "device-information.manufacturer": "AccessoryInformation.Manufacturer",
+          "device-information.model": "AccessoryInformation.Model"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "serial-no",
+          "firmware-revision"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "体脂秤",
+        "siri_short_alias_en": "Body Scale"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "体重",
+          "体脂率",
+          "心率"
+        ],
+        "mode_synonyms_en": [
+          "weight",
+          "body fat",
+          "heart rate"
+        ],
+        "hidden_diagnostic_props": [
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "weight",
+        "state_class": "measurement",
+        "entity_category_overrides": {},
+        "translation_key": "body_scale",
+        "matter_device_type_hex": "0x0013",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "体脂秤",
+          "体重秤",
+          "健康秤"
+        ],
+        "aliases_en": [
+          "body scale",
+          "weight scale",
+          "body fat scale"
+        ],
+        "quick_intents": [
+          "最近一次体重是多少",
+          "查看体脂秤数据",
+          "what is my latest weight"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "shaver": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "battery.battery-level": "BatteryLevel (0..100%)",
+          "battery.charging-state": "ChargingState (0=Not Charging, 1=Charging, 2=Full)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "work-env",
+          "used-time",
+          "left-time",
+          "left-times",
+          "physical-controls-locked"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "battery_min": 0,
+          "battery_max": 100,
+          "battery_step": 1
+        },
+        "siri_short_alias_zh": "剃须刀",
+        "siri_short_alias_en": "Shaver"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.EnergyStorage",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "慢档",
+          "快档",
+          "旅行锁"
+        ],
+        "mode_synonyms_en": [
+          "slow",
+          "fast",
+          "travel lock"
+        ],
+        "hidden_diagnostic_props": [
+          "work-env",
+          "used-time",
+          "left-times"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "battery",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "battery-level": "diagnostic",
+          "charging-state": "diagnostic",
+          "used-time": "diagnostic",
+          "left-time": "diagnostic",
+          "physical-controls-locked": "config"
+        },
+        "translation_key": "electric_shaver",
+        "matter_device_type_hex": "0x0013",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [
+            "on",
+            "mode",
+            "left-times",
+            "left-time",
+            "used-time",
+            "physical-controls-locked",
+            "battery-level",
+            "charging-state",
+            "work-env"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "剃须刀",
+          "电动剃须刀",
+          "刮胡刀"
+        ],
+        "aliases_en": [
+          "shaver",
+          "electric shaver",
+          "razor"
+        ],
+        "quick_intents": [
+          "剃须刀还有多少电",
+          "剃须刀刀头需要清洗吗",
+          "check shaver battery"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "sofa": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "sofa.mode": "On / ProgramMode (0=Auto, 1=Lie Flat, 2=Reading, 3=Leisure)",
+          "ambient-light.on": "Lightbulb.On",
+          "ambient-light.brightness": "Lightbulb.Brightness (1..100% -> 0..100)",
+          "ambient-light.color-temperature": "Lightbulb.ColorTemperature (2700..6500K -> Mired 1000000/K)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "motor-control",
+          "leftstate",
+          "midstate",
+          "rightstate",
+          "safatype",
+          "ambient-light.mode"
+        ],
+        "mired_clamp": [140, 500],
+        "step_rules": {
+          "brightness_min": 1,
+          "brightness_max": 100,
+          "brightness_step": 1,
+          "kelvin_min": 2700,
+          "kelvin_max": 6500,
+          "kelvin_to_mired": "round(1000000 / K)"
+        },
+        "siri_short_alias_zh": "智能沙发",
+        "siri_short_alias_en": "Smart Sofa"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Brightness",
+          "action.devices.traits.ColorSetting"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "expose left/mid/right seat modes separately when safatype > 1; separate ambient-light sub-endpoint",
+        "mode_synonyms_zh": [
+          "自动",
+          "平躺",
+          "阅读",
+          "休闲",
+          "复位"
+        ],
+        "mode_synonyms_en": [
+          "auto",
+          "lie flat",
+          "reading",
+          "leisure",
+          "reset"
+        ],
+        "hidden_diagnostic_props": [
+          "safatype"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "select",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "safatype": "diagnostic",
+          "ambient-light.mode": "config"
+        },
+        "translation_key": "smart_sofa",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [
+            "motor-control",
+            "leftstate",
+            "midstate",
+            "rightstate"
+          ],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "智能沙发",
+          "电动沙发",
+          "功能沙发"
+        ],
+        "aliases_en": [
+          "smart sofa",
+          "recliner sofa",
+          "sofa"
+        ],
+        "quick_intents": [
+          "把沙发调到休闲模式",
+          "沙发复位",
+          "打开沙发氛围灯",
+          "set sofa to leisure mode",
+          "reset the sofa"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "toothbrush": {
+      "homekit": {
+        "primary_service": "BatteryService",
+        "characteristics_map": {
+          "device-information.manufacturer": "AccessoryInformation.Manufacturer",
+          "device-information.model": "AccessoryInformation.Model"
+        },
+        "bridge_budget_tier": "exclude",
+        "demoted_aux_props": [
+          "serial-no",
+          "firmware-revision"
+        ],
+        "mired_clamp": null,
+        "step_rules": {},
+        "siri_short_alias_zh": "电动牙刷",
+        "siri_short_alias_en": "Toothbrush"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.EnergyStorage",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "标准模式",
+          "轻柔模式",
+          "美白模式"
+        ],
+        "mode_synonyms_en": [
+          "standard",
+          "gentle",
+          "whitening"
+        ],
+        "hidden_diagnostic_props": [
+          "serial-no",
+          "firmware-revision"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "battery",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "p:4.1041": "diagnostic"
+        },
+        "translation_key": "electric_toothbrush",
+        "matter_device_type_hex": "0x0013",
+        "poll_hint": {
+          "recommended_interval_s": 3600,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "电动牙刷",
+          "声波牙刷",
+          "牙刷"
+        ],
+        "aliases_en": [
+          "electric toothbrush",
+          "toothbrush"
+        ],
+        "quick_intents": [
+          "电动牙刷还有多少电",
+          "刷头还能用几天",
+          "check toothbrush battery"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "xiaomi.toothbrush.p001": {
+          "spec_patch": {
+            "p:4.1041": "unit=days"
+          },
+          "notes": "Xiaomi multi-directional toothbrush brush-head remaining life patched to days"
+        }
+      }
+    },
+    "treadmill": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "treadmill.on": "On",
+          "treadmill.speed-level": "RotationSpeed (0..140 -> 0..100%)",
+          "treadmill.status": "InUse (0=Idle, 1=Sleep, 2=Busy)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "left-step-count",
+          "current-step-count",
+          "current-calorie-consumption",
+          "working-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speed_level_min": 0,
+          "speed_level_max": 140,
+          "speed_level_step": 1
+        },
+        "siri_short_alias_zh": "跑步机",
+        "siri_short_alias_en": "Treadmill"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "开始",
+          "暂停",
+          "停止",
+          "加速",
+          "减速"
+        ],
+        "mode_synonyms_en": [
+          "start",
+          "pause",
+          "stop",
+          "speed up",
+          "slow down"
+        ],
+        "hidden_diagnostic_props": [
+          "fault",
+          "left-step-count"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "left-step-count": "diagnostic"
+        },
+        "translation_key": "treadmill",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": true
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "跑步机",
+          "智能跑步机"
+        ],
+        "aliases_en": [
+          "treadmill",
+          "running machine"
+        ],
+        "quick_intents": [
+          "打开跑步机",
+          "暂停跑步机",
+          "停止跑步机",
+          "查看今天跑了多远",
+          "start treadmill",
+          "stop treadmill"
+        ],
+        "confirm_required_actions": [
+          "start-work"
+        ]
+      },
+      "model_overrides": {}
+    },
+    "walking-pad": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "walking-pad.on": "On",
+          "walking-pad.speed-level": "RotationSpeed (1.0..8.0 km/h -> 0..100%)",
+          "walking-pad.status": "InUse (1=Idle, 2=Busy, 3=Ready, 4=Slow)",
+          "walking-pad.fault": "StatusFault (0=No Faults, 1=Safe Lock)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "target-distance",
+          "target-time",
+          "program-selection"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "speed_min_kmh": 1.0,
+          "speed_max_kmh": 8.0,
+          "speed_step_kmh": 0.1
+        },
+        "siri_short_alias_zh": "走步机",
+        "siri_short_alias_en": "Walking Pad"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.StartStop",
+          "action.devices.traits.Modes",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": [
+          "定距模式",
+          "定时模式",
+          "开始",
+          "停止"
+        ],
+        "mode_synonyms_en": [
+          "distance mode",
+          "time mode",
+          "start",
+          "stop"
+        ],
+        "hidden_diagnostic_props": [
+          "fault"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "fault": "diagnostic",
+          "target-distance": "config",
+          "target-time": "config",
+          "program-selection": "config"
+        },
+        "translation_key": "walking_pad",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 15,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": [
+          "走步机",
+          "步行机",
+          "平板跑步机"
+        ],
+        "aliases_en": [
+          "walking pad",
+          "walkingpad",
+          "under desk treadmill"
+        ],
+        "quick_intents": [
+          "打开走步机",
+          "关闭走步机",
+          "把走步机速度调到4公里",
+          "start walking pad",
+          "stop walking pad"
+        ],
+        "confirm_required_actions": [
+          "start-work"
+        ]
+      },
+      "model_overrides": {
+        "ksmb.walkingpad.v1": {
+          "miio2miot": true,
+          "notes": "Legacy miio2miot WalkingPad using get_prop ['all'] and mode/auto/state RPCs"
+        }
+      }
+    }
+  }
+}

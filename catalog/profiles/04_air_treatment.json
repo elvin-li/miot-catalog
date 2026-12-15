@@ -1,0 +1,990 @@
+{
+  "shard_id": "04_air_treatment",
+  "device_types": {
+    "air-fresh": {
+      "homekit": {
+        "primary_service": "AirPurifier",
+        "characteristics_map": {
+          "air-fresh.on": "Active (bool -> 0/1)",
+          "air-fresh.mode": "TargetAirPurifierState (0 Manual/None -> 0 MANUAL, 1+ Favorite/Auto -> 1 AUTO)",
+          "air-fresh.fan-level": "RotationSpeed (enum Level1..Level5 -> 20..100%)",
+          "air-fresh-favorite.fan-level": "RotationSpeed (range 30..310 m3/h scaled to 0..100%)",
+          "environment.pm2.5-density": "AirQualitySensor.PM2_5Density (μg/m³, 0..1000)",
+          "environment.co2-density": "CarbonDioxideSensor.CarbonDioxideLevel (ppm)",
+          "environment.temperature": "TemperatureSensor.CurrentTemperature (°C)",
+          "filter.filter-life-level": "FilterMaintenance.FilterLifeLevel (0..100%)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (bool -> 0/1)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "alarm",
+          "indicator-light.on",
+          "screen.on",
+          "heat-level",
+          "heater",
+          "filter-one-status",
+          "filter-efficiency",
+          "device-temp",
+          "pm-sensor"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "fan_level_enum_step_pct": 20,
+          "favorite_flow_range": [30, 310, 10],
+          "rotation_speed_range": [0, 100]
+        },
+        "siri_short_alias_zh": "新风机",
+        "siri_short_alias_en": "Fresh Air"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.AIRPURIFIER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["手动模式", "最爱模式", "自动模式", "睡眠模式", "辅热"],
+        "mode_synonyms_en": ["manual", "favorite", "auto", "sleep", "heater"],
+        "hidden_diagnostic_props": [
+          "fault",
+          "device-temp",
+          "pm-sensor",
+          "filter-one-status",
+          "filter-efficiency"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "fan",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "physical-controls-locked": "config",
+          "alarm": "config",
+          "indicator-light.on": "config",
+          "screen.on": "config",
+          "heat-level": "config",
+          "heater": "config",
+          "fault": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "filter-one-status": "diagnostic",
+          "filter-efficiency": "diagnostic",
+          "device-temp": "diagnostic",
+          "pm-sensor": "diagnostic",
+          "motor_speed": "diagnostic"
+        },
+        "translation_key": "air_fresh",
+        "matter_device_type_hex": "0x002D",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["新风机", "新风系统", "新风"],
+        "aliases_en": ["fresh air", "fresh air system", "air fresh"],
+        "quick_intents": [
+          "打开新风机",
+          "关闭新风机",
+          "新风机调到三档",
+          "开启新风辅热",
+          "查询室内PM2.5"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "dmaker.airfresh.a1": {
+          "ha_entity_hints": {
+            "select_properties": ["fan_level"],
+            "sensor_properties": ["filter_life_level"],
+            "switch_properties": ["heater", "alarm"]
+          }
+        },
+        "dmaker.airfresh.t2017": {
+          "ha_entity_hints": {
+            "select_properties": ["heat_level", "fan_level"],
+            "sensor_properties": ["filter_life_level"],
+            "switch_properties": ["heater", "screen.on", "alarm"]
+          }
+        },
+        "daikin.airfresh.k33": {
+          "spec_quirk": "p:2.1/2.3/2.5 (ac-on/ac-mode/ac-fan-level) are read-notify string props"
+        },
+        "zhimi.airfresh.ua1": {
+          "brightness_for_off": 1,
+          "brightness_for_on": 100,
+          "exclude_miot_services": ["custom_serveice"]
+        },
+        "zhimi.airfresh.va4": {
+          "brightness_for_off": 2,
+          "brightness_for_on": 0,
+          "sensor_properties": ["motor_speed"]
+        }
+      }
+    },
+    "air-monitor": {
+      "homekit": {
+        "primary_service": "AirQualitySensor",
+        "characteristics_map": {
+          "environment.air-quality": "AirQuality (0 Fine -> 1 EXCELLENT, 1 Abnormal -> 4 INFERIOR; or 1..5 scale)",
+          "environment.pm2.5-density": "PM2_5Density (μg/m³, 0..1000)",
+          "environment.pm10-density": "PM10Density (μg/m³)",
+          "environment.voc-density": "VOCDensity (μg/m³)",
+          "environment.co2-density": "CarbonDioxideSensor.CarbonDioxideLevel (ppm)",
+          "environment.temperature": "TemperatureSensor.CurrentTemperature (°C)",
+          "environment.relative-humidity": "HumiditySensor.CurrentRelativeHumidity (%)",
+          "battery.battery-level": "BatteryService.BatteryLevel (0..100%)",
+          "battery.charging-state": "BatteryService.ChargingState (1->1, 2->0, 3->2)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "air-monitor.status",
+          "voltage",
+          "monitoring-frequency",
+          "screen-off",
+          "device-off",
+          "screensaver-type",
+          "screensaver-time",
+          "auto-slideing-time",
+          "start-time",
+          "end-time",
+          "tempature-unit",
+          "time-zone",
+          "page-sequence",
+          "noise-decibel"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "pm2_5_range": [0, 1000, 1],
+          "co2_detected_threshold_ppm": 1000,
+          "voltage_mv_to_v": 0.001
+        },
+        "siri_short_alias_zh": "空气检测仪",
+        "siri_short_alias_en": "Air Monitor"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SENSOR",
+        "traits": [
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["正常", "超标", "优良", "污染"],
+        "mode_synonyms_en": ["fine", "abnormal", "good", "unhealthy"],
+        "hidden_diagnostic_props": [
+          "status",
+          "voltage",
+          "monitoring-frequency",
+          "screen-off",
+          "device-off",
+          "screensaver-type",
+          "screensaver-time",
+          "auto-slideing-time",
+          "page-sequence"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "sensor",
+        "device_class": "pm25",
+        "state_class": "measurement",
+        "entity_category_overrides": {
+          "monitoring-frequency": "config",
+          "screen-off": "config",
+          "device-off": "config",
+          "screensaver-type": "config",
+          "screensaver-time": "config",
+          "auto-slideing-time": "config",
+          "status": "diagnostic",
+          "voltage": "diagnostic",
+          "battery-level": "diagnostic",
+          "charging-state": "diagnostic"
+        },
+        "translation_key": "air_monitor",
+        "matter_device_type_hex": "0x002C",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["空气检测仪", "空气质量检测仪", "PM2.5检测仪", "二氧化碳检测仪"],
+        "aliases_en": ["air monitor", "air quality monitor", "pm2.5 monitor"],
+        "quick_intents": [
+          "查询室内空气质量",
+          "客厅PM2.5是多少",
+          "室内二氧化碳浓度是多少",
+          "查看客厅温湿度"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "cgllc.airm.cgd1st": {
+          "interval_seconds": 180,
+          "voltage_scale": 0.001,
+          "exclude_miot_services": ["mac"],
+          "exclude_miot_properties": ["start_time", "end_time", "tempature_unit", "time_zone", "page_sequence", "*_led_th"],
+          "spec_quirk": "p:3.7 temperature value_range [-30, 100, 0.1]"
+        },
+        "cgllc.airm.cgdn1": {
+          "voltage_scale": 0.001,
+          "exclude_miot_services": ["mac", "settings"]
+        },
+        "cgllc.airm.cgs2": {
+          "sensor_properties": ["noise_decibel"]
+        },
+        "cgllc.airmonitor.s1": {
+          "spec_quirk": "p:2.5 renamed to voc-density"
+        }
+      }
+    },
+    "air-purifier": {
+      "homekit": {
+        "primary_service": "AirPurifier",
+        "characteristics_map": {
+          "air-purifier.on": "Active (bool -> 0/1)",
+          "air-purifier.mode": "TargetAirPurifierState (0 Auto -> 1 AUTO, Sleep/Favorite/Manual -> 0 MANUAL)",
+          "air-purifier.fan-level": "RotationSpeed (0..5 -> 0..100%)",
+          "air-purifier-favorite.fan-level": "RotationSpeed (favorite level -> 0..100%)",
+          "environment.pm2.5-density": "AirQualitySensor.PM2_5Density (μg/m³)",
+          "environment.pm10-density": "AirQualitySensor.PM10Density (μg/m³)",
+          "environment.air-quality": "AirQualitySensor.AirQuality (1..5)",
+          "environment.temperature": "TemperatureSensor.CurrentTemperature (°C)",
+          "environment.relative-humidity": "HumiditySensor.CurrentRelativeHumidity (%)",
+          "filter.filter-life-level": "FilterMaintenance.FilterLifeLevel (0..100%)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (bool -> 0/1)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "alarm",
+          "indicator-light.on",
+          "brightness",
+          "screen.on",
+          "anion",
+          "uv",
+          "moto-speed-rpm",
+          "motor-rpm-feedback",
+          "aqi-updata-heartbeat",
+          "country-code",
+          "reboot-cause",
+          "favorite-square",
+          "filter-used-time-dbg"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "fan_level_0_to_5_step_pct": 20,
+          "rotation_speed_range": [0, 100]
+        },
+        "siri_short_alias_zh": "空气净化器",
+        "siri_short_alias_en": "Air Purifier"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.AIRPURIFIER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles",
+          "action.devices.traits.SensorState"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["自动模式", "睡眠模式", "最爱模式", "手动档", "负离子", "紫外线"],
+        "mode_synonyms_en": ["auto", "sleep", "favorite", "manual", "anion", "uv"],
+        "hidden_diagnostic_props": [
+          "fault",
+          "moto-speed-rpm",
+          "motor-rpm-feedback",
+          "filter-used-time-dbg",
+          "country-code",
+          "reboot-cause",
+          "favorite-square"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "fan",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "physical-controls-locked": "config",
+          "alarm": "config",
+          "indicator-light.on": "config",
+          "brightness": "config",
+          "screen.on": "config",
+          "anion": "config",
+          "uv": "config",
+          "aqi-updata-heartbeat": "config",
+          "reset-filter-life": "config",
+          "fault": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "moto-speed-rpm": "diagnostic",
+          "motor-rpm-feedback": "diagnostic",
+          "filter-used-debug": "diagnostic"
+        },
+        "translation_key": "air_purifier",
+        "matter_device_type_hex": "0x002D",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["空气净化器", "净化器", "空净"],
+        "aliases_en": ["air purifier", "purifier"],
+        "quick_intents": [
+          "打开空气净化器",
+          "关闭空气净化器",
+          "空气净化器调到睡眠模式",
+          "空气净化器开最大档",
+          "滤芯还剩多少"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "dmaker.airpurifier.f20": {
+          "sensor_properties": ["moto_control"]
+        },
+        "xiaomi.airp.cpa4": {
+          "speed_property": "favorite_level",
+          "exclude_miot_properties": ["moto-speed-rpm", "country_code", "filter_used_time_dbg"]
+        },
+        "xiaomi.airp.mb5": {
+          "exclude_miot_services": ["filter_debug", "filter_tag", "aqi"],
+          "diagnostic_entities": ["fault", "motor_rpm_feedback"]
+        },
+        "zhimi.airp.ma4": {
+          "drop": ["s:10", "p:9.*", "p:13.*", "p:15.*"]
+        },
+        "zhimi.airpurifier.za1": {
+          "brightness_for_off": 2,
+          "brightness_for_on": 0
+        }
+      }
+    },
+    "ceiling-fan": {
+      "homekit": {
+        "primary_service": "Fanv2",
+        "characteristics_map": {
+          "ceiling-fan.on": "Active (bool -> 0/1)",
+          "ceiling-fan.fan-level": "RotationSpeed (1 Low -> 50% or 33%, 2 High -> 100%)",
+          "light.on": "Lightbulb.On (bool, linked subservice when present)",
+          "light.brightness": "Lightbulb.Brightness (1..100%)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "others.ventilation",
+          "others.childlock",
+          "others.remoter",
+          "others.air-one",
+          "others.air-two",
+          "physical-controls-locked"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "fan_level_2_speed_map": {"1": 50, "2": 100},
+          "fan_level_3_speed_map": {"1": 33, "2": 66, "3": 100}
+        },
+        "siri_short_alias_zh": "吊扇",
+        "siri_short_alias_en": "Ceiling Fan"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.FAN",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["低风", "中风", "高风", "换气", "正转", "反转"],
+        "mode_synonyms_en": ["low", "medium", "high", "ventilation", "forward", "reverse"],
+        "hidden_diagnostic_props": [
+          "remoter",
+          "fault"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "fan",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "childlock": "config",
+          "physical-controls-locked": "config",
+          "remoter": "config"
+        },
+        "translation_key": "ceiling_fan",
+        "matter_device_type_hex": "0x002B",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": ["others.remoter"],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["吊扇", "风扇灯", "吸顶风扇"],
+        "aliases_en": ["ceiling fan", "fan light"],
+        "quick_intents": [
+          "打开吊扇",
+          "关闭吊扇",
+          "吊扇调到高风",
+          "打开吊扇灯",
+          "关闭风扇灯"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {}
+    },
+    "dehumidifier": {
+      "homekit": {
+        "primary_service": "HumidifierDehumidifier",
+        "characteristics_map": {
+          "dehumidifier.on": "Active (bool -> 0/1)",
+          "dehumidifier.target-humidity": "RelativeHumidityDehumidifierThreshold (40..80%)",
+          "environment.relative-humidity": "CurrentRelativeHumidity (0..100%)",
+          "environment.temperature": "TemperatureSensor.CurrentTemperature (°C)",
+          "dehumidifier.fault": "WaterLevel / StatusFault (fault=1 Water Full -> WaterLevel 100% / Fault 1)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (bool -> 0/1)",
+          "dm-service.wind-gear": "RotationSpeed (0..2 -> 33/66/100%)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "alarm",
+          "indicator-light.on",
+          "indicator-light.mode",
+          "off-delay-time",
+          "dry-after-off",
+          "dry-left-time",
+          "is-warming-up",
+          "anion",
+          "delay-remain-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_humidity_range": [40, 80, 1],
+          "wind_gear_range": [0, 2, 1]
+        },
+        "siri_short_alias_zh": "除湿机",
+        "siri_short_alias_en": "Dehumidifier"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.DEHUMIDIFIER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.HumiditySetting",
+          "action.devices.traits.Modes",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["智能模式", "睡眠模式", "干衣模式", "负离子", "关机干燥"],
+        "mode_synonyms_en": ["smart", "sleep", "clothes drying", "anion", "dry after off"],
+        "hidden_diagnostic_props": [
+          "fault",
+          "dry-left-time",
+          "is-warming-up",
+          "delay-remain-time",
+          "tank-full"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "humidifier",
+        "device_class": "dehumidifier",
+        "state_class": null,
+        "entity_category_overrides": {
+          "physical-controls-locked": "config",
+          "alarm": "config",
+          "indicator-light.on": "config",
+          "indicator-light.mode": "config",
+          "off-delay-time": "config",
+          "delay-time": "config",
+          "dry-after-off": "config",
+          "anion": "config",
+          "fault": "diagnostic",
+          "dry-left-time": "diagnostic",
+          "delay-remain-time": "diagnostic",
+          "is-warming-up": "diagnostic",
+          "tank-full": "diagnostic"
+        },
+        "translation_key": "dehumidifier",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["除湿机", "抽湿机"],
+        "aliases_en": ["dehumidifier"],
+        "quick_intents": [
+          "打开除湿机",
+          "关闭除湿机",
+          "除湿机目标湿度设为50%",
+          "除湿机调到干衣模式",
+          "现在室内湿度是多少"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "deye.derh.u20a3": {
+          "target_humidity_ratio": 9.0909
+        },
+        "nwt.derh.wdh318efw1": {
+          "binary_sensor_properties": ["tank_full"]
+        },
+        "xiaomi.derh.13l": {
+          "chunk_properties": 1,
+          "binary_sensor_properties": ["is_warming_up"]
+        },
+        "xiaomi.derh.lite": {
+          "chunk_properties": 1,
+          "spec_quirk": "p:3.2 temperature value_range [-30, 100, 0.1]"
+        }
+      }
+    },
+    "diffuser": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "diffuser.on": "On (bool)",
+          "light.ambient-light-switch": "Lightbulb.On (bool, linked subservice)",
+          "light.light-brightness": "Lightbulb.Brightness (1..100%)",
+          "light.color-config-hs": "Lightbulb.Hue / Saturation (packed uint32 HS)",
+          "function.battery-level": "BatteryService.BatteryLevel (0..100%)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "function.spray-mode",
+          "function.fragrance-duration",
+          "function.fragrance-interval",
+          "function.gear-switch",
+          "function.human-induce",
+          "function.local-timer",
+          "function.local-timer-repeat",
+          "function.time-param",
+          "light.inductive-ambient",
+          "light.ambient-light-color"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "brightness_range": [1, 100, 1],
+          "gear_range": [1, 3, 1]
+        },
+        "siri_short_alias_zh": "香薰机",
+        "siri_short_alias_en": "Diffuser"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.AIRFRESHENER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["标准模式", "自定义模式", "一档", "二档", "三档", "氛围灯"],
+        "mode_synonyms_en": ["standard", "custom", "gear 1", "gear 2", "gear 3", "ambient light"],
+        "hidden_diagnostic_props": [
+          "local-timer",
+          "local-timer-repeat",
+          "time-param",
+          "fragrance-liquid-left-level"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "spray-mode": "config",
+          "fragrance-duration": "config",
+          "fragrance-interval": "config",
+          "human-induce": "config",
+          "inductive-ambient": "config",
+          "local-timer": "config",
+          "local-timer-repeat": "config",
+          "time-param": "config",
+          "worktime": "config",
+          "sleeptime": "config",
+          "battery-level": "diagnostic",
+          "fragrance-liquid-left-level": "diagnostic"
+        },
+        "translation_key": "diffuser",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 60,
+          "unreadable_props": ["light.ambient-light-color"],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["香薰机", "香氛机", "扩香器"],
+        "aliases_en": ["diffuser", "aroma diffuser", "air freshener"],
+        "quick_intents": [
+          "打开香薰机",
+          "关闭香薰机",
+          "打开香薰机氛围灯",
+          "香薰机调到二档"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "era.diffuser.ws01": {
+          "chunk_properties": 1,
+          "number_properties": ["worktime", "sleeptime"],
+          "select_properties": ["mode", "fan_level", "scene"]
+        },
+        "xwhzp.diffuser.xwxfj": {
+          "number_properties": ["fragrance_out_time", "countdown_time", "countdown", "scent_mix_level", "brightness", "color"],
+          "sensor_properties": ["fragrance_liquid_left_level"],
+          "switch_properties": ["anion"]
+        },
+        "xiaomi.diffuser.*": {
+          "ble_mesh_fast_path": true
+        }
+      }
+    },
+    "fan": {
+      "homekit": {
+        "primary_service": "Fanv2",
+        "characteristics_map": {
+          "fan.on": "Active (bool -> 0/1)",
+          "fan.fan-level": "RotationSpeed (enum/range -> 0..100%)",
+          "fan.horizontal-swing": "SwingMode (bool -> 0 DISABLED, 1 ENABLED)",
+          "fan.mode": "TargetFanState (0 Auto/Natural -> 1 AUTO, Direct -> 0 MANUAL)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (bool -> 0/1)",
+          "battery.battery-level": "BatteryService.BatteryLevel (0..100%)",
+          "battery.charging-state": "BatteryService.ChargingState (1->1, 2->0, 3->2)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fan.vertical-swing",
+          "fan.horizontal-angle",
+          "fan.vertical-angle",
+          "fan.status",
+          "fan.fault",
+          "battery.voltage",
+          "alarm",
+          "indicator-light.on",
+          "screen.on",
+          "delay-time"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "horizontal_angle_range": [0, 360, 1],
+          "vertical_angle_range": [0, 90, 1],
+          "rotation_speed_range": [0, 100]
+        },
+        "siri_short_alias_zh": "电风扇",
+        "siri_short_alias_en": "Fan"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.FAN",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["自动", "直吹风", "自然风", "睡眠风", "左右摇头", "上下摇头"],
+        "mode_synonyms_en": ["auto", "direct", "natural", "sleep", "oscillate horizontal", "oscillate vertical"],
+        "hidden_diagnostic_props": [
+          "status",
+          "fault",
+          "voltage",
+          "delay-remain-time",
+          "country-code",
+          "button-press"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "fan",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "physical-controls-locked": "config",
+          "alarm": "config",
+          "indicator-light.on": "config",
+          "screen.on": "config",
+          "brightness": "config",
+          "horizontal-angle": "config",
+          "vertical-angle": "config",
+          "off-delay-time": "config",
+          "delay-time": "config",
+          "off-to-center": "config",
+          "fault": "diagnostic",
+          "status": "diagnostic",
+          "battery-level": "diagnostic",
+          "charging-state": "diagnostic",
+          "voltage": "diagnostic",
+          "delay-remain-time": "diagnostic"
+        },
+        "translation_key": "fan",
+        "matter_device_type_hex": "0x002B",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["电风扇", "风扇", "落地扇", "空气循环扇"],
+        "aliases_en": ["fan", "standing fan", "air circulator"],
+        "quick_intents": [
+          "打开电风扇",
+          "关闭电风扇",
+          "风扇调到自然风",
+          "风扇开始摇头",
+          "风扇风速调到50%"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "air.fan.ca23ad9": {
+          "unreadable_properties": true
+        },
+        "dmaker.fan.p11": {
+          "percentage_property": "fan.status"
+        },
+        "dmaker.fan.p15": {
+          "percentage_property": "fan.status"
+        },
+        "dmaker.fan.p33": {
+          "percentage_property": "fan.status",
+          "spec_quirk": "p:2.2 renamed fan-level-a; p:2.6 exposed as fan-level"
+        },
+        "xiaomi.fan.p85": {
+          "percentage_property": "dm_service.fan_level"
+        },
+        "zhimi.fan.za5": {
+          "chunk_properties": 1,
+          "interval_seconds": 121,
+          "exclude_miot_properties": ["button_press", "country_code"]
+        }
+      }
+    },
+    "humidifier": {
+      "homekit": {
+        "primary_service": "HumidifierDehumidifier",
+        "characteristics_map": {
+          "humidifier.on": "Active (bool -> 0/1)",
+          "humidifier.target-humidity": "RelativeHumidityHumidifierThreshold (30..80%)",
+          "environment.relative-humidity": "CurrentRelativeHumidity (0..100%)",
+          "environment.temperature": "TemperatureSensor.CurrentTemperature (°C)",
+          "humidifier.water-level": "WaterLevel (0..100%)",
+          "humidifier.fan-level": "RotationSpeed (enum/range -> 0..100%)",
+          "physical-controls-locked.physical-controls-locked": "LockPhysicalControls (bool -> 0/1)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "fault",
+          "alarm",
+          "indicator-light.on",
+          "screen.brightness",
+          "dry-switch",
+          "automatic-air-drying",
+          "overwet-protect",
+          "clean.on",
+          "total.pwm",
+          "total.rtc",
+          "total.rtc-debug"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "target_humidity_range": [30, 80, 1],
+          "water_level_range": [0, 100, 1]
+        },
+        "siri_short_alias_zh": "加湿器",
+        "siri_short_alias_en": "Humidifier"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.HUMIDIFIER",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.HumiditySetting",
+          "action.devices.traits.FanSpeed",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Toggles"
+        ],
+        "challenge_hint": "none",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["恒湿模式", "自动模式", "一档", "二档", "三档", "风干模式"],
+        "mode_synonyms_en": ["constant humidity", "auto", "level 1", "level 2", "level 3", "air dry"],
+        "hidden_diagnostic_props": [
+          "fault",
+          "water-status",
+          "filter-life-level",
+          "air-dry-remain-time",
+          "clean-left-time",
+          "delay-remain-time",
+          "rtc",
+          "rtc-debug"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "humidifier",
+        "device_class": "humidifier",
+        "state_class": null,
+        "entity_category_overrides": {
+          "physical-controls-locked": "config",
+          "alarm": "config",
+          "indicator-light.on": "config",
+          "screen.on": "config",
+          "screen.brightness": "config",
+          "overwet-protect": "config",
+          "automatic-air-drying": "config",
+          "dry-switch": "config",
+          "delay-time": "config",
+          "fault": "diagnostic",
+          "water-level": "diagnostic",
+          "water-status": "diagnostic",
+          "filter-life-level": "diagnostic",
+          "air-dry-remain-time": "diagnostic",
+          "clean-left-time": "diagnostic",
+          "delay-remain-time": "diagnostic"
+        },
+        "translation_key": "humidifier",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["加湿器", "蒸发式加湿器", "无雾加湿器"],
+        "aliases_en": ["humidifier", "evaporative humidifier"],
+        "quick_intents": [
+          "打开加湿器",
+          "关闭加湿器",
+          "加湿器目标湿度设为55%",
+          "加湿器水箱还有多少水",
+          "加湿器调到睡眠模式"
+        ],
+        "confirm_required_actions": []
+      },
+      "model_overrides": {
+        "als1.humidifier.js03": {
+          "spec_quirk": "humidifier service empty; main-switch/mode/vibe-mode/bat exposed under custom 'total' service with empty access lists"
+        },
+        "deerma.humidifier.jsq": {
+          "chunk_properties": 1
+        },
+        "deerma.humidifier.jsq3": {
+          "exclude_miot_services": ["custom"]
+        },
+        "deerma.humidifier.jsq5": {
+          "chunk_properties": 4
+        },
+        "shuii.humidifier.jsq002": {
+          "brightness_for_off": 1,
+          "brightness_for_on": 3
+        },
+        "zhimi.humidifier.ca4": {
+          "water_level_ratio": 0.8333333333333334,
+          "spec_quirk": "p:2.7 water-level raw 0..120 scaled by 0.83 to percentage"
+        }
+      }
+    },
+    "sterilizer": {
+      "homekit": {
+        "primary_service": "Switch",
+        "characteristics_map": {
+          "custom.power-switch": "On (bool, or sterilizer.on)",
+          "custom.sterilize": "Switch.On (bool, UV/sterilization active toggle)",
+          "custom.workstatus": "InUse (0 Standby -> 0, 1 Working -> 1)"
+        },
+        "bridge_budget_tier": "primary",
+        "demoted_aux_props": [
+          "custom.mode",
+          "custom.cycle-time",
+          "custom.error",
+          "custom.appointment",
+          "custom.lefttime",
+          "fault",
+          "physical-controls-locked"
+        ],
+        "mired_clamp": null,
+        "step_rules": {
+          "cycle_time_range": [0, 3, 1],
+          "appointment_range_s": [0, 1000, 1]
+        },
+        "siri_short_alias_zh": "消毒机",
+        "siri_short_alias_en": "Sterilizer"
+      },
+      "gemini_home": {
+        "device_type": "action.devices.types.SWITCH",
+        "traits": [
+          "action.devices.traits.OnOff",
+          "action.devices.traits.Modes",
+          "action.devices.traits.Timer"
+        ],
+        "challenge_hint": "ackNeeded",
+        "multi_gang_disambiguation": "none",
+        "mode_synonyms_zh": ["呵护", "养护", "洁护", "强力", "脉冲", "紫外线消毒"],
+        "mode_synonyms_en": ["gentle", "care", "clean", "strong", "pulse", "uv sterilize"],
+        "hidden_diagnostic_props": [
+          "error",
+          "fault",
+          "workstatus",
+          "lefttime"
+        ]
+      },
+      "ha_matter": {
+        "ha_platform": "switch",
+        "device_class": null,
+        "state_class": null,
+        "entity_category_overrides": {
+          "cycle-time": "config",
+          "appointment": "config",
+          "physical-controls-locked": "config",
+          "error": "diagnostic",
+          "fault": "diagnostic",
+          "workstatus": "diagnostic",
+          "lefttime": "diagnostic"
+        },
+        "translation_key": "sterilizer",
+        "matter_device_type_hex": "0x010A",
+        "poll_hint": {
+          "recommended_interval_s": 30,
+          "unreadable_props": [],
+          "ble_mesh_fast_path": false
+        }
+      },
+      "xiaoai_voice": {
+        "aliases_zh": ["消毒机", "空气消毒机", "紫外线消毒灯", "杀菌灯"],
+        "aliases_en": ["sterilizer", "uv sterilizer", "air sterilizer"],
+        "quick_intents": [
+          "打开消毒机",
+          "关闭消毒机",
+          "消毒机切换强力模式",
+          "消毒还剩多少时间"
+        ],
+        "confirm_required_actions": [
+          "sterilize",
+          "power-switch",
+          "on"
+        ]
+      },
+      "model_overrides": {
+        "era.steriliser.gc01": {
+          "spec_quirk": "Exposes controls under 'custom' service (power-switch, sterilize, mode, cycle-time, workstatus, error, appointment, lefttime)"
+        },
+        "uvfive.steriliser.maine": {
+          "chunk_properties": 1
+        }
+      }
+    }
+  }
+}

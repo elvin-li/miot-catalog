@@ -1,0 +1,555 @@
+{
+  "shard_id": "14_misc_other_c",
+  "device_types": {
+    "hood": {
+      "device_type": "hood",
+      "shard": "14_misc_other",
+      "model_count": 115,
+      "top_vendors": [
+        "alsmai",
+        "bshcn",
+        "chunmi",
+        "cykj",
+        "hxrcj",
+        "hzft",
+        "lxk",
+        "robam",
+        "vatti",
+        "viomi",
+        "wanhe",
+        "xckj",
+        "xiaomi",
+        "yunmi"
+      ],
+      "sample_models": [
+        "alsmai.hood.a31203",
+        "alsmai.hood.a31204",
+        "alsmai.hood.a32201",
+        "alsmai.hood.a32205",
+        "bshcn.hood.2bumb9",
+        "bshcn.hood.2m90aw",
+        "bshcn.hood.2m98cw",
+        "bshcn.hood.2m9ubw",
+        "bshcn.hood.2p99pw",
+        "bshcn.hood.2v98aw"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:hood:0000A01B:alsmai-a31203:1",
+        "urn:miot-spec-v2:device:hood:0000A01B:alsmai-a31204:1",
+        "urn:miot-spec-v2:device:hood:0000A01B:alsmai-a32201:1"
+      ],
+      "sample_customizes": {}
+    },
+    "insect-killer": {
+      "device_type": "insect-killer",
+      "shard": "14_misc_other",
+      "model_count": 16,
+      "top_vendors": [
+        "ctest",
+        "miot",
+        "z9527"
+      ],
+      "sample_models": [
+        "ctest.inskil.duyr",
+        "miot.inskil.113001",
+        "miot.inskil.1154",
+        "miot.inskil.1725",
+        "miot.inskil.22",
+        "miot.inskil.cmiu",
+        "miot.inskil.ero23",
+        "miot.inskil.plmc",
+        "miot.inskil.suh",
+        "miot.inskil.vijh"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:insect-killer:0000A0E3:ctest-duyr:1:0000D0AC",
+        "urn:miot-spec-v2:device:insect-killer:0000A0E3:miot-113001:1:0000D0B9",
+        "urn:miot-spec-v2:device:insect-killer:0000A0E3:miot-1154:1:0000D0AC"
+      ],
+      "sample_customizes": {}
+    },
+    "integrated-stove": {
+      "device_type": "integrated-stove",
+      "shard": "14_misc_other",
+      "model_count": 22,
+      "top_vendors": [
+        "bdx",
+        "chunmi",
+        "hzft",
+        "msj",
+        "viomi"
+      ],
+      "sample_models": [
+        "bdx.i_stove.a1xs",
+        "bdx.i_stove.a1z",
+        "bdx.i_stove.c1x",
+        "bdx.i_stove.c2x",
+        "bdx.i_stove.c5zk",
+        "chunmi.i_stove.p1",
+        "chunmi.i_stove.s1",
+        "chunmi.i_stove.s1y",
+        "chunmi.i_stove.x1",
+        "hzft.i_stove.da10"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:integrated-stove:0000A056:bdx-a1xs:1",
+        "urn:miot-spec-v2:device:integrated-stove:0000A056:bdx-a1z:1",
+        "urn:miot-spec-v2:device:integrated-stove:0000A056:bdx-c1x:1"
+      ],
+      "sample_customizes": {}
+    },
+    "intercom": {
+      "device_type": "intercom",
+      "shard": "14_misc_other",
+      "model_count": 7,
+      "top_vendors": [
+        "fengyu",
+        "miot",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "fengyu.intercom.beebird",
+        "fengyu.intercom.mi3",
+        "fengyu.intercom.sharkv1",
+        "miot.intercom.23",
+        "xiaomi.intercom.3lite",
+        "xiaomi.intercom.5pro",
+        "xiaomi.intercom.mi2p"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:intercom:0000A05F:fengyu-beebird:1",
+        "urn:miot-spec-v2:device:intercom:0000A05F:fengyu-mi3:1",
+        "urn:miot-spec-v2:device:intercom:0000A05F:fengyu-sharkv1:1"
+      ],
+      "sample_customizes": {}
+    },
+    "jump-rope": {
+      "device_type": "jump-rope",
+      "shard": "14_misc_other",
+      "model_count": 8,
+      "top_vendors": [
+        "duhua",
+        "feebo",
+        "peilin",
+        "povit",
+        "smooky",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "duhua.jmprope.55",
+        "feebo.jmprope.fj6151",
+        "peilin.jmprope.pl08f",
+        "povit.jmprope.p231",
+        "smooky.jmprope.ts43",
+        "xiaomi.jmprope.sr900",
+        "xiaomi.jmprope.sr901",
+        "xiaomi.jmprope.sr902"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:jump-rope:0000A0B6:duhua-55:1",
+        "urn:miot-spec-v2:device:jump-rope:0000A0B6:feebo-fj6151:1",
+        "urn:miot-spec-v2:device:jump-rope:0000A0B6:peilin-pl08f:1"
+      ],
+      "sample_customizes": {}
+    },
+    "laptop": {
+      "device_type": "laptop",
+      "shard": "14_misc_other",
+      "model_count": 5,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.laptop.n56sr",
+        "xiaomi.laptop.n57sr",
+        "xiaomi.laptop.p52",
+        "xiaomi.laptop.p58",
+        "xiaomi.laptop.p59"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:laptop:0000A0EF:xiaomi-n56sr:1",
+        "urn:miot-spec-v2:device:laptop:0000A0EF:xiaomi-n57sr:1",
+        "urn:miot-spec-v2:device:laptop:0000A0EF:xiaomi-p52:1"
+      ],
+      "sample_customizes": {}
+    },
+    "massage": {
+      "device_type": "massage",
+      "shard": "14_misc_other",
+      "model_count": 29,
+      "top_vendors": [
+        "17216",
+        "biqing",
+        "fjrh",
+        "hyyx",
+        "jare",
+        "joypal",
+        "myoung",
+        "qushui",
+        "rotai",
+        "ybb"
+      ],
+      "sample_models": [
+        "17216.massage.6261d",
+        "17216.massage.6602a",
+        "17216.massage.e560",
+        "17216.massage.ec1266a",
+        "17216.massage.j6261a",
+        "17216.massage.jp3209",
+        "biqing.massage.m6202",
+        "fjrh.massage.rh7600",
+        "hyyx.massage.s518",
+        "hyyx.massage.xwboo1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:massage:0000A018:17216-6261d:1",
+        "urn:miot-spec-v2:device:massage:0000A018:17216-6602a:1",
+        "urn:miot-spec-v2:device:massage:0000A018:17216-e560:1"
+      ],
+      "sample_customizes": {}
+    },
+    "microphone": {
+      "device_type": "microphone",
+      "shard": "14_misc_other",
+      "model_count": 3,
+      "top_vendors": [
+        "xiaomi",
+        "yuemee"
+      ],
+      "sample_models": [
+        "xiaomi.mic.01",
+        "xiaomi.mic.s33",
+        "yuemee.mic.s32"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:microphone:0000A0C0:xiaomi-01:1",
+        "urn:miot-spec-v2:device:microphone:0000A0C0:xiaomi-s33:1",
+        "urn:miot-spec-v2:device:microphone:0000A0C0:yuemee-s32:1"
+      ],
+      "sample_customizes": {}
+    },
+    "mirror": {
+      "device_type": "mirror",
+      "shard": "14_misc_other",
+      "model_count": 9,
+      "top_vendors": [
+        "445",
+        "amb123",
+        "horow",
+        "yeelink"
+      ],
+      "sample_models": [
+        "445.mirror.jg1",
+        "amb123.mirror.amb002",
+        "horow.mirror.a70m02",
+        "horow.mirror.a80m02",
+        "horow.mirror.b55m02",
+        "horow.mirror.b75m02",
+        "horow.mirror.b85m02",
+        "horow.mirror.b95m02",
+        "yeelink.mirror.bm1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:mirror:0000A063:445-jg1:1",
+        "urn:miot-spec-v2:device:mirror:0000A063:amb123-amb002:1",
+        "urn:miot-spec-v2:device:mirror:0000A063:horow-a70m02:1"
+      ],
+      "sample_customizes": {
+        "yeelink.mirror.bm1": {
+          "number_properties": [
+            "off_delay_time",
+            "heat_delayoff"
+          ],
+          "switch_properties": [
+            "heat_control"
+          ]
+        }
+      }
+    },
+    "module": {
+      "device_type": "module",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.dev.bl1a01",
+        "xiaomi.dev.bl4w02"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:module:0000A093:xiaomi-bl1a01:1",
+        "urn:miot-spec-v2:device:module:0000A093:xiaomi-bl4w02:1"
+      ],
+      "sample_customizes": {}
+    },
+    "mosquito-dispeller": {
+      "device_type": "mosquito-dispeller",
+      "shard": "14_misc_other",
+      "model_count": 26,
+      "top_vendors": [
+        "ateai",
+        "cokit",
+        "dayang",
+        "fenjun",
+        "hzym88",
+        "kaenou",
+        "lanju",
+        "yier",
+        "yifang",
+        "ym001",
+        "zimi",
+        "zs1001"
+      ],
+      "sample_models": [
+        "ateai.mosq.dakuo",
+        "cokit.mosq.coq5",
+        "cokit.mosq.coq5s",
+        "cokit.mosq.q4p",
+        "cokit.mosq.q5p",
+        "dayang.mosq.coq4s",
+        "dayang.mosq.dyt16s",
+        "dayang.mosq.qqtm6",
+        "dayang.mosq.qqtq4",
+        "fenjun.mosq.m1pro"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:mosquito-dispeller:0000A065:ateai-dakuo:1",
+        "urn:miot-spec-v2:device:mosquito-dispeller:0000A065:cokit-coq5:1",
+        "urn:miot-spec-v2:device:mosquito-dispeller:0000A065:cokit-coq5s:1"
+      ],
+      "sample_customizes": {
+        "ateai.mosq.dakuo": {
+          "select_properties": [
+            "workmode"
+          ],
+          "switch_properties": [
+            "dakuo_mosq_dispeller.status"
+          ]
+        },
+        "cokit.mosq.coq5": {
+          "button_properties": [
+            "reset"
+          ],
+          "select_properties": [
+            "timer"
+          ],
+          "sensor_properties": [
+            "replace_fluid"
+          ],
+          "switch_properties": [
+            "on"
+          ]
+        }
+      }
+    },
+    "motor-controller": {
+      "device_type": "motor-controller",
+      "shard": "14_misc_other",
+      "model_count": 52,
+      "top_vendors": [
+        "adp",
+        "aice",
+        "bayse",
+        "bjkcz",
+        "boleme",
+        "brains",
+        "daolai",
+        "dfwlw",
+        "dooya",
+        "dpstar",
+        "evecca",
+        "giot",
+        "gszn",
+        "juzi",
+        "line"
+      ],
+      "sample_models": [
+        "adp.motor.adfbt6",
+        "adp.motor.adswb4",
+        "adp.motor.f7",
+        "aice.motor.kzmu3",
+        "bayse.motor.m2",
+        "bjkcz.motor.kczv2",
+        "boleme.motor.blmdj2",
+        "brains.motor.brs001",
+        "daolai.motor.jdts",
+        "dfwlw.motor.xy02kg"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:motor-controller:0000A01D:adp-adfbt6:1:0000C837",
+        "urn:miot-spec-v2:device:motor-controller:0000A01D:adp-adswb4:1:0000C837",
+        "urn:miot-spec-v2:device:motor-controller:0000A01D:adp-f7:1"
+      ],
+      "sample_customizes": {
+        "adp.motor.adswb4": {
+          "button_actions": [
+            "toggle"
+          ],
+          "number_properties": [
+            "rotate_angle",
+            "sustain_time",
+            "resistance"
+          ],
+          "select_properties": [
+            "mode"
+          ],
+          "sensor_properties": [
+            "battery_percentage",
+            "charging_status",
+            "total_movement"
+          ],
+          "switch_properties": [
+            "motor_control",
+            "switch_invert",
+            "click",
+            "adaptive_movement",
+            "ad_switch"
+          ]
+        },
+        "aice.motor.kzmu3": {
+          "button_properties": [
+            "motor_control"
+          ],
+          "switch_properties": [
+            "on"
+          ]
+        }
+      }
+    },
+    "moxibustion": {
+      "device_type": "moxibustion",
+      "shard": "14_misc_other",
+      "model_count": 10,
+      "top_vendors": [
+        "maijia",
+        "zdeer"
+      ],
+      "sample_models": [
+        "maijia.ajh.mj9001",
+        "zdeer.ajh.4th12",
+        "zdeer.ajh.a8",
+        "zdeer.ajh.a9",
+        "zdeer.ajh.ajb",
+        "zdeer.ajh.zda10",
+        "zdeer.ajh.zda9",
+        "zdeer.ajh.zdl9",
+        "zdeer.ajh.zdx8",
+        "zdeer.ajh.zjy"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:moxibustion:0000A08B:maijia-mj9001:1",
+        "urn:miot-spec-v2:device:moxibustion:0000A08B:zdeer-4th12:1",
+        "urn:miot-spec-v2:device:moxibustion:0000A08B:zdeer-a8:1"
+      ],
+      "sample_customizes": {}
+    },
+    "multifunction-cooking-pot": {
+      "device_type": "multifunction-cooking-pot",
+      "shard": "14_misc_other",
+      "model_count": 9,
+      "top_vendors": [
+        "bshcn",
+        "chunmi",
+        "deerma",
+        "silen",
+        "viomi"
+      ],
+      "sample_models": [
+        "bshcn.mfcp.555cbc",
+        "bshcn.mfcp.555cwc",
+        "chunmi.mfcp.c3",
+        "chunmi.mfcp.c3os",
+        "deerma.mfcp.v1",
+        "deerma.mfcp.v2",
+        "deerma.mfcp.v3",
+        "silen.mfcp.sck307",
+        "viomi.mfcp.m1"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:multifunction-cooking-pot:0000A0A9:bshcn-555cbc:1",
+        "urn:miot-spec-v2:device:multifunction-cooking-pot:0000A0A9:bshcn-555cwc:1",
+        "urn:miot-spec-v2:device:multifunction-cooking-pot:0000A0A9:chunmi-c3:1"
+      ],
+      "sample_customizes": {}
+    },
+    "nas": {
+      "device_type": "nas",
+      "shard": "14_misc_other",
+      "model_count": 1,
+      "top_vendors": [
+        "xiaomi"
+      ],
+      "sample_models": [
+        "xiaomi.station.rp05"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:nas:0000A0E6:xiaomi-rp05:1"
+      ],
+      "sample_customizes": {}
+    },
+    "oral-irrigator": {
+      "device_type": "oral-irrigator",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "hlznkj",
+        "xiaomi"
+      ],
+      "sample_models": [
+        "hlznkj.dental.cs60a",
+        "xiaomi.dental.f600"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:oral-irrigator:0000A0C7:hlznkj-cs60a:1",
+        "urn:miot-spec-v2:device:oral-irrigator:0000A0C7:xiaomi-f600:1"
+      ],
+      "sample_customizes": {}
+    },
+    "other": {
+      "device_type": "other",
+      "shard": "14_misc_other",
+      "model_count": 2,
+      "top_vendors": [
+        "doco",
+        "guoshi"
+      ],
+      "sample_models": [
+        "doco.fcb.docov001",
+        "guoshi.other.sem01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:other:0000A098:doco-docov001:1",
+        "urn:miot-spec-v2:device:other:0000A098:guoshi-sem01:1"
+      ],
+      "sample_customizes": {}
+    },
+    "pet-toy": {
+      "device_type": "pet-toy",
+      "shard": "14_misc_other",
+      "model_count": 12,
+      "top_vendors": [
+        "miot",
+        "mpmiot"
+      ],
+      "sample_models": [
+        "miot.pettoy.1",
+        "miot.pettoy.2",
+        "miot.pettoy.613",
+        "miot.pettoy.888",
+        "miot.pettoy.a2",
+        "miot.pettoy.a6",
+        "miot.pettoy.bbb",
+        "miot.pettoy.ds1",
+        "miot.pettoy.ff",
+        "miot.pettoy.pet01"
+      ],
+      "sample_urns": [
+        "urn:miot-spec-v2:device:pet-toy:0000A0B5:miot-1:1",
+        "urn:miot-spec-v2:device:pet-toy:0000A0B5:miot-2:1",
+        "urn:miot-spec-v2:device:pet-toy:0000A0B5:miot-613:1"
+      ],
+      "sample_customizes": {}
+    }
+  }
+}

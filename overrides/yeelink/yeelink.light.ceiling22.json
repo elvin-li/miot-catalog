@@ -1,0 +1,29 @@
+{
+  "model": "yeelink.light.ceiling22",
+  "zh": "Yeelight 纤玉吸顶灯",
+  "en": "Yeelight Ceiling Light 22",
+  "homekit": {
+    "primary_service": "Lightbulb",
+    "bridge_budget_tier": "primary",
+    "demoted_aux_props": ["physical-controls-locked", "indicator-light", "night-light-switch"],
+    "mired_clamp": [153, 370],
+    "step_rules": { "color_temp_kelvin_min": 2700, "color_temp_kelvin_max": 6500 },
+    "siri_short_alias_zh": "吸顶灯",
+    "siri_short_alias_en": "Ceiling Light"
+  },
+  "gemini_home": {
+    "device_type": "action.devices.types.LIGHT",
+    "traits": ["action.devices.traits.OnOff", "action.devices.traits.Brightness", "action.devices.traits.ColorSetting"],
+    "challenge_hint": "none"
+  },
+  "ha_matter": {
+    "ha_platform": "light",
+    "matter_device_type_hex": "0x010C"
+  },
+  "xiaoai_voice": {
+    "aliases_zh": ["客厅吸顶灯", "主灯"],
+    "aliases_en": ["ceiling light"],
+    "confirm_required_actions": []
+  },
+  "notes": "Example community override: clamps color temperature to 2700K-6500K (153-370 mireds) and demotes aux switches."
+}

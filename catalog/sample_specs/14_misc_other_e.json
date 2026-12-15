@@ -1,0 +1,4795 @@
+{
+  "stationary-bicycle": {
+    "type": "urn:miot-spec-v2:device:stationary-bicycle:0000A0AE:jb2004-jb909:1",
+    "description": "Stationary Bicycle",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "function",
+        "desc": "function",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "parameter",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "parameter"
+          },
+          {
+            "iid": 2,
+            "name": "parameter",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "parameter",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "switch",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              3,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "resistance",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              31,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "parameter",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "low-battery-reminder",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "training",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "data",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "offline-data",
+            "in": [],
+            "out": [],
+            "desc": "offline-data"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "report-completed",
+            "desc": "report-completed"
+          }
+        ]
+      }
+    ]
+  },
+  "story-machine": {
+    "type": "urn:miot-spec-v2:device:story-machine:0000A05B:jigid-ipen1:1",
+    "description": "Water Purifier",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "suitcase": {
+    "type": "urn:miot-spec-v2:device:suitcase:0000A072:runmi-v1:1",
+    "description": "Suitcase",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "table": {
+    "type": "urn:miot-spec-v2:device:table:0000A068:agkey-k2:1",
+    "description": "Table",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "table",
+        "desc": "Table",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "motor-control",
+            "format": "uint8",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pause",
+                "comment": "暂停"
+              },
+              {
+                "value": 1,
+                "description": "Up",
+                "comment": "上升"
+              },
+              {
+                "value": 2,
+                "description": "Down",
+                "comment": "下降"
+              }
+            ],
+            "desc": "Motor Control"
+          },
+          {
+            "iid": 2,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pause",
+                "comment": "暂停"
+              },
+              {
+                "value": 1,
+                "description": "Up",
+                "comment": "上升"
+              },
+              {
+                "value": 2,
+                "description": "Down",
+                "comment": "下降"
+              }
+            ],
+            "desc": "Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "extend",
+        "desc": "extend",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "initial-height",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              71,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "default-height",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              71,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "ascent-speed",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              2,
+              4,
+              1
+            ],
+            "value_list": null,
+            "desc": "ascent-speed"
+          },
+          {
+            "iid": 4,
+            "name": "ascent-distance",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              10,
+              15,
+              1
+            ],
+            "value_list": null,
+            "desc": "ascent-distance"
+          },
+          {
+            "iid": 5,
+            "name": "first-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              20,
+              60,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "second-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              3,
+              7,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "e-sports",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "smart-mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "relax-mode",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "real-time-height",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              71,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "ambient-light",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "关闭"
+              },
+              {
+                "value": 1,
+                "description": "Flowing Light ",
+                "comment": "流水灯"
+              },
+              {
+                "value": 2,
+                "description": "Gradient Light ",
+                "comment": "渐变灯"
+              },
+              {
+                "value": 3,
+                "description": "Steady Light",
+                "comment": "常亮灯"
+              },
+              {
+                "value": 4,
+                "description": "Breathing Light ",
+                "comment": "呼吸灯"
+              }
+            ],
+            "desc": "ambient-light"
+          },
+          {
+            "iid": 12,
+            "name": "color",
+            "format": "uint32",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "rgb",
+            "value_range": [
+              0,
+              16777215,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "occupancy-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Vacant",
+                "comment": "无人"
+              },
+              {
+                "value": 1,
+                "description": "Occupied ",
+                "comment": "有人"
+              }
+            ],
+            "desc": "occupancy-status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "time",
+        "desc": "time",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "use-time",
+            "format": "uint32",
+            "access": [
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "teabar": {
+    "type": "urn:miot-spec-v2:device:teabar:0000A0EB:xiaomi-mtb01:1",
+    "description": "Tea Bar",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "teabar",
+        "desc": "Tea Bar",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "auto-keep-warm",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Auto Keep Warm"
+          },
+          {
+            "iid": 4,
+            "name": "clean-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Cleaning",
+                "comment": "高温冲洗中"
+              },
+              {
+                "value": 1,
+                "description": "Clean Completed",
+                "comment": "高温冲洗完成"
+              },
+              {
+                "value": 2,
+                "description": "Clean Pause",
+                "comment": "高温冲洗暂停"
+              },
+              {
+                "value": 3,
+                "description": "Idle",
+                "comment": "待机中"
+              }
+            ],
+            "desc": "Clean Status"
+          },
+          {
+            "iid": 5,
+            "name": "cook-mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Keep Warm",
+                "comment": "保温"
+              },
+              {
+                "value": 1,
+                "description": "Boiled",
+                "comment": "开水"
+              },
+              {
+                "value": 2,
+                "description": "Strong Tea",
+                "comment": "浓茶"
+              },
+              {
+                "value": 3,
+                "description": "Light Tea",
+                "comment": "淡茶"
+              },
+              {
+                "value": 4,
+                "description": "Flower Tea",
+                "comment": "花茶"
+              },
+              {
+                "value": 5,
+                "description": "Black Tea",
+                "comment": "红茶"
+              },
+              {
+                "value": 6,
+                "description": "Green Tea",
+                "comment": "绿茶"
+              },
+              {
+                "value": 7,
+                "description": "Dark Tea",
+                "comment": "黑茶"
+              },
+              {
+                "value": 8,
+                "description": "Dried Tangerine Peel",
+                "comment": "陈皮"
+              },
+              {
+                "value": 9,
+                "description": "Mix Milk",
+                "comment": "冲奶"
+              }
+            ],
+            "desc": "Cook Mode"
+          },
+          {
+            "iid": 7,
+            "name": "cook-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              60,
+              1
+            ],
+            "value_list": null,
+            "desc": "Cook Time"
+          },
+          {
+            "iid": 8,
+            "name": "dechlorination",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Dechlorination"
+          },
+          {
+            "iid": 9,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              },
+              {
+                "value": 1,
+                "description": "NTC Fault Upon Water Entry",
+                "comment": "入水NTC故障"
+              },
+              {
+                "value": 2,
+                "description": "Water Outlet NTC Fault",
+                "comment": "出水NTC故障"
+              },
+              {
+                "value": 3,
+                "description": "Communication Fault Of Power Board",
+                "comment": "电源板通信故障"
+              },
+              {
+                "value": 4,
+                "description": "WiFi Module Communication Failure",
+                "comment": "WiFi模组通信故障"
+              },
+              {
+                "value": 5,
+                "description": "NTC Fault Of Health Pot",
+                "comment": "养生壶NTC故障"
+              },
+              {
+                "value": 6,
+                "description": "Water Shortage",
+                "comment": "缺水"
+              },
+              {
+                "value": 7,
+                "description": "Lift And Separate The Kettle",
+                "comment": "提壶分离"
+              },
+              {
+                "value": 8,
+                "description": "Water Shortage",
+                "comment": "缺水（高温冲洗）"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 10,
+            "name": "keep-warm-temperature",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              45,
+              90,
+              1
+            ],
+            "value_list": null,
+            "desc": "Keep Warm Temperature"
+          },
+          {
+            "iid": 11,
+            "name": "keep-warm-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "hours",
+            "value_range": [
+              1,
+              24,
+              1
+            ],
+            "value_list": null,
+            "desc": "Keep Warm Time"
+          },
+          {
+            "iid": 12,
+            "name": "left-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1440,
+              1
+            ],
+            "value_list": null,
+            "desc": "Left Time"
+          },
+          {
+            "iid": 15,
+            "name": "pot-lift-memory",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Pot Lift Memory"
+          },
+          {
+            "iid": 16,
+            "name": "recipe-id",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Recipe Id"
+          },
+          {
+            "iid": 17,
+            "name": "reservation-left-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              2880,
+              1
+            ],
+            "value_list": null,
+            "desc": "Reservation Left Time"
+          },
+          {
+            "iid": 18,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Delay",
+                "comment": "预约中"
+              },
+              {
+                "value": 1,
+                "description": "Paused",
+                "comment": "暂停中"
+              },
+              {
+                "value": 2,
+                "description": "Keep Warm",
+                "comment": "保温中"
+              },
+              {
+                "value": 3,
+                "description": "Water Coming Out",
+                "comment": "出水中"
+              },
+              {
+                "value": 4,
+                "description": "Heating",
+                "comment": "加热中"
+              },
+              {
+                "value": 5,
+                "description": "Brewing Tea",
+                "comment": "煮茶中"
+              },
+              {
+                "value": 6,
+                "description": "Dechlorination",
+                "comment": "除氯中"
+              },
+              {
+                "value": 7,
+                "description": "Cooling Down",
+                "comment": "降温中"
+              },
+              {
+                "value": 8,
+                "description": "Completed",
+                "comment": "已完成"
+              },
+              {
+                "value": 9,
+                "description": "Idle",
+                "comment": "待机"
+              },
+              {
+                "value": 10,
+                "description": "In Fault",
+                "comment": "故障"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 20,
+            "name": "temperature",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Temperature"
+          },
+          {
+            "iid": 2,
+            "name": "boiling-point",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              81,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Boiling Point"
+          },
+          {
+            "iid": 23,
+            "name": "recipe-name",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Recipe Name"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-cook",
+            "in": [
+              16,
+              8,
+              1,
+              7,
+              10,
+              11,
+              17,
+              23
+            ],
+            "out": [],
+            "desc": "Start Cook"
+          },
+          {
+            "iid": 2,
+            "name": "cancel-cooking",
+            "in": [],
+            "out": [],
+            "desc": "Cancel Cooking"
+          },
+          {
+            "iid": 3,
+            "name": "start-out-water",
+            "in": [],
+            "out": [],
+            "desc": "Start Out Water"
+          },
+          {
+            "iid": 4,
+            "name": "stop-out-water",
+            "in": [],
+            "out": [],
+            "desc": "Stop Out Water "
+          },
+          {
+            "iid": 5,
+            "name": "clean-device",
+            "in": [],
+            "out": [],
+            "desc": "Clean Device"
+          },
+          {
+            "iid": 6,
+            "name": "stop-cleaning",
+            "in": [],
+            "out": [],
+            "desc": "Stop Cleaning"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "cooking-finished",
+            "desc": "Cooking Finished"
+          },
+          {
+            "iid": 2,
+            "name": "low-water-level",
+            "desc": "Low Water Level"
+          }
+        ]
+      },
+      {
+        "iid": 5,
+        "name": "sterilizer",
+        "desc": "Sterilizer",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              },
+              {
+                "value": 1,
+                "description": "E3",
+                "comment": "烘干NTC故障"
+              },
+              {
+                "value": 2,
+                "description": "E6",
+                "comment": "消毒控制板故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 2,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "全自动"
+              },
+              {
+                "value": 1,
+                "description": "Dry",
+                "comment": "烘干"
+              },
+              {
+                "value": 2,
+                "description": "Disinfect",
+                "comment": "消毒"
+              },
+              {
+                "value": 3,
+                "description": "Keep",
+                "comment": "智能托管"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 4,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Idle",
+                "comment": "待机中"
+              },
+              {
+                "value": 1,
+                "description": "Delay",
+                "comment": "预约中"
+              },
+              {
+                "value": 2,
+                "description": "Paused",
+                "comment": "暂停中"
+              },
+              {
+                "value": 3,
+                "description": "Busy",
+                "comment": "工作中"
+              },
+              {
+                "value": 4,
+                "description": "Completed",
+                "comment": "工作已完成"
+              },
+              {
+                "value": 5,
+                "description": "In Fault",
+                "comment": "故障"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 5,
+            "name": "target-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              4320,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Time"
+          },
+          {
+            "iid": 7,
+            "name": "left-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              4320,
+              1
+            ],
+            "value_list": null,
+            "desc": "Left Time"
+          },
+          {
+            "iid": 8,
+            "name": "reservation-complete-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1440,
+              1
+            ],
+            "value_list": null,
+            "desc": "Reservation Complete Time"
+          },
+          {
+            "iid": 9,
+            "name": "reservation-left-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1440,
+              1
+            ],
+            "value_list": null,
+            "desc": "Reservation Left Time"
+          },
+          {
+            "iid": 10,
+            "name": "target-temperature",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Standard",
+                "comment": "标准"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低温"
+              }
+            ],
+            "desc": "Target Temperature"
+          },
+          {
+            "iid": 11,
+            "name": "door-state",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Door State"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-work",
+            "in": [
+              5,
+              10,
+              2
+            ],
+            "out": [],
+            "desc": "Start Work"
+          },
+          {
+            "iid": 2,
+            "name": "stop-working",
+            "in": [],
+            "out": [],
+            "desc": "Stop Working"
+          },
+          {
+            "iid": 3,
+            "name": "reserve",
+            "in": [
+              8,
+              2,
+              5,
+              10
+            ],
+            "out": [],
+            "desc": "Reserve"
+          },
+          {
+            "iid": 4,
+            "name": "stop-reserve",
+            "in": [],
+            "out": [],
+            "desc": "Stop Reserve"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "working-finished",
+            "desc": "Working Finished"
+          }
+        ]
+      },
+      {
+        "iid": 7,
+        "name": "physical-controls-locked",
+        "desc": "Physical Control Locked",
+        "properties": [
+          {
+            "iid": 3,
+            "name": "physical-controls-locked",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Physical Control Locked"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "screen",
+        "desc": "Screen",
+        "properties": [
+          {
+            "iid": 6,
+            "name": "auto-screen-off-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "3 Minute",
+                "comment": "3分钟"
+              },
+              {
+                "value": 1,
+                "description": "10 Minutes",
+                "comment": "10分钟"
+              },
+              {
+                "value": 2,
+                "description": "30 Minutes",
+                "comment": "30分钟"
+              },
+              {
+                "value": 3,
+                "description": "00 Minutes",
+                "comment": "屏幕常亮"
+              }
+            ],
+            "desc": "Auto Screen Off Time"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "self-check",
+        "desc": "Self Check",
+        "properties": [
+          {
+            "iid": 2,
+            "name": "self-check-results",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Self Check Results"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "start-check",
+            "in": [],
+            "out": [],
+            "desc": "Start Check"
+          },
+          {
+            "iid": 2,
+            "name": "stop-check",
+            "in": [],
+            "out": [],
+            "desc": "Stop Check"
+          },
+          {
+            "iid": 3,
+            "name": "sync-manual-check",
+            "in": [],
+            "out": [],
+            "desc": "Sync Manual Check"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 11,
+        "name": "recommended-standard",
+        "desc": "Recommended Standard",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "remote-controllable",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Remote Controllable"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 12,
+        "name": "alarm",
+        "desc": "Alarm",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "alarm",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Alarm"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "customize",
+        "desc": "customize",
+        "properties": [
+          {
+            "iid": 8,
+            "name": "mode-sync",
+            "format": "string",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "mode-sequential-id",
+            "format": "string",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 10,
+            "name": "dechlorination-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              3,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "self-test-switch",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "water-dispensing",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 13,
+            "name": "heat-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Continuous",
+                "comment": "Continuous"
+              },
+              {
+                "value": 2,
+                "description": "Intermittent",
+                "comment": "Intermittent"
+              }
+            ],
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "left-open-for-long",
+            "desc": "left-open-for-long"
+          }
+        ]
+      }
+    ]
+  },
+  "timer": {
+    "type": "urn:miot-spec-v2:device:timer:0000A0BD:hoto-kt:1",
+    "description": "Timer",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "timer",
+        "desc": "Timer",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1024,
+            "name": "positive-time-end",
+            "desc": "Positive Time End"
+          },
+          {
+            "iid": 1025,
+            "name": "countdown-time-end",
+            "desc": "Countdown Time End"
+          }
+        ]
+      },
+      {
+        "iid": 3,
+        "name": "timer",
+        "desc": "Timer",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1024,
+            "name": "positive-time-end",
+            "desc": "Positive Time End"
+          },
+          {
+            "iid": 1025,
+            "name": "countdown-time-end",
+            "desc": "Countdown Time End"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1001,
+            "name": "low-battery",
+            "desc": "Low Battery"
+          }
+        ]
+      },
+      {
+        "iid": 5,
+        "name": "customized-service-for-ble",
+        "desc": "Customized Service For Ble",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "customized-argument-1",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "DANJI",
+                "comment": "单击"
+              },
+              {
+                "value": 2,
+                "description": "SHUANGJII",
+                "comment": "双击"
+              },
+              {
+                "value": 3,
+                "description": "XUANZHUANG1",
+                "comment": "顺时针旋转"
+              },
+              {
+                "value": 4,
+                "description": "CAHNGAN",
+                "comment": "长按"
+              },
+              {
+                "value": 5,
+                "description": "XUANZHUAN2",
+                "comment": "逆时针旋转"
+              }
+            ],
+            "desc": "Customized Argument-1"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1022,
+            "name": "customized-event-1",
+            "desc": "Customized Event-1"
+          }
+        ]
+      },
+      {
+        "iid": 6,
+        "name": "custom",
+        "desc": "custom",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "volume-control",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              2,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "toilet": {
+    "type": "urn:miot-spec-v2:device:toilet:0000A02E:445-cnlzmt:1",
+    "description": "Toilet",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "toilet",
+        "desc": "Toilet",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "fault",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Faults",
+                "comment": "无故障"
+              }
+            ],
+            "desc": "Device Fault"
+          },
+          {
+            "iid": 2,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 3,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Idle"
+              },
+              {
+                "value": 2,
+                "description": "Busy"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 4,
+            "name": "mode",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "无模式"
+              },
+              {
+                "value": 1,
+                "description": "Tunxi",
+                "comment": "臀洗"
+              },
+              {
+                "value": 2,
+                "description": "Fuxi",
+                "comment": "妇洗"
+              },
+              {
+                "value": 3,
+                "description": "Honggan",
+                "comment": "烘干"
+              },
+              {
+                "value": 4,
+                "description": "Ertong",
+                "comment": "儿童"
+              },
+              {
+                "value": 5,
+                "description": "User1",
+                "comment": "个性化1"
+              },
+              {
+                "value": 6,
+                "description": "User2",
+                "comment": "个性化2"
+              }
+            ],
+            "desc": "Mode"
+          },
+          {
+            "iid": 5,
+            "name": "seating-state",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Seating State"
+          },
+          {
+            "iid": 6,
+            "name": "target-temperature",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Temperature"
+          },
+          {
+            "iid": 7,
+            "name": "washing-strength",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              3,
+              1
+            ],
+            "value_list": null,
+            "desc": "Washing Strength"
+          },
+          {
+            "iid": 8,
+            "name": "nozzle-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "Nozzle Position"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "stop-working",
+            "in": [],
+            "out": [],
+            "desc": "Stop Working"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "coustomer",
+        "desc": "coustomer",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "spa",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "spa"
+          },
+          {
+            "iid": 2,
+            "name": "reciprocating",
+            "format": "bool",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "reciprocating"
+          },
+          {
+            "iid": 3,
+            "name": "eco",
+            "format": "bool",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "eco"
+          },
+          {
+            "iid": 4,
+            "name": "nozzle-self-clean",
+            "format": "bool",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "nozzle-self-clean"
+          },
+          {
+            "iid": 6,
+            "name": "night-light",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Auto",
+                "comment": "Auto"
+              },
+              {
+                "value": 1,
+                "description": "On",
+                "comment": "On"
+              },
+              {
+                "value": 2,
+                "description": "Off",
+                "comment": "Off"
+              }
+            ],
+            "desc": "night-light"
+          },
+          {
+            "iid": 7,
+            "name": "seat-temperature",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "seat-temperature"
+          },
+          {
+            "iid": 8,
+            "name": "drying-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "write",
+              "read"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "drying-level"
+          },
+          {
+            "iid": 11,
+            "name": "women-position",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              5,
+              1
+            ],
+            "value_list": null,
+            "desc": "women-position"
+          },
+          {
+            "iid": 14,
+            "name": "toilet-flush",
+            "format": "uint8",
+            "access": [
+              "write",
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Half",
+                "comment": "Half"
+              },
+              {
+                "value": 2,
+                "description": "All",
+                "comment": "All"
+              }
+            ],
+            "desc": "toilet-flush"
+          },
+          {
+            "iid": 15,
+            "name": "cover-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Cover",
+                "comment": "Cover"
+              },
+              {
+                "value": 1,
+                "description": "Circle",
+                "comment": "Circle"
+              }
+            ],
+            "desc": "cover-status"
+          },
+          {
+            "iid": 16,
+            "name": "degerming",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "degerming"
+          },
+          {
+            "iid": 17,
+            "name": "voice",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "voice"
+          },
+          {
+            "iid": 18,
+            "name": "mute",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "mute"
+          },
+          {
+            "iid": 19,
+            "name": "foot-switch",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "foot-switch"
+          },
+          {
+            "iid": 20,
+            "name": "auto-fluh",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "auto-fluh"
+          },
+          {
+            "iid": 21,
+            "name": "auto-open-cover",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "auto-open-cover"
+          },
+          {
+            "iid": 22,
+            "name": "auto-deodorization",
+            "format": "bool",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "auto-deodorization"
+          },
+          {
+            "iid": 23,
+            "name": "customer-report",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "customer-report"
+          },
+          {
+            "iid": 24,
+            "name": "auto-mode",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "auto-mode"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "tracker": {
+    "type": "urn:miot-spec-v2:device:tracker:0000A039:913101-d1:1",
+    "description": "Tracker",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "custom",
+        "desc": "custom",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "left-duckle",
+            "format": "bool",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "right-duckle",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "support-leg",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "seat-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Unknow",
+                "comment": "Unknow"
+              },
+              {
+                "value": 1,
+                "description": "Forward",
+                "comment": "Forward"
+              },
+              {
+                "value": 2,
+                "description": "Backward",
+                "comment": "Backward"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 5,
+            "name": "ride-status",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 6,
+            "name": "safety-belt",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 7,
+            "name": "battery",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 8,
+            "name": "battery-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Discharging",
+                "comment": "Discharging"
+              },
+              {
+                "value": 1,
+                "description": "Charging",
+                "comment": "Charging"
+              },
+              {
+                "value": 2,
+                "description": "Low Battery",
+                "comment": "Low Battery"
+              }
+            ],
+            "desc": ""
+          },
+          {
+            "iid": 9,
+            "name": "alarm",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Normal",
+                "comment": "Normal"
+              },
+              {
+                "value": 1,
+                "description": "Oblivion",
+                "comment": "Oblivion"
+              },
+              {
+                "value": 2,
+                "description": "Kuzaku",
+                "comment": "Kuzaku"
+              }
+            ],
+            "desc": "alarm"
+          },
+          {
+            "iid": 10,
+            "name": "trip-record",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 11,
+            "name": "ride-time",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "minutes",
+            "value_range": [
+              0,
+              1440,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 12,
+            "name": "timesync",
+            "format": "uint32",
+            "access": [
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              1657699185,
+              2604470385,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "tv-box": {
+    "type": "urn:miot-spec-v2:device:tv-box:0000A020:beem-iradc:1",
+    "description": "TV Box",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "ir-box-control",
+        "desc": "IR TV Box Control",
+        "properties": [],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "turn-on",
+            "in": [],
+            "out": [],
+            "desc": "Turn On"
+          },
+          {
+            "iid": 2,
+            "name": "turn-off",
+            "in": [],
+            "out": [],
+            "desc": "Turn Off"
+          },
+          {
+            "iid": 3,
+            "name": "volume-up",
+            "in": [],
+            "out": [],
+            "desc": "Volume Up"
+          },
+          {
+            "iid": 4,
+            "name": "volume-down",
+            "in": [],
+            "out": [],
+            "desc": "Volume Down"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "play-control",
+        "desc": "Play Control",
+        "properties": [],
+        "actions": [
+          {
+            "iid": 2,
+            "name": "play",
+            "in": [],
+            "out": [],
+            "desc": "Play"
+          },
+          {
+            "iid": 3,
+            "name": "pause",
+            "in": [],
+            "out": [],
+            "desc": "Pause"
+          },
+          {
+            "iid": 4,
+            "name": "stop",
+            "in": [],
+            "out": [],
+            "desc": "Stop"
+          },
+          {
+            "iid": 5,
+            "name": "previous",
+            "in": [],
+            "out": [],
+            "desc": "Previous"
+          },
+          {
+            "iid": 6,
+            "name": "next",
+            "in": [],
+            "out": [],
+            "desc": "Next"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "uwb": {
+    "type": "urn:miot-spec-v2:device:uwb:0000A0B3:miot-1:1",
+    "description": "UWB",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "watch": {
+    "type": "urn:miot-spec-v2:device:watch:0000A07C:mijia-n62:1",
+    "description": "Watch",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "sleep",
+        "desc": "Sleep",
+        "properties": [
+          {
+            "iid": 1016,
+            "name": "sleep-state",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Fall Asleep",
+                "comment": "睡着"
+              },
+              {
+                "value": 1,
+                "description": "Awake",
+                "comment": "醒来"
+              }
+            ],
+            "desc": "Sleep State"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "motion-data",
+        "desc": "Motion Data",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "sport-type",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Outdoor Running",
+                "comment": "户外跑步"
+              },
+              {
+                "value": 2,
+                "description": "Walking",
+                "comment": "健走"
+              },
+              {
+                "value": 3,
+                "description": "Indoor Running",
+                "comment": "室内跑步"
+              },
+              {
+                "value": 4,
+                "description": "Mountaineering",
+                "comment": "登山"
+              },
+              {
+                "value": 6,
+                "description": "Outdoor Cycling",
+                "comment": "户外骑行"
+              },
+              {
+                "value": 7,
+                "description": "Indoor Cycling",
+                "comment": "室内单车"
+              },
+              {
+                "value": 8,
+                "description": "Free Training",
+                "comment": "自由训练"
+              },
+              {
+                "value": 9,
+                "description": "Pool Swimming",
+                "comment": "泳池游泳"
+              },
+              {
+                "value": 10,
+                "description": "Open Water Swimming",
+                "comment": "开放水域游泳"
+              },
+              {
+                "value": 11,
+                "description": "Elliptical Machine",
+                "comment": "椭圆机"
+              },
+              {
+                "value": 12,
+                "description": "Yoga",
+                "comment": "瑜伽"
+              },
+              {
+                "value": 13,
+                "description": "Rowing Machine",
+                "comment": "划船机"
+              },
+              {
+                "value": 14,
+                "description": "Jump Rope",
+                "comment": "跳绳"
+              },
+              {
+                "value": 15,
+                "description": "On Foot",
+                "comment": "徒步"
+              },
+              {
+                "value": 300,
+                "description": "Stair Climbing Machine",
+                "comment": "爬楼机"
+              },
+              {
+                "value": 301,
+                "description": "Climb Stairs",
+                "comment": "爬楼梯"
+              },
+              {
+                "value": 302,
+                "description": "Stepper",
+                "comment": "踏步机"
+              },
+              {
+                "value": 311,
+                "description": "Physical Training",
+                "comment": "体能训练"
+              },
+              {
+                "value": 313,
+                "description": "Dumbbell Training",
+                "comment": "哑铃训练"
+              },
+              {
+                "value": 314,
+                "description": "Barbell Training",
+                "comment": "杠铃训练"
+              },
+              {
+                "value": 324,
+                "description": "Spinning Bike",
+                "comment": "动感单车"
+              }
+            ],
+            "desc": "Sport Type"
+          },
+          {
+            "iid": 2,
+            "name": "sport-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Sport Start",
+                "comment": "开始运动"
+              },
+              {
+                "value": 1,
+                "description": "Sport End",
+                "comment": "结束运动"
+              },
+              {
+                "value": 2,
+                "description": "Sport Pause",
+                "comment": "运动暂停"
+              },
+              {
+                "value": 3,
+                "description": "Sport Continue",
+                "comment": "运动继续"
+              }
+            ],
+            "desc": "Sport State"
+          },
+          {
+            "iid": 3,
+            "name": "vitality-goal-state",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "All Goals Hit",
+                "comment": "活力指标达成"
+              },
+              {
+                "value": 1,
+                "description": "Step Goal Hit",
+                "comment": "步数目标达成"
+              },
+              {
+                "value": 2,
+                "description": "Calorie Goal Hit",
+                "comment": "卡路里目标达成"
+              },
+              {
+                "value": 3,
+                "description": "Moving Goal Hit",
+                "comment": "中高强度活动目标达成"
+              },
+              {
+                "value": 4,
+                "description": "Standing Goal Hit",
+                "comment": "站立活动目标达成"
+              }
+            ],
+            "desc": "Vitality Goal State"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1091,
+            "name": "sport-state-change",
+            "desc": "Sport State Change"
+          },
+          {
+            "iid": 1094,
+            "name": "vitality-goal-achieve",
+            "desc": "Vitality Goa Aachieve"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "vital-signs",
+        "desc": "Vital Signs",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "abnormal-vital-signs-type",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Fall Down",
+                "comment": "监测到摔倒"
+              },
+              {
+                "value": 1,
+                "description": "High Heart Rate",
+                "comment": "监测到心率过高"
+              },
+              {
+                "value": 2,
+                "description": "Low Heart Rate",
+                "comment": "监测到心率过低"
+              },
+              {
+                "value": 3,
+                "description": "Low Blood Oxygen",
+                "comment": "监测到血氧过低"
+              },
+              {
+                "value": 4,
+                "description": "High Pressure",
+                "comment": "压力过高"
+              },
+              {
+                "value": 5,
+                "description": "Abnormal Heart Beats",
+                "comment": "异常心博"
+              }
+            ],
+            "desc": "Abnormal Vital Signs Type"
+          },
+          {
+            "iid": 3,
+            "name": "heartrate-measure-step",
+            "format": "uint16",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              3600,
+              1
+            ],
+            "value_list": null,
+            "desc": "Heartrate Measure Step"
+          },
+          {
+            "iid": 4,
+            "name": "heartrate-measure-time",
+            "format": "uint16",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              43200,
+              1
+            ],
+            "value_list": null,
+            "desc": "Heartrate Measure Time"
+          },
+          {
+            "iid": 5,
+            "name": "realtime-heartrate",
+            "format": "uint8",
+            "access": [],
+            "unit": "bpm",
+            "value_range": [
+              30,
+              240,
+              1
+            ],
+            "value_list": null,
+            "desc": "Realtime Heartrate"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "measure-heatrate",
+            "in": [
+              3,
+              4
+            ],
+            "out": [],
+            "desc": "Measure Heatrate"
+          },
+          {
+            "iid": 2,
+            "name": "end-measure-heatrate",
+            "in": [],
+            "out": [],
+            "desc": "End Measure Heatrate"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1092,
+            "name": "abnormal-vital-signs",
+            "desc": "Abnormal Vital Signs"
+          }
+        ]
+      },
+      {
+        "iid": 5,
+        "name": "gesture",
+        "desc": "Gesture",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "hand-gesture-name",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Shake Wrist",
+                "comment": "快速晃动手腕"
+              },
+              {
+                "value": 1,
+                "description": "Wrists Outward And Inward",
+                "comment": "向外向内翻腕"
+              }
+            ],
+            "desc": "Hand Gesture Name"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1086,
+            "name": "detected-hand-gesture-event",
+            "desc": "Detected Hand Gesture Event"
+          }
+        ]
+      },
+      {
+        "iid": 6,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1034,
+            "name": "charging-state",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Charging",
+                "comment": "正在充电"
+              },
+              {
+                "value": 1,
+                "description": "Not Charging",
+                "comment": "充电中断"
+              },
+              {
+                "value": 2,
+                "description": "Full",
+                "comment": "充电完成"
+              }
+            ],
+            "desc": "Charging State"
+          },
+          {
+            "iid": 1,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 7,
+        "name": "device-status",
+        "desc": "Device Status",
+        "properties": [
+          {
+            "iid": 1097,
+            "name": "device-wearing-status",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Wearing",
+                "comment": "佩戴"
+              },
+              {
+                "value": 1,
+                "description": "Not Wear",
+                "comment": "未佩戴"
+              }
+            ],
+            "desc": "Device Wearing Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 8,
+        "name": "vibration",
+        "desc": "Vibration",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "vibration-text",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Vibration Text"
+          },
+          {
+            "iid": 2,
+            "name": "vibration-type",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Call In",
+                "comment": " 来电提醒"
+              },
+              {
+                "value": 1,
+                "description": "Achieve",
+                "comment": "达标激励"
+              },
+              {
+                "value": 2,
+                "description": "Fatigue Driving",
+                "comment": "疲劳驾驶"
+              },
+              {
+                "value": 3,
+                "description": "Navigation Key Event",
+                "comment": "导航重点事件"
+              }
+            ],
+            "desc": "Vibration Type"
+          },
+          {
+            "iid": 3,
+            "name": "vibration-icon",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Car Navigation",
+                "comment": "汽车导航"
+              },
+              {
+                "value": 1,
+                "description": "Fatigue Driving",
+                "comment": "疲劳驾驶"
+              },
+              {
+                "value": 2,
+                "description": "Mijia",
+                "comment": "米家"
+              },
+              {
+                "value": 3,
+                "description": "Notification Universal Icon",
+                "comment": "通用通知图标"
+              },
+              {
+                "value": 4,
+                "description": "Turn Left",
+                "comment": "左转"
+              },
+              {
+                "value": 5,
+                "description": "Turn Right",
+                "comment": "右转"
+              },
+              {
+                "value": 6,
+                "description": "Forward Left",
+                "comment": "向左前方"
+              },
+              {
+                "value": 7,
+                "description": "Forward Right",
+                "comment": "向右前方"
+              },
+              {
+                "value": 8,
+                "description": "Rear Left",
+                "comment": "左后"
+              },
+              {
+                "value": 9,
+                "description": "Rear Right",
+                "comment": "右后"
+              },
+              {
+                "value": 10,
+                "description": "Left And U-turn",
+                "comment": "左转掉头"
+              },
+              {
+                "value": 11,
+                "description": "Straight",
+                "comment": "保持直行"
+              },
+              {
+                "value": 12,
+                "description": "Waypoint",
+                "comment": "到达途径点"
+              },
+              {
+                "value": 13,
+                "description": "Enter Roundabout-Right",
+                "comment": "进入环岛-右-无编号"
+              },
+              {
+                "value": 14,
+                "description": "Exit Roundabout-Right",
+                "comment": "驶出环岛-右-无编号"
+              },
+              {
+                "value": 15,
+                "description": "Service Area",
+                "comment": "服务区"
+              },
+              {
+                "value": 16,
+                "description": "Toll",
+                "comment": "收费站"
+              },
+              {
+                "value": 17,
+                "description": "Destination",
+                "comment": "目的地"
+              },
+              {
+                "value": 18,
+                "description": "Tunnel",
+                "comment": "隧道"
+              },
+              {
+                "value": 19,
+                "description": "Enter Roundabout-Left",
+                "comment": "进入环岛-左-无编号"
+              },
+              {
+                "value": 20,
+                "description": "Exit Roundabout-Left",
+                "comment": "驶出环岛-左-无编号"
+              },
+              {
+                "value": 21,
+                "description": "Right And U-turn",
+                "comment": "右转掉头"
+              },
+              {
+                "value": 22,
+                "description": "Turn Left Around Roundabout",
+                "comment": "标准小环岛-绕环岛左转"
+              },
+              {
+                "value": 23,
+                "description": "Turn Right Around  Roundabout",
+                "comment": "标准小环岛-绕环岛右转"
+              },
+              {
+                "value": 24,
+                "description": "Go Straight Around  Roundabout",
+                "comment": "标准小环岛-绕环岛直行"
+              },
+              {
+                "value": 25,
+                "description": "U-turn Around Roundabout",
+                "comment": "标准小环岛-绕环岛调头"
+              },
+              {
+                "value": 26,
+                "description": "Charging Station",
+                "comment": "充电站途径点"
+              },
+              {
+                "value": 27,
+                "description": "Keep Left",
+                "comment": "靠左"
+              },
+              {
+                "value": 28,
+                "description": "Keep Right",
+                "comment": "靠右"
+              },
+              {
+                "value": 29,
+                "description": "Roundabout First Exit",
+                "comment": "在环岛第 1 出口驶出"
+              },
+              {
+                "value": 30,
+                "description": "Roundabout Second Exit",
+                "comment": "在环岛第 2 出口驶出"
+              },
+              {
+                "value": 31,
+                "description": "Roundabout Third Exit",
+                "comment": "在环岛第出 3 口驶出"
+              },
+              {
+                "value": 32,
+                "description": "Roundabout Fourth Exit",
+                "comment": "在环岛第出 4 口驶出"
+              },
+              {
+                "value": 33,
+                "description": "Roundabout Fifth Exit",
+                "comment": "在环岛第出 5 口驶出"
+              },
+              {
+                "value": 34,
+                "description": "Roundabout Sixth Exit",
+                "comment": "在环岛第出 6 口驶出"
+              },
+              {
+                "value": 35,
+                "description": "Roundabout Seventh Exit",
+                "comment": "在环岛第出 7 口驶出"
+              },
+              {
+                "value": 36,
+                "description": "Roundabout Eighth Exit",
+                "comment": "在环岛第出 8 口驶出"
+              },
+              {
+                "value": 37,
+                "description": "Roundabout Ninth Exit",
+                "comment": "在环岛第出 9 口驶出"
+              },
+              {
+                "value": 38,
+                "description": "Roundabout Tenth Exit",
+                "comment": "在环岛第出 10 口驶出"
+              },
+              {
+                "value": 39,
+                "description": "Green Light",
+                "comment": "绿灯"
+              }
+            ],
+            "desc": "Vibration Icon"
+          },
+          {
+            "iid": 4,
+            "name": "vibration-time",
+            "format": "uint8",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              1,
+              60,
+              1
+            ],
+            "value_list": null,
+            "desc": "Vibration Time"
+          },
+          {
+            "iid": 5,
+            "name": "vibration-on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Vibration On"
+          },
+          {
+            "iid": 6,
+            "name": "vibration-perform",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Vibration Perform"
+          },
+          {
+            "iid": 7,
+            "name": "vibration-priority",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "P0",
+                "comment": "P0"
+              },
+              {
+                "value": 1,
+                "description": "P1",
+                "comment": "P1"
+              },
+              {
+                "value": 2,
+                "description": "P2",
+                "comment": "P2"
+              },
+              {
+                "value": 3,
+                "description": "P3",
+                "comment": "P3"
+              },
+              {
+                "value": 4,
+                "description": "P4",
+                "comment": "P4"
+              }
+            ],
+            "desc": "Vibration Priority"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "vibration",
+            "in": [
+              2,
+              1,
+              3,
+              4,
+              6,
+              7
+            ],
+            "out": [],
+            "desc": "Vibration"
+          },
+          {
+            "iid": 2,
+            "name": "end-vibration",
+            "in": [],
+            "out": [],
+            "desc": "End Vibration"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 9,
+        "name": "wear-car-interconnect",
+        "desc": "Wear Car Interconnect",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "navigation-vibration-on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Navigation Vibration On"
+          },
+          {
+            "iid": 2,
+            "name": "drive-heartrate-on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Drive Heartrate On"
+          },
+          {
+            "iid": 3,
+            "name": "fatigue-drive-vibration-on",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Fatigue Drive Vibration On"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "water-faucet": {
+    "type": "urn:miot-spec-v2:device:water-faucet:0000A0D7:090615-f11026:1",
+    "description": "Water Faucet",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "water-faucet",
+        "desc": "Water Faucet",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          },
+          {
+            "iid": 2,
+            "name": "target-temperature",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              24,
+              48,
+              1
+            ],
+            "value_list": null,
+            "desc": "Target Temperature"
+          },
+          {
+            "iid": 3,
+            "name": "temperature",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Temperature"
+          },
+          {
+            "iid": 4,
+            "name": "out-water-flow",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              10,
+              100,
+              10
+            ],
+            "value_list": null,
+            "desc": "Out Water Flow"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "other",
+        "desc": "other",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "delay-off-time",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": "seconds",
+            "value_range": [
+              10,
+              180,
+              1
+            ],
+            "value_list": null,
+            "desc": "delay-off-time"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "water-softener": {
+    "type": "urn:miot-spec-v2:device:water-softener:0000A09D:smith-cxs05ta1:1",
+    "description": "Water Softener",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "water-softener",
+        "desc": "Water Softener",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Softening"
+              },
+              {
+                "value": 2,
+                "description": "Regenerating"
+              },
+              {
+                "value": 3,
+                "description": "Regeneration Error"
+              },
+              {
+                "value": 4,
+                "description": "Leaking"
+              }
+            ],
+            "desc": "Status"
+          },
+          {
+            "iid": 2,
+            "name": "water-hardness",
+            "format": "uint16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              1000,
+              1
+            ],
+            "value_list": null,
+            "desc": "Water Hardness"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "resin-regeneration",
+            "in": [],
+            "out": [],
+            "desc": "Resin Regeneration"
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "watermon": {
+    "type": "urn:miot-spec-v2:device:watermon:0000A0F1:aizbot-wd2:1:0000C847",
+    "description": "Water Monitor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "temperature",
+        "desc": "temperature",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "cur-temperature",
+            "format": "int16",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              -200,
+              1200,
+              1
+            ],
+            "value_list": null,
+            "desc": "cur-temperature"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "tem-confi",
+        "desc": "tem-confi",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "calibration",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": [
+              -100,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "calibration"
+          },
+          {
+            "iid": 2,
+            "name": "enable-fahrenheit",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify",
+              "write"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "enable-fahrenheit"
+          },
+          {
+            "iid": 3,
+            "name": "smart-tem",
+            "format": "int8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              -20,
+              120,
+              1
+            ],
+            "value_list": null,
+            "desc": "smart-tem"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "weather-sensor": {
+    "type": "urn:miot-spec-v2:device:weather-sensor:0000A0A5:evecca-rs004a:1",
+    "description": "Weather Sensor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "weather-sensor",
+        "desc": "Weather Sensor",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "illumination-sensor",
+        "desc": "Illumination Sensor",
+        "properties": [],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 4,
+        "name": "rain-sensor",
+        "desc": "Rain Sensor",
+        "properties": [
+          {
+            "iid": 1065,
+            "name": "rain-status",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "No Rain",
+                "comment": "无雨"
+              },
+              {
+                "value": 1,
+                "description": "Rain",
+                "comment": "有雨"
+              }
+            ],
+            "desc": "Rain Status"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          },
+          {
+            "iid": 1034,
+            "name": "charging-state",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Not Charging",
+                "comment": "未充电"
+              },
+              {
+                "value": 1,
+                "description": "Charging",
+                "comment": "充电中"
+              },
+              {
+                "value": 3,
+                "description": "Solar-charging",
+                "comment": "太阳能补电"
+              }
+            ],
+            "desc": "Charging State"
+          },
+          {
+            "iid": 1035,
+            "name": "battery-protection",
+            "format": "bool",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Battery Protection"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

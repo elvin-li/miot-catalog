@@ -1,0 +1,1978 @@
+{
+  "alertor": {
+    "type": "urn:miot-spec-v2:device:alertor:0000A040:dnake-def:1",
+    "description": "Alertor",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "alertor",
+        "desc": "Alertor",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "on",
+            "format": "bool",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Switch Status"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "alert",
+            "desc": "Alert"
+          }
+        ]
+      }
+    ]
+  },
+  "clock": {
+    "type": "urn:miot-spec-v2:device:clock:0000A026:cgllc-cgc1:1",
+    "description": "Clock",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Serial Number"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "environment",
+        "desc": "Environment",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "temperature",
+            "format": "float",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "celsius",
+            "value_range": [
+              -30,
+              100,
+              0.1
+            ],
+            "value_list": null,
+            "desc": "Temperature"
+          },
+          {
+            "iid": 2,
+            "name": "relative-humidity",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Relative Humidity"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "doorbell": {
+    "type": "urn:miot-spec-v2:device:doorbell:0000A03B:linp-g03:1",
+    "description": "Doorbell",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "doorbell",
+        "desc": "Doorbell",
+        "properties": [
+          {
+            "iid": 2,
+            "name": "volume",
+            "format": "uint8",
+            "access": [
+              "read",
+              "write",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": [
+              0,
+              4,
+              1
+            ],
+            "value_list": null,
+            "desc": "Volume"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1,
+            "name": "doorbell-ring",
+            "desc": "Doorbell Ring"
+          }
+        ]
+      }
+    ]
+  },
+  "lock": {
+    "type": "urn:miot-spec-v2:device:lock:0000A038:bdf668-mf24n:1",
+    "description": "Lock",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "lock",
+        "desc": "Lock",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "operation-position",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Indoor",
+                "comment": "门内"
+              },
+              {
+                "value": 2,
+                "description": "Outdoor",
+                "comment": "门外"
+              },
+              {
+                "value": 3,
+                "description": "Not Tell The Inside Or Outside Of The Door",
+                "comment": "无法区分门内外"
+              }
+            ],
+            "desc": "Operation Position"
+          },
+          {
+            "iid": 2,
+            "name": "operation-method",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Mobile Phone",
+                "comment": "手机"
+              },
+              {
+                "value": 2,
+                "description": "Finger Print",
+                "comment": "指纹"
+              },
+              {
+                "value": 3,
+                "description": "PassWord",
+                "comment": "密码"
+              },
+              {
+                "value": 4,
+                "description": "NFC",
+                "comment": "NFC"
+              },
+              {
+                "value": 5,
+                "description": "Face",
+                "comment": "人脸"
+              },
+              {
+                "value": 6,
+                "description": "Lock Key",
+                "comment": "机械钥匙"
+              },
+              {
+                "value": 7,
+                "description": "One Time Password",
+                "comment": "一次性密码"
+              },
+              {
+                "value": 8,
+                "description": "Periodic Password",
+                "comment": "周期性密码"
+              },
+              {
+                "value": 9,
+                "description": "Coerce",
+                "comment": "胁迫"
+              },
+              {
+                "value": 10,
+                "description": "Two Step Verification",
+                "comment": "双重验证"
+              },
+              {
+                "value": 11,
+                "description": "Manual",
+                "comment": "手动"
+              },
+              {
+                "value": 12,
+                "description": "Auto",
+                "comment": "自动"
+              },
+              {
+                "value": 13,
+                "description": "Palm Vein",
+                "comment": "掌静脉"
+              }
+            ],
+            "desc": "Operation Method"
+          },
+          {
+            "iid": 3,
+            "name": "lock-action",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Lock",
+                "comment": "上锁"
+              },
+              {
+                "value": 2,
+                "description": "Unlock",
+                "comment": "开锁"
+              },
+              {
+                "value": 3,
+                "description": "Enable The Away From Home Mode",
+                "comment": "开启离家模式"
+              }
+            ],
+            "desc": "Lock Action"
+          },
+          {
+            "iid": 4,
+            "name": "abnormal-condition",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Frequent Unlocking Failed By Multiple Methods",
+                "comment": "多种方式频繁开锁失败"
+              },
+              {
+                "value": 9,
+                "description": "Door Lock Was Damaged",
+                "comment": "门锁被撬"
+              },
+              {
+                "value": 10,
+                "description": "Door Was Ajar",
+                "comment": "门虚掩"
+              },
+              {
+                "value": 11,
+                "description": "Leaving The Door Open Timed Out",
+                "comment": "门未关（门超时未关）"
+              },
+              {
+                "value": 19,
+                "description": "Door Lock Batteries Are Low",
+                "comment": "门锁电量低"
+              }
+            ],
+            "desc": "Abnormal Condition"
+          },
+          {
+            "iid": 5,
+            "name": "operation-id",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Operation ID"
+          },
+          {
+            "iid": 6,
+            "name": "current-time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Time"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "ble-unlock",
+            "in": [],
+            "out": [],
+            "desc": "Ble Unlock"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1007,
+            "name": "exception-occurred",
+            "desc": "Exception Occurred"
+          },
+          {
+            "iid": 1020,
+            "name": "lock-event",
+            "desc": "Lock Event"
+          }
+        ]
+      },
+      {
+        "iid": 3,
+        "name": "door",
+        "desc": "Door",
+        "properties": [
+          {
+            "iid": 1021,
+            "name": "door-state",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Locked",
+                "comment": "已上锁"
+              },
+              {
+                "value": 2,
+                "description": "Unlocked",
+                "comment": "已开锁"
+              },
+              {
+                "value": 3,
+                "description": "Leaving The Door Open Timed Out",
+                "comment": "门未关"
+              },
+              {
+                "value": 4,
+                "description": "Door Was Ajar",
+                "comment": "门虚掩"
+              }
+            ],
+            "desc": "Door State"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 6,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "lock-history",
+        "desc": "Lock History",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "lock-history-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Lock History String"
+          },
+          {
+            "iid": 2,
+            "name": "abnormal-data-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Abnormal Data String"
+          },
+          {
+            "iid": 3,
+            "name": "door-data-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Door Data String"
+          },
+          {
+            "iid": 4,
+            "name": "doorbell-data-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Doorbell Data String"
+          },
+          {
+            "iid": 5,
+            "name": "history-time",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "History Time"
+          },
+          {
+            "iid": 6,
+            "name": "last-history-time",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Last History Time"
+          },
+          {
+            "iid": 7,
+            "name": "user-add-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "User Add String"
+          },
+          {
+            "iid": 8,
+            "name": "user-delete-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "User Delete String"
+          },
+          {
+            "iid": 9,
+            "name": "user-key-add-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "User Key Add String"
+          },
+          {
+            "iid": 10,
+            "name": "user-key-delete-string",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "User Key Delete String"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "history-notify-action",
+            "in": [
+              5
+            ],
+            "out": [],
+            "desc": "History Notify Action"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "history-notify-complete",
+            "desc": "History Notify Complete"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "lock-manage",
+        "desc": "Lock Manage",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "user-ids",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "User Ids"
+          },
+          {
+            "iid": 2,
+            "name": "user-type",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Owner",
+                "comment": "拥有者"
+              },
+              {
+                "value": 1,
+                "description": "Manager",
+                "comment": "管理者"
+              },
+              {
+                "value": 2,
+                "description": "Normal User",
+                "comment": "普通用户"
+              },
+              {
+                "value": 3,
+                "description": "Frequent Visitors",
+                "comment": "常访客"
+              },
+              {
+                "value": 4,
+                "description": "All Users",
+                "comment": "所有用户"
+              }
+            ],
+            "desc": "User Type"
+          },
+          {
+            "iid": 3,
+            "name": "operation-method",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "Mobile Phone",
+                "comment": "手机"
+              },
+              {
+                "value": 2,
+                "description": "Finger Print",
+                "comment": "指纹"
+              },
+              {
+                "value": 3,
+                "description": "PassWord",
+                "comment": "密码"
+              },
+              {
+                "value": 4,
+                "description": "NFC",
+                "comment": "NFC"
+              },
+              {
+                "value": 5,
+                "description": "Face",
+                "comment": "人脸"
+              },
+              {
+                "value": 6,
+                "description": "Lock Key",
+                "comment": "机械钥匙"
+              },
+              {
+                "value": 7,
+                "description": "One Time Password",
+                "comment": "一次性密码"
+              },
+              {
+                "value": 8,
+                "description": "Periodic Password",
+                "comment": "周期性密码"
+              },
+              {
+                "value": 9,
+                "description": "Coerce",
+                "comment": "胁迫"
+              },
+              {
+                "value": 10,
+                "description": "Two Step Verification",
+                "comment": "双重验证"
+              },
+              {
+                "value": 11,
+                "description": "Manual",
+                "comment": "手动"
+              },
+              {
+                "value": 12,
+                "description": "Auto",
+                "comment": "自动"
+              },
+              {
+                "value": 13,
+                "description": "Palm Vein",
+                "comment": "掌静脉"
+              }
+            ],
+            "desc": "Operation Method"
+          },
+          {
+            "iid": 4,
+            "name": "operation-id",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Operation ID"
+          },
+          {
+            "iid": 5,
+            "name": "credential",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Credential"
+          },
+          {
+            "iid": 6,
+            "name": "current-time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Time"
+          },
+          {
+            "iid": 7,
+            "name": "error-code",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Success",
+                "comment": "成功"
+              },
+              {
+                "value": 1,
+                "description": "Received Command Successfully Executing",
+                "comment": "接收指令成功，执行中"
+              },
+              {
+                "value": 2,
+                "description": "Internal Error",
+                "comment": "内部错误"
+              },
+              {
+                "value": 3,
+                "description": "Not Found",
+                "comment": "未找到"
+              },
+              {
+                "value": 4,
+                "description": "Memory Full",
+                "comment": "内存已满"
+              },
+              {
+                "value": 5,
+                "description": "Parameter Error",
+                "comment": "参数错误"
+              },
+              {
+                "value": 6,
+                "description": "Timeout",
+                "comment": "已超时"
+              },
+              {
+                "value": 7,
+                "description": "Device Busy",
+                "comment": "设备忙"
+              },
+              {
+                "value": 8,
+                "description": "Duplicate Parameter",
+                "comment": "参数重复"
+              }
+            ],
+            "desc": "Error Code"
+          },
+          {
+            "iid": 8,
+            "name": "credential-state",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Success",
+                "comment": "成功"
+              },
+              {
+                "value": 1,
+                "description": "Fail",
+                "comment": "失败"
+              }
+            ],
+            "desc": "Credential State"
+          },
+          {
+            "iid": 9,
+            "name": "credential-step-current",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "Credential Step Current"
+          },
+          {
+            "iid": 10,
+            "name": "credential-step-all",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              255,
+              1
+            ],
+            "value_list": null,
+            "desc": "Credential Step All"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "add-lock-user",
+            "in": [
+              1,
+              2
+            ],
+            "out": [
+              7,
+              1,
+              2,
+              6
+            ],
+            "desc": "Add Lock User"
+          },
+          {
+            "iid": 2,
+            "name": "delete-lock-user",
+            "in": [
+              1,
+              2
+            ],
+            "out": [
+              7
+            ],
+            "desc": "Delete Lock User"
+          },
+          {
+            "iid": 3,
+            "name": "add-unlock-method",
+            "in": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "out": [
+              7,
+              1,
+              3,
+              4,
+              6
+            ],
+            "desc": "Add Unlock Method"
+          },
+          {
+            "iid": 4,
+            "name": "cancel-unlock-method",
+            "in": [],
+            "out": [
+              7
+            ],
+            "desc": "Cancel Unlock Method"
+          },
+          {
+            "iid": 5,
+            "name": "delete-unlock-method",
+            "in": [
+              1,
+              4
+            ],
+            "out": [
+              7
+            ],
+            "desc": "Delete Unlock Method"
+          },
+          {
+            "iid": 6,
+            "name": "sync-lock-user",
+            "in": [],
+            "out": [
+              7
+            ],
+            "desc": "Sync Lock User"
+          },
+          {
+            "iid": 7,
+            "name": "sync-unlock-method",
+            "in": [],
+            "out": [
+              7
+            ],
+            "desc": "Sync Unlock Method"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "update-lock-user",
+            "desc": "Update Lock User"
+          },
+          {
+            "iid": 2,
+            "name": "update-unlock-method",
+            "desc": "Update Unlock Method"
+          },
+          {
+            "iid": 3,
+            "name": "add-credential-event",
+            "desc": "Add Credential Event"
+          },
+          {
+            "iid": 4,
+            "name": "add-user-complete",
+            "desc": "Add User Complete"
+          },
+          {
+            "iid": 5,
+            "name": "delete-user-complete",
+            "desc": "Delete User Complete"
+          },
+          {
+            "iid": 6,
+            "name": "add-user-key-complete",
+            "desc": "Add User Key Complete"
+          },
+          {
+            "iid": 7,
+            "name": "delete-user-key-complete",
+            "desc": "Delete User Key Complete"
+          },
+          {
+            "iid": 8,
+            "name": "sync-user-key-complete",
+            "desc": "Sync User Key Complete"
+          },
+          {
+            "iid": 9,
+            "name": "sync-user-complete",
+            "desc": "Sync User Complete"
+          }
+        ]
+      },
+      {
+        "iid": 7,
+        "name": "doorbell",
+        "desc": "Doorbell",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "current-time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Time"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1006,
+            "name": "doorbell-ring",
+            "desc": "Doorbell Ring"
+          }
+        ]
+      },
+      {
+        "iid": 9,
+        "name": "time-management",
+        "desc": "Time Management",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "time-zone-offset",
+            "format": "float",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              -20,
+              20,
+              0.25
+            ],
+            "value_list": null,
+            "desc": "Time Zone Offset"
+          },
+          {
+            "iid": 2,
+            "name": "current-time",
+            "format": "uint32",
+            "access": [],
+            "unit": "seconds",
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": "Current Time"
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "time-correction",
+            "in": [
+              1,
+              2
+            ],
+            "out": [],
+            "desc": "Time Correction"
+          }
+        ],
+        "events": []
+      },
+      {
+        "iid": 10,
+        "name": "lock-volume-management",
+        "desc": "Lock Volume Management",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "door-operation-volume",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Silent",
+                "comment": "静音"
+              },
+              {
+                "value": 1,
+                "description": "Low",
+                "comment": "低"
+              },
+              {
+                "value": 2,
+                "description": "Middle",
+                "comment": "中"
+              },
+              {
+                "value": 3,
+                "description": "High",
+                "comment": "高"
+              }
+            ],
+            "desc": "Door Operation Volume"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 11,
+        "name": "lock-version",
+        "desc": "Lock Version",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "front-panel-version",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Front Panel Version"
+          },
+          {
+            "iid": 2,
+            "name": "rear-panel-version",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Rear Panel Version"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 16,
+        "name": "manual-setting",
+        "desc": "manual-setting",
+        "properties": [
+          {
+            "iid": 8,
+            "name": "auto-lock",
+            "format": "uint8",
+            "access": [],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "1 Second",
+                "comment": "1秒"
+              },
+              {
+                "value": 2,
+                "description": "2 Seconds",
+                "comment": "2秒"
+              },
+              {
+                "value": 3,
+                "description": "3 Seconds",
+                "comment": "3秒"
+              },
+              {
+                "value": 4,
+                "description": "4 Seconds",
+                "comment": "4秒"
+              },
+              {
+                "value": 5,
+                "description": "5 Seconds",
+                "comment": "5秒"
+              },
+              {
+                "value": 6,
+                "description": "6 Seconds",
+                "comment": "6秒"
+              },
+              {
+                "value": 7,
+                "description": "7 Seconds",
+                "comment": "7秒"
+              },
+              {
+                "value": 8,
+                "description": "8 Seconds",
+                "comment": "8秒"
+              },
+              {
+                "value": 9,
+                "description": "9 Seconds",
+                "comment": "9秒"
+              },
+              {
+                "value": 10,
+                "description": "10 Seconds",
+                "comment": "10秒"
+              },
+              {
+                "value": 11,
+                "description": "11 Seconds",
+                "comment": "11秒"
+              },
+              {
+                "value": 12,
+                "description": "12 Seconds",
+                "comment": "12秒"
+              },
+              {
+                "value": 13,
+                "description": "13 Seconds",
+                "comment": "13秒"
+              },
+              {
+                "value": 14,
+                "description": "14 Seconds",
+                "comment": "14秒"
+              },
+              {
+                "value": 15,
+                "description": "15 Seconds",
+                "comment": "15秒"
+              },
+              {
+                "value": 16,
+                "description": "16 Seconds",
+                "comment": "16秒"
+              },
+              {
+                "value": 17,
+                "description": "17 Seconds",
+                "comment": "17秒"
+              },
+              {
+                "value": 18,
+                "description": "18 Seconds",
+                "comment": "18秒"
+              },
+              {
+                "value": 19,
+                "description": "19 Seconds",
+                "comment": "19秒"
+              },
+              {
+                "value": 20,
+                "description": "20 Seconds",
+                "comment": "20秒"
+              }
+            ],
+            "desc": "auto-lock"
+          },
+          {
+            "iid": 12,
+            "name": "not-close-timeout",
+            "format": "uint8",
+            "access": [],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Off",
+                "comment": "关闭"
+              },
+              {
+                "value": 1,
+                "description": "15 Seconds",
+                "comment": "15秒"
+              },
+              {
+                "value": 2,
+                "description": "30 Seconds",
+                "comment": "30秒"
+              },
+              {
+                "value": 3,
+                "description": "60 Seconds",
+                "comment": "60秒"
+              }
+            ],
+            "desc": "not-close-timeout"
+          },
+          {
+            "iid": 13,
+            "name": "motor-rotation-angle",
+            "format": "uint8",
+            "access": [],
+            "unit": "arcdegrees",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 1,
+                "description": "90 Angle",
+                "comment": "90度"
+              },
+              {
+                "value": 2,
+                "description": "180 Angle",
+                "comment": "180度"
+              },
+              {
+                "value": 3,
+                "description": "270 Angle",
+                "comment": "270度"
+              }
+            ],
+            "desc": "motor-rotation-angle"
+          },
+          {
+            "iid": 14,
+            "name": "oblique-dwell-time",
+            "format": "uint8",
+            "access": [],
+            "unit": "seconds",
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 3,
+                "description": "3 Seconds",
+                "comment": "3秒"
+              },
+              {
+                "value": 4,
+                "description": "4 Seconds",
+                "comment": "4秒"
+              },
+              {
+                "value": 5,
+                "description": "5 Seconds",
+                "comment": "5秒"
+              },
+              {
+                "value": 6,
+                "description": "6 Seconds",
+                "comment": "6秒"
+              },
+              {
+                "value": 7,
+                "description": "7 Seconds",
+                "comment": "7秒"
+              },
+              {
+                "value": 8,
+                "description": "8 Seconds",
+                "comment": "8秒"
+              },
+              {
+                "value": 9,
+                "description": "9 Seconds",
+                "comment": "9秒"
+              },
+              {
+                "value": 10,
+                "description": "10 Seconds",
+                "comment": "10秒"
+              }
+            ],
+            "desc": "oblique-dwell-time"
+          },
+          {
+            "iid": 15,
+            "name": "door-direction",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Left-hand-door",
+                "comment": "左开门"
+              },
+              {
+                "value": 1,
+                "description": "Right-hand-door",
+                "comment": "右开门"
+              }
+            ],
+            "desc": "door-direction"
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  },
+  "safe-box": {
+    "type": "urn:miot-spec-v2:device:safe-box:0000A042:dayi-dy:1",
+    "description": "Safe Box",
+    "services": [
+      {
+        "iid": 1,
+        "name": "device-information",
+        "desc": "Device Information",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "manufacturer",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Manufacturer"
+          },
+          {
+            "iid": 2,
+            "name": "model",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device Model"
+          },
+          {
+            "iid": 3,
+            "name": "serial-number",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Device ID"
+          },
+          {
+            "iid": 4,
+            "name": "firmware-revision",
+            "format": "string",
+            "access": [
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Current Firmware Version"
+          },
+          {
+            "iid": 5,
+            "name": "serial-no",
+            "format": "string",
+            "access": [
+              "read",
+              "notify"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": "Serial Number"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 2,
+        "name": "door",
+        "desc": "Door",
+        "properties": [
+          {
+            "iid": 1021,
+            "name": "door-state",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Locked",
+                "comment": "已上锁（柜门关）"
+              },
+              {
+                "value": 1,
+                "description": "Unlocked",
+                "comment": "已开锁（柜门开）"
+              }
+            ],
+            "desc": "Door State"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 3,
+        "name": "safe-box",
+        "desc": "Safe Box",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "operation-id",
+            "format": "uint16",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              65535,
+              1
+            ],
+            "value_list": null,
+            "desc": "Operation ID"
+          },
+          {
+            "iid": 2,
+            "name": "abnormal-condition",
+            "format": "uint8",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": [
+              {
+                "value": 0,
+                "description": "Pry The Lock",
+                "comment": "撬锁警告"
+              },
+              {
+                "value": 1,
+                "description": "Frequent Unlocking Failed By Multiple Methods",
+                "comment": "多种方式频繁开锁失败"
+              },
+              {
+                "value": 2,
+                "description": "Leaving The Door Open Timed Out",
+                "comment": "门未关（门超时未关）"
+              },
+              {
+                "value": 3,
+                "description": "Door Lock Batteries Are Nearly Depleted",
+                "comment": "门锁电量即将耗尽（一般指低于百分之五）"
+              },
+              {
+                "value": 4,
+                "description": "Forced Unlocking",
+                "comment": "胁迫密钥开锁"
+              }
+            ],
+            "desc": "Abnormal Condition"
+          }
+        ],
+        "actions": [],
+        "events": [
+          {
+            "iid": 1007,
+            "name": "exception-occurred",
+            "desc": "Exception Occurred"
+          },
+          {
+            "iid": 1020,
+            "name": "lock-event",
+            "desc": "Lock Event"
+          }
+        ]
+      },
+      {
+        "iid": 4,
+        "name": "battery",
+        "desc": "Battery",
+        "properties": [
+          {
+            "iid": 1003,
+            "name": "battery-level",
+            "format": "uint8",
+            "access": [
+              "notify",
+              "read"
+            ],
+            "unit": "percentage",
+            "value_range": [
+              0,
+              100,
+              1
+            ],
+            "value_list": null,
+            "desc": "Battery Level"
+          }
+        ],
+        "actions": [],
+        "events": []
+      },
+      {
+        "iid": 5,
+        "name": "function",
+        "desc": "function",
+        "properties": [
+          {
+            "iid": 2,
+            "name": "user-data",
+            "format": "uint32",
+            "access": [],
+            "unit": null,
+            "value_range": [
+              0,
+              4294967295,
+              1
+            ],
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "vibration",
+            "format": "bool",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [
+          {
+            "iid": 1,
+            "name": "add-user",
+            "in": [
+              2
+            ],
+            "out": [],
+            "desc": "add-user"
+          },
+          {
+            "iid": 2,
+            "name": "delete-user",
+            "in": [
+              2
+            ],
+            "out": [],
+            "desc": "delete-user"
+          },
+          {
+            "iid": 3,
+            "name": "cancle-user",
+            "in": [],
+            "out": [],
+            "desc": "cancle-user"
+          },
+          {
+            "iid": 4,
+            "name": "unlock",
+            "in": [],
+            "out": [],
+            "desc": "unlock"
+          }
+        ],
+        "events": [
+          {
+            "iid": 1,
+            "name": "add-success",
+            "desc": "add-success"
+          },
+          {
+            "iid": 2,
+            "name": "add-failed",
+            "desc": "add-failed"
+          },
+          {
+            "iid": 3,
+            "name": "delete-success",
+            "desc": "delete-success"
+          },
+          {
+            "iid": 4,
+            "name": "delete-failed",
+            "desc": "delete-failed"
+          }
+        ]
+      },
+      {
+        "iid": 6,
+        "name": "user",
+        "desc": "user",
+        "properties": [
+          {
+            "iid": 1,
+            "name": "user-a",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 2,
+            "name": "user-b",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 3,
+            "name": "user-c",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          },
+          {
+            "iid": 4,
+            "name": "user-d",
+            "format": "string",
+            "access": [],
+            "unit": null,
+            "value_range": null,
+            "value_list": null,
+            "desc": ""
+          }
+        ],
+        "actions": [],
+        "events": []
+      }
+    ]
+  }
+}

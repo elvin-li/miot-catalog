@@ -2777,7 +2777,7 @@
   },
   "insect-killer": {
     "device_type": "insect-killer",
-    "model_count": 16,
+    "model_count": 17,
     "sample_customizes": {},
     "sample_models": [
       "ctest.inskil.duyr",
@@ -3072,7 +3072,7 @@
   },
   "light": {
     "device_type": "light",
-    "model_count": 3070,
+    "model_count": 3071,
     "sample_customizes": {},
     "sample_models": [
       "090615.light.ailig1",
@@ -3575,7 +3575,7 @@
   },
   "motor-controller": {
     "device_type": "motor-controller",
-    "model_count": 53,
+    "model_count": 54,
     "sample_customizes": {
       "adp.motor.adswb4": {
         "button_actions": [
@@ -4660,7 +4660,7 @@
   },
   "projector": {
     "device_type": "projector",
-    "model_count": 141,
+    "model_count": 142,
     "sample_customizes": {},
     "sample_models": [
       "asu.projector.apro",

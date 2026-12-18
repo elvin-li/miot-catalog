@@ -59,7 +59,7 @@
     "projector": {
       "device_type": "projector",
       "shard": "12_media_hub",
-      "model_count": 141,
+      "model_count": 142,
       "top_vendors": [
         "asu",
         "beem",

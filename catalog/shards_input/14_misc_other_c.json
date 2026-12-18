@@ -43,7 +43,7 @@
     "insect-killer": {
       "device_type": "insect-killer",
       "shard": "14_misc_other",
-      "model_count": 16,
+      "model_count": 17,
       "top_vendors": [
         "ctest",
         "miot",
@@ -346,7 +346,7 @@
     "motor-controller": {
       "device_type": "motor-controller",
       "shard": "14_misc_other",
-      "model_count": 53,
+      "model_count": 54,
       "top_vendors": [
         "adp",
         "aice",

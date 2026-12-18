@@ -4,7 +4,7 @@
     "air-condition-outlet": {
       "device_type": "air-condition-outlet",
       "shard": "02_switch_outlet",
-      "model_count": 38,
+      "model_count": 39,
       "top_vendors": [
         "cuco",
         "dlx",
@@ -257,7 +257,7 @@
     "switch": {
       "device_type": "switch",
       "shard": "02_switch_outlet",
-      "model_count": 3288,
+      "model_count": 3297,
       "top_vendors": [
         "090615",
         "50blue",

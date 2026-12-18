@@ -346,7 +346,7 @@
     "motor-controller": {
       "device_type": "motor-controller",
       "shard": "14_misc_other",
-      "model_count": 52,
+      "model_count": 53,
       "top_vendors": [
         "adp",
         "aice",

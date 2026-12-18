@@ -509,7 +509,7 @@
     "scale": {
       "device_type": "scale",
       "shard": "13_health_pet_home",
-      "model_count": 152,
+      "model_count": 153,
       "top_vendors": [
         "bairen",
         "baobo",

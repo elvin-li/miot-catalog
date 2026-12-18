@@ -16,7 +16,7 @@
   },
   "air-condition-outlet": {
     "device_type": "air-condition-outlet",
-    "model_count": 38,
+    "model_count": 39,
     "sample_customizes": {
       "cuco.acpartner.cp6": {
         "sensor_attributes": [
@@ -663,7 +663,7 @@
   },
   "bath-heater": {
     "device_type": "bath-heater",
-    "model_count": 271,
+    "model_count": 274,
     "sample_customizes": {
       "aupu.bhf_light.a3spro": {
         "select_properties": [
@@ -1618,19 +1618,19 @@
   },
   "door": {
     "device_type": "door",
-    "model_count": 26,
+    "model_count": 27,
     "sample_customizes": {},
     "sample_models": [
       "chuangmi.door.515a01",
       "chuangmi.door.518a01",
       "chuangmi.door.hmi515",
+      "dorip.door.m11",
       "miot.door.04213",
       "miot.door.1031sp",
       "miot.door.1114be",
       "miot.door.1114cf",
       "miot.door.1114wi",
-      "miot.door.12",
-      "miot.door.2sd"
+      "miot.door.12"
     ],
     "sample_urns": [
       "urn:miot-spec-v2:device:door:0000A041:chuangmi-515a01:4",
@@ -1640,6 +1640,7 @@
     "shard": "05_curtain_closure",
     "top_vendors": [
       "chuangmi",
+      "dorip",
       "miot",
       "yunlu"
     ]
@@ -2874,7 +2875,7 @@
   },
   "juicer": {
     "device_type": "juicer",
-    "model_count": 17,
+    "model_count": 18,
     "sample_customizes": {
       "xiaomi.juicer.dems2": {
         "button_actions": [
@@ -2918,8 +2919,8 @@
       "chunmi.juicer.mx1",
       "chunmi.juicer.twa1",
       "chunmi.juicer.uka1",
-      "pinlo.juicer.pbj",
-      "pinlo.juicer.pbjs1"
+      "jyaiot.juicer.y8344",
+      "pinlo.juicer.pbj"
     ],
     "sample_urns": [
       "urn:miot-spec-v2:device:juicer:0000A04D:chunmi-a1:1",
@@ -2929,6 +2930,7 @@
     "shard": "11_kitchen_water",
     "top_vendors": [
       "chunmi",
+      "jyaiot",
       "pinlo",
       "viomi",
       "xiaomi"
@@ -3070,7 +3072,7 @@
   },
   "light": {
     "device_type": "light",
-    "model_count": 3069,
+    "model_count": 3070,
     "sample_customizes": {},
     "sample_models": [
       "090615.light.ailig1",
@@ -3573,7 +3575,7 @@
   },
   "motor-controller": {
     "device_type": "motor-controller",
-    "model_count": 52,
+    "model_count": 53,
     "sample_customizes": {
       "adp.motor.adswb4": {
         "button_actions": [
@@ -5181,7 +5183,7 @@
   },
   "scale": {
     "device_type": "scale",
-    "model_count": 152,
+    "model_count": 153,
     "sample_customizes": {},
     "sample_models": [
       "bairen.scales.hd01",
@@ -5708,7 +5710,7 @@
   },
   "switch": {
     "device_type": "switch",
-    "model_count": 3288,
+    "model_count": 3297,
     "sample_customizes": {},
     "sample_models": [
       "090615.switch.09dh1",
@@ -5748,7 +5750,7 @@
   },
   "table": {
     "device_type": "table",
-    "model_count": 24,
+    "model_count": 25,
     "sample_customizes": {
       "nineam.desk.hoo01": {
         "number_properties": [
@@ -5778,11 +5780,11 @@
       "hfzn.desk.hf01",
       "jstar.desk.jcb36",
       "kukeli.desk.cxxz01",
+      "loctek.desk.e5hd",
       "miuni.desk.mztz",
       "mns168.desk.nssjz",
       "morlin.desk.mdszz",
-      "nineam.desk.hoo01",
-      "nineam.desk.hoo021"
+      "nineam.desk.hoo01"
     ],
     "sample_urns": [
       "urn:miot-spec-v2:device:table:0000A068:agkey-k2:1",
@@ -5796,6 +5798,7 @@
       "hfzn",
       "jstar",
       "kukeli",
+      "loctek",
       "miuni",
       "mns168",
       "morlin",
@@ -5804,8 +5807,7 @@
       "univer",
       "vcheng",
       "wnzq",
-      "wzt",
-      "xlang"
+      "wzt"
     ]
   },
   "teabar": {
@@ -5913,7 +5915,7 @@
   },
   "thermostat": {
     "device_type": "thermostat",
-    "model_count": 174,
+    "model_count": 175,
     "sample_customizes": {
       "cnhdm.airrtc.wkq01": {
         "converters": [
@@ -6562,7 +6564,7 @@
   },
   "washer": {
     "device_type": "washer",
-    "model_count": 271,
+    "model_count": 272,
     "sample_customizes": {},
     "sample_models": [
       "bshcn.washer.0au00w",

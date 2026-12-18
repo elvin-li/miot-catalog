@@ -63,7 +63,7 @@
     "bath-heater": {
       "device_type": "bath-heater",
       "shard": "03_climate_hvac",
-      "model_count": 271,
+      "model_count": 274,
       "top_vendors": [
         "090615",
         "aobrn",
@@ -159,7 +159,7 @@
     "thermostat": {
       "device_type": "thermostat",
       "shard": "03_climate_hvac",
-      "model_count": 174,
+      "model_count": 175,
       "top_vendors": [
         "afd",
         "bean",

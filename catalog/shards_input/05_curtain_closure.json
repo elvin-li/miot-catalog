@@ -119,9 +119,10 @@
     "door": {
       "device_type": "door",
       "shard": "05_curtain_closure",
-      "model_count": 26,
+      "model_count": 27,
       "top_vendors": [
         "chuangmi",
+        "dorip",
         "miot",
         "yunlu"
       ],
@@ -129,13 +130,13 @@
         "chuangmi.door.515a01",
         "chuangmi.door.518a01",
         "chuangmi.door.hmi515",
+        "dorip.door.m11",
         "miot.door.04213",
         "miot.door.1031sp",
         "miot.door.1114be",
         "miot.door.1114cf",
         "miot.door.1114wi",
-        "miot.door.12",
-        "miot.door.2sd"
+        "miot.door.12"
       ],
       "sample_urns": [
         "urn:miot-spec-v2:device:door:0000A041:chuangmi-515a01:4",

@@ -58,13 +58,14 @@
     "table": {
       "device_type": "table",
       "shard": "14_misc_other",
-      "model_count": 24,
+      "model_count": 25,
       "top_vendors": [
         "agkey",
         "hbada1",
         "hfzn",
         "jstar",
         "kukeli",
+        "loctek",
         "miuni",
         "mns168",
         "morlin",
@@ -73,8 +74,7 @@
         "univer",
         "vcheng",
         "wnzq",
-        "wzt",
-        "xlang"
+        "wzt"
       ],
       "sample_models": [
         "agkey.desk.k2",
@@ -82,11 +82,11 @@
         "hfzn.desk.hf01",
         "jstar.desk.jcb36",
         "kukeli.desk.cxxz01",
+        "loctek.desk.e5hd",
         "miuni.desk.mztz",
         "mns168.desk.nssjz",
         "morlin.desk.mdszz",
-        "nineam.desk.hoo01",
-        "nineam.desk.hoo021"
+        "nineam.desk.hoo01"
       ],
       "sample_urns": [
         "urn:miot-spec-v2:device:table:0000A068:agkey-k2:1",

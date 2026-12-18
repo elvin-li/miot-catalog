@@ -124,9 +124,10 @@
     "juicer": {
       "device_type": "juicer",
       "shard": "11_kitchen_water",
-      "model_count": 17,
+      "model_count": 18,
       "top_vendors": [
         "chunmi",
+        "jyaiot",
         "pinlo",
         "viomi",
         "xiaomi"
@@ -140,8 +141,8 @@
         "chunmi.juicer.mx1",
         "chunmi.juicer.twa1",
         "chunmi.juicer.uka1",
-        "pinlo.juicer.pbj",
-        "pinlo.juicer.pbjs1"
+        "jyaiot.juicer.y8344",
+        "pinlo.juicer.pbj"
       ],
       "sample_urns": [
         "urn:miot-spec-v2:device:juicer:0000A04D:chunmi-a1:1",
